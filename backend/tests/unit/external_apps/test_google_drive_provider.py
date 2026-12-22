@@ -4,14 +4,14 @@ calls. Reads are auto-approved (ALWAYS); mutations default to ASK."""
 
 from __future__ import annotations
 
-from onyx.db.enums import EndpointPolicy, ExternalAppType
-from onyx.external_apps.providers.actions import RestRoute, path_matches
-from onyx.external_apps.providers.base import OnyxManagedExtApp
-from onyx.external_apps.providers.google_drive import (
+from lucario.db.enums import EndpointPolicy, ExternalAppType
+from lucario.external_apps.providers.actions import RestRoute, path_matches
+from lucario.external_apps.providers.base import LucarioManagedExtApp
+from lucario.external_apps.providers.google_drive import (
     GoogleDriveAction,
     GoogleDriveProvider,
 )
-from onyx.external_apps.providers.registry import PROVIDERS
+from lucario.external_apps.providers.registry import PROVIDERS
 
 _READ_ACTIONS = {
     GoogleDriveAction.FILES_READ,
@@ -31,7 +31,7 @@ def _provider() -> GoogleDriveProvider:
 
 def test_registered_as_managed_drive_provider() -> None:
     provider = _provider()
-    assert isinstance(provider, OnyxManagedExtApp)
+    assert isinstance(provider, LucarioManagedExtApp)
     assert provider.spec.app_type == ExternalAppType.GOOGLE_DRIVE
 
 

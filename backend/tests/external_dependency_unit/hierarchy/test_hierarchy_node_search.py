@@ -10,12 +10,12 @@ from uuid import uuid4
 import pytest
 from sqlalchemy.orm import Session
 
-from ee.onyx.db.hierarchy import _search_accessible_hierarchy_nodes as ee_search
-from onyx.configs.constants import DocumentSource
-from onyx.db.enums import HierarchyNodeType
-from onyx.db.hierarchy import _search_accessible_hierarchy_nodes as mit_search
-from onyx.db.hierarchy import get_source_hierarchy_node
-from onyx.db.models import HierarchyNode
+from ee.lucario.db.hierarchy import _search_accessible_hierarchy_nodes as ee_search
+from lucario.configs.constants import DocumentSource
+from lucario.db.enums import HierarchyNodeType
+from lucario.db.hierarchy import _search_accessible_hierarchy_nodes as mit_search
+from lucario.db.hierarchy import get_source_hierarchy_node
+from lucario.db.models import HierarchyNode
 
 
 def _node(

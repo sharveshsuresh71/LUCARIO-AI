@@ -17,7 +17,7 @@ import os
 import tempfile
 from pathlib import Path
 
-from onyx.utils.logger import setup_logger
+from lucario.utils.logger import setup_logger
 
 logger = setup_logger()
 

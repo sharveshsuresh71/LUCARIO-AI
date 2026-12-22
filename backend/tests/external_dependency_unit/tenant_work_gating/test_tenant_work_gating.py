@@ -12,10 +12,10 @@ from unittest.mock import patch
 
 import pytest
 
-from onyx.configs.constants import ONYX_CLOUD_TENANT_ID
-from onyx.redis import redis_tenant_work_gating as twg
-from onyx.redis.redis_pool import get_redis_client
-from onyx.redis.redis_tenant_work_gating import (
+from lucario.configs.constants import ONYX_CLOUD_TENANT_ID
+from lucario.redis import redis_tenant_work_gating as twg
+from lucario.redis.redis_pool import get_redis_client
+from lucario.redis.redis_tenant_work_gating import (
     _SET_KEY,
     cleanup_expired,
     get_active_tenants,
@@ -155,7 +155,7 @@ def test_rendered_key_is_cloud_prefixed() -> None:
     Redis key should be `cloud:active_tenants`, not bare `active_tenants`."""
     mark_tenant_active("tenant_a")
 
-    from onyx.redis.redis_pool import RedisPool
+    from lucario.redis.redis_pool import RedisPool
 
     raw = RedisPool().get_raw_client()
     assert raw.zscore("cloud:active_tenants", "tenant_a") is not None
@@ -166,7 +166,7 @@ def test_maybe_mark_is_noop_when_gating_disabled() -> None:
     """Writer-side API: when the feature flag is off, the call must not
     write to Redis so deploys are inert."""
     with patch(
-        "onyx.server.runtime.onyx_runtime.OnyxRuntime.get_tenant_work_gating_enabled",
+        "lucario.server.runtime.lucario_runtime.LucarioRuntime.get_tenant_work_gating_enabled",
         return_value=False,
     ):
         maybe_mark_tenant_active("tenant_a")
@@ -177,7 +177,7 @@ def test_maybe_mark_is_noop_when_gating_disabled() -> None:
 def test_maybe_mark_writes_when_gating_enabled() -> None:
     """Writer-side API: when the feature flag is on, the call must write."""
     with patch(
-        "onyx.server.runtime.onyx_runtime.OnyxRuntime.get_tenant_work_gating_enabled",
+        "lucario.server.runtime.lucario_runtime.LucarioRuntime.get_tenant_work_gating_enabled",
         return_value=True,
     ):
         maybe_mark_tenant_active("tenant_a")

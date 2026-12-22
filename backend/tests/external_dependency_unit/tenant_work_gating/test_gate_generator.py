@@ -15,11 +15,11 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from ee.onyx.background.celery.tasks.cloud import tasks as cloud_tasks
-from onyx.configs.constants import ONYX_CLOUD_TENANT_ID
-from onyx.redis import redis_tenant_work_gating as twg
-from onyx.redis.redis_pool import get_redis_client
-from onyx.redis.redis_tenant_work_gating import _SET_KEY, mark_tenant_active
+from ee.lucario.background.celery.tasks.cloud import tasks as cloud_tasks
+from lucario.configs.constants import ONYX_CLOUD_TENANT_ID
+from lucario.redis import redis_tenant_work_gating as twg
+from lucario.redis.redis_pool import get_redis_client
+from lucario.redis.redis_tenant_work_gating import _SET_KEY, mark_tenant_active
 
 _TENANT_A = "tenant_aaaa0000-0000-0000-0000-000000000001"
 _TENANT_B = "tenant_bbbb0000-0000-0000-0000-000000000002"
@@ -69,19 +69,19 @@ def _invoke_generator(
         patch.object(cloud_tasks, "get_all_tenant_ids", return_value=list(tenant_ids)),
         patch.object(cloud_tasks, "get_gated_tenants", return_value=set()),
         patch(
-            "onyx.server.runtime.onyx_runtime.OnyxRuntime.get_tenant_work_gating_enabled",
+            "lucario.server.runtime.lucario_runtime.LucarioRuntime.get_tenant_work_gating_enabled",
             return_value=enabled,
         ),
         patch(
-            "onyx.server.runtime.onyx_runtime.OnyxRuntime.get_tenant_work_gating_enforce",
+            "lucario.server.runtime.lucario_runtime.LucarioRuntime.get_tenant_work_gating_enforce",
             return_value=enforce,
         ),
         patch(
-            "onyx.server.runtime.onyx_runtime.OnyxRuntime.get_tenant_work_gating_full_fanout_interval_seconds",
+            "lucario.server.runtime.lucario_runtime.LucarioRuntime.get_tenant_work_gating_full_fanout_interval_seconds",
             return_value=full_fanout_interval_seconds,
         ),
         patch(
-            "onyx.server.runtime.onyx_runtime.OnyxRuntime.get_tenant_work_gating_ttl_seconds",
+            "lucario.server.runtime.lucario_runtime.LucarioRuntime.get_tenant_work_gating_ttl_seconds",
             return_value=ttl_seconds,
         ),
     ):

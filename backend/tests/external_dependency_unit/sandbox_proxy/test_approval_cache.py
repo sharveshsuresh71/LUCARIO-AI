@@ -7,9 +7,9 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from onyx.cache.factory import get_cache_backend
-from onyx.db.enums import ApprovalDecision, GatedAppKind
-from onyx.sandbox_proxy.approval_cache import (
+from lucario.cache.factory import get_cache_backend
+from lucario.db.enums import ApprovalDecision, GatedAppKind
+from lucario.sandbox_proxy.approval_cache import (
     _wake_key,
     announce_approval,
     announce_key,

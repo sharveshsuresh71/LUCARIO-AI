@@ -8,11 +8,11 @@ from unittest.mock import MagicMock
 import pytest
 from prometheus_client import CollectorRegistry
 
-import onyx.server.metrics.connector_state_metrics as csm
-from onyx.configs.constants import DocumentSource
-from onyx.db.connector_credential_pair import ConnectorStateSnapshot
-from onyx.db.enums import AccessType, ConnectorCredentialPairStatus, IndexingMode
-from onyx.server.metrics.connector_state_metrics import (
+import lucario.server.metrics.connector_state_metrics as csm
+from lucario.configs.constants import DocumentSource
+from lucario.db.connector_credential_pair import ConnectorStateSnapshot
+from lucario.db.enums import AccessType, ConnectorCredentialPairStatus, IndexingMode
+from lucario.server.metrics.connector_state_metrics import (
     ConnectorStateMetricsCollector,
     _enum_label,
     _to_unix_ts,

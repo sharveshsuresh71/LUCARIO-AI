@@ -7,8 +7,8 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ee.onyx.db.user_group import prepare_user_group_for_deletion
-from onyx.db.models import MCPServer, MCPServer__UserGroup, UserGroup
+from ee.lucario.db.user_group import prepare_user_group_for_deletion
+from lucario.db.models import MCPServer, MCPServer__UserGroup, UserGroup
 
 pytestmark = pytest.mark.usefixtures("enable_ee")
 

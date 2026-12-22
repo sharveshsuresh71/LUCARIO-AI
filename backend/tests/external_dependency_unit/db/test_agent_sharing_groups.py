@@ -6,17 +6,17 @@ import pytest
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
-from ee.onyx.db.persona import transfer_persona_ownership as ee_transfer
-from ee.onyx.db.persona import update_persona_access as ee_update_persona_access
-from ee.onyx.db.user_group import _handle_owned_personas_for_group_deletion__no_commit
-from onyx.db.enums import (
+from ee.lucario.db.persona import transfer_persona_ownership as ee_transfer
+from ee.lucario.db.persona import update_persona_access as ee_update_persona_access
+from ee.lucario.db.user_group import _handle_owned_personas_for_group_deletion__no_commit
+from lucario.db.enums import (
     PersonaAccessLevel,
     PersonaSharePermission,
     PersonaSharingStatus,
 )
-from onyx.db.models import Persona, Persona__UserGroup, User
-from onyx.db.persona import fetch_persona_by_id_for_user
-from onyx.db.persona_sharing import (
+from lucario.db.models import Persona, Persona__UserGroup, User
+from lucario.db.persona import fetch_persona_by_id_for_user
+from lucario.db.persona_sharing import (
     derive_persona_sharing_status,
     get_persona_access_level,
 )

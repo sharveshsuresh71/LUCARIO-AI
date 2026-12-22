@@ -8,13 +8,13 @@ from uuid import UUID, uuid4
 import pytest
 from kubernetes import client
 
-from onyx.db.enums import SandboxStatus
-from onyx.server.features.build.configs import (
+from lucario.db.enums import SandboxStatus
+from lucario.server.features.build.configs import (
     SANDBOX_BACKEND,
     SANDBOX_NAMESPACE,
     SandboxBackend,
 )
-from onyx.server.features.build.sandbox.kubernetes.kubernetes_sandbox_manager import (
+from lucario.server.features.build.sandbox.kubernetes.kubernetes_sandbox_manager import (
     KubernetesSandboxManager,
 )
 from tests.integration.common_utils.managers.build_session import BuildSessionManager

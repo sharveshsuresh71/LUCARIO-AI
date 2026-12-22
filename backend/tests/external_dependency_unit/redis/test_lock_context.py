@@ -9,9 +9,9 @@ from collections.abc import Generator
 
 import pytest
 
-from onyx.redis.lock_context import RedisSharedLockAcquisitionError, redis_shared_lock
-from onyx.redis.redis_pool import get_shared_redis_client
-from onyx.utils.logger import setup_logger
+from lucario.redis.lock_context import RedisSharedLockAcquisitionError, redis_shared_lock
+from lucario.redis.redis_pool import get_shared_redis_client
+from lucario.utils.logger import setup_logger
 
 logger = setup_logger()
 

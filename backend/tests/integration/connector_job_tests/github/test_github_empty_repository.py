@@ -1,7 +1,7 @@
-from onyx.configs.constants import DocumentSource
-from onyx.connectors.models import InputType
-from onyx.db.engine.sql_engine import get_session_with_current_tenant
-from onyx.db.enums import AccessType, IndexingStatus
+from lucario.configs.constants import DocumentSource
+from lucario.connectors.models import InputType
+from lucario.db.engine.sql_engine import get_session_with_current_tenant
+from lucario.db.enums import AccessType, IndexingStatus
 from tests.integration.common_utils.document_acl import get_all_connector_documents
 from tests.integration.common_utils.managers.cc_pair import CCPairManager
 from tests.integration.common_utils.managers.index_attempt import IndexAttemptManager

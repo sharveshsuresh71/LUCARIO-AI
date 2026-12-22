@@ -4,12 +4,12 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 import pytest
 
-from onyx.configs.constants import BlobType
-from onyx.connectors.blob.connector import BlobStorageConnector
-from onyx.connectors.cross_connector_utils.tabular_section_utils import is_tabular_file
-from onyx.connectors.models import Document, HierarchyNode, TabularSection, TextSection
-from onyx.file_processing.extract_file_text import get_file_ext
-from onyx.file_processing.file_types import OnyxFileExtensions
+from lucario.configs.constants import BlobType
+from lucario.connectors.blob.connector import BlobStorageConnector
+from lucario.connectors.cross_connector_utils.tabular_section_utils import is_tabular_file
+from lucario.connectors.models import Document, HierarchyNode, TabularSection, TextSection
+from lucario.file_processing.extract_file_text import get_file_ext
+from lucario.file_processing.file_types import LucarioFileExtensions
 from tests.daily.connectors.utils import set_test_staging_callback
 from tests.utils.secret_names import TestSecret
 
@@ -96,7 +96,7 @@ def blob_connector(
 
 
 @patch(
-    "onyx.file_processing.extract_file_text.get_unstructured_api_key",
+    "lucario.file_processing.extract_file_text.get_unstructured_api_key",
     return_value=None,
 )
 @pytest.mark.parametrize(
@@ -137,14 +137,14 @@ def test_blob_s3_connector(
 
         assert isinstance(section, TextSection)
         file_extension = get_file_ext(doc.semantic_identifier)
-        if file_extension in OnyxFileExtensions.TEXT_AND_DOCUMENT_EXTENSIONS:
+        if file_extension in LucarioFileExtensions.TEXT_AND_DOCUMENT_EXTENSIONS:
             assert len(section.text) > 0
         else:
             assert len(section.text) == 0
 
 
 @patch(
-    "onyx.file_processing.extract_file_text.get_unstructured_api_key",
+    "lucario.file_processing.extract_file_text.get_unstructured_api_key",
     return_value=None,
 )
 @pytest.mark.parametrize(
@@ -198,7 +198,7 @@ def test_blob_s3_cross_region_and_citation_link(
 
 
 @patch(
-    "onyx.file_processing.extract_file_text.get_unstructured_api_key",
+    "lucario.file_processing.extract_file_text.get_unstructured_api_key",
     return_value=None,
 )
 @pytest.mark.parametrize(
@@ -222,7 +222,7 @@ def test_blob_r2_connector(
 
 
 @patch(
-    "onyx.file_processing.extract_file_text.get_unstructured_api_key",
+    "lucario.file_processing.extract_file_text.get_unstructured_api_key",
     return_value=None,
 )
 @pytest.mark.parametrize(
@@ -248,7 +248,7 @@ def test_blob_r2_eu_residency_connector(
 
 
 @patch(
-    "onyx.file_processing.extract_file_text.get_unstructured_api_key",
+    "lucario.file_processing.extract_file_text.get_unstructured_api_key",
     return_value=None,
 )
 @pytest.mark.parametrize(

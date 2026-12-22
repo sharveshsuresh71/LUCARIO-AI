@@ -170,7 +170,7 @@ def _last_user_snippet(messages: list[ChatMessage]) -> str:
 
 
 # Stable phrases from Onyx's secondary-flow prompts whose LLM output feeds
-# back into the pipeline (backend/onyx/prompts/search_prompts.py — both the
+# back into the pipeline (backend/lucario/prompts/search_prompts.py — both the
 # semantic and keyword query-rephrase system prompts share this prefix). For
 # these calls the mock must echo the real question's terms, not filler, or
 # retrieval searches for nonsense and returns nothing.

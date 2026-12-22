@@ -21,7 +21,7 @@ from docker import DockerClient
 from docker.errors import APIError, NotFound
 from docker.models.containers import Container
 
-from onyx.sandbox_proxy.identity_docker import (
+from lucario.sandbox_proxy.identity_docker import (
     DockerEventsLookup,
     _identity_from_container,
 )
@@ -86,9 +86,9 @@ def _run_sandbox_labeled(
         detach=True,
         network=network,
         labels={
-            "onyx.app/component": "craft-sandbox",
-            "onyx.app/sandbox-id": str(sandbox_id),
-            "onyx.app/tenant-id": tenant_id,
+            "lucario.app/component": "craft-sandbox",
+            "lucario.app/sandbox-id": str(sandbox_id),
+            "lucario.app/tenant-id": tenant_id,
         },
         name=name or f"craft-sandbox-test-{str(sandbox_id)[:8]}",
     )

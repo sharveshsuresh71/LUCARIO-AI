@@ -12,16 +12,16 @@ from uuid import uuid4
 
 from sqlalchemy.orm import Session
 
-from onyx.configs.constants import DocumentSource
-from onyx.connectors.google_utils.shared_constants import (
+from lucario.configs.constants import DocumentSource
+from lucario.connectors.google_utils.shared_constants import (
     DB_CREDENTIALS_AUTHENTICATION_METHOD,
     DB_CREDENTIALS_DICT_SERVICE_ACCOUNT_KEY,
     DB_CREDENTIALS_PRIMARY_ADMIN_KEY,
     GoogleOAuthAuthenticationMethod,
 )
-from onyx.connectors.models import InputType
-from onyx.db.enums import AccessType, ConnectorCredentialPairStatus, IndexingStatus
-from onyx.db.models import (
+from lucario.connectors.models import InputType
+from lucario.db.enums import AccessType, ConnectorCredentialPairStatus, IndexingStatus
+from lucario.db.models import (
     Connector,
     ConnectorCredentialPair,
     Credential,
@@ -30,7 +30,7 @@ from onyx.db.models import (
     TargetedReindexJob,
     TargetedReindexJobTarget,
 )
-from onyx.db.search_settings import get_current_search_settings
+from lucario.db.search_settings import get_current_search_settings
 
 _ADMIN_EMAIL = "admin@onyx-test.com"
 

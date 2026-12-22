@@ -9,12 +9,12 @@ from uuid import uuid4
 import pytest
 from sqlalchemy.orm import Session
 
-from onyx.configs.constants import DocumentSource
-from onyx.db.models import Skill, User, UserGroup
-from onyx.db.skill import set_skill_enabled_for_user
-from onyx.skills import built_in as built_in_module
-from onyx.skills.built_in import BuiltInSkillDefinition
-from onyx.skills.push import build_skills_fileset_for_user
+from lucario.configs.constants import DocumentSource
+from lucario.db.models import Skill, User, UserGroup
+from lucario.db.skill import set_skill_enabled_for_user
+from lucario.skills import built_in as built_in_module
+from lucario.skills.built_in import BuiltInSkillDefinition
+from lucario.skills.push import build_skills_fileset_for_user
 from tests.external_dependency_unit.craft.db_helpers import (
     add_user_to_group,
     make_built_in_skill_row,

@@ -10,15 +10,15 @@ from datetime import datetime, timezone
 import pytest
 from sqlalchemy.orm import Session
 
-from onyx.configs.constants import DocumentSource
-from onyx.connectors.models import InputType
-from onyx.db.enums import (
+from lucario.configs.constants import DocumentSource
+from lucario.connectors.models import InputType
+from lucario.db.enums import (
     AccessType,
     ConnectorCredentialPairStatus,
     PermissionSyncStatus,
 )
-from onyx.db.models import Connector, ConnectorCredentialPair, Credential
-from onyx.db.permission_sync_attempt import (
+from lucario.db.models import Connector, ConnectorCredentialPair, Credential
+from lucario.db.permission_sync_attempt import (
     complete_doc_permission_sync_attempt,
     create_doc_permission_sync_attempt,
     get_doc_permission_sync_attempt,

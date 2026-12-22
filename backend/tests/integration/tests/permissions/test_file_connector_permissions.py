@@ -19,8 +19,8 @@ import os
 import httpx
 import pytest
 
-from onyx.db.enums import AccessType, Permission
-from onyx.server.documents.models import DocumentSource
+from lucario.db.enums import AccessType, Permission
+from lucario.server.documents.models import DocumentSource
 from tests.integration.common_utils.constants import API_SERVER_URL
 from tests.integration.common_utils.http_client import client
 from tests.integration.common_utils.managers.cc_pair import CCPairManager

@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 
-from onyx.chat.models import AnswerStreamPart
-from onyx.context.search.models import SearchDoc
-from onyx.server.query_and_chat.streaming_models import (
+from lucario.chat.models import AnswerStreamPart
+from lucario.context.search.models import SearchDoc
+from lucario.server.query_and_chat.streaming_models import (
     AgentResponseStart,
     OverallStop,
     Packet,

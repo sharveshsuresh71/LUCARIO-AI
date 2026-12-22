@@ -14,34 +14,34 @@ from unittest.mock import MagicMock
 import pytest
 from sqlalchemy.orm import Session
 
-from onyx.background.indexing import run_docfetching
-from onyx.configs.constants import DocumentSource
-from onyx.connectors import factory
-from onyx.connectors.capabilities import CredentialCapability
-from onyx.connectors.capability_checks import recorder
-from onyx.connectors.capability_checks.models import (
+from lucario.background.indexing import run_docfetching
+from lucario.configs.constants import DocumentSource
+from lucario.connectors import factory
+from lucario.connectors.capabilities import CredentialCapability
+from lucario.connectors.capability_checks import recorder
+from lucario.connectors.capability_checks.models import (
     CapabilityCheckResult,
     CapabilityCheckStatus,
     CapabilityVerdict,
     CredentialCapabilityReport,
 )
-from onyx.connectors.exceptions import (
+from lucario.connectors.exceptions import (
     ConnectorValidationError,
     UnexpectedValidationError,
 )
-from onyx.connectors.factory import validate_ccpair_for_user
-from onyx.connectors.interfaces import BaseConnector
-from onyx.db.credential_capability import (
+from lucario.connectors.factory import validate_ccpair_for_user
+from lucario.connectors.interfaces import BaseConnector
+from lucario.db.credential_capability import (
     get_capability_report_row,
     upsert_completed_capability_report,
 )
-from onyx.db.enums import (
+from lucario.db.enums import (
     AccessType,
     CapabilityCheckTrigger,
     CapabilityReportRunStatus,
     IndexingStatus,
 )
-from onyx.db.models import ConnectorCredentialPair, IndexAttempt
+from lucario.db.models import ConnectorCredentialPair, IndexAttempt
 from tests.external_dependency_unit.indexing_helpers import (
     cleanup_cc_pair,
     make_cc_pair,

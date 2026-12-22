@@ -20,9 +20,9 @@ from pathlib import Path
 import httpx
 from pydantic import BaseModel
 
-from ee.onyx.server.query_and_chat.models import SendSearchQueryRequest
-from onyx.configs.constants import DocumentSource
-from onyx.context.search.models import BaseFilters
+from ee.lucario.server.query_and_chat.models import SendSearchQueryRequest
+from lucario.configs.constants import DocumentSource
+from lucario.context.search.models import BaseFilters
 
 DEFAULT_TEST_QUERIES = [
     "onboarding checklist",

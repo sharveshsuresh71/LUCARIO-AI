@@ -1,8 +1,8 @@
 import os
 from uuid import uuid4
 
-from onyx.llm.constants import LlmProviderNames
-from onyx.server.manage.llm.models import (
+from lucario.llm.constants import LlmProviderNames
+from lucario.server.manage.llm.models import (
     DefaultModel,
     LLMProviderUpsertRequest,
     LLMProviderView,

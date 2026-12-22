@@ -12,15 +12,15 @@ from uuid import uuid4
 import pytest
 from sqlalchemy.orm import Session
 
-from onyx.configs.constants import DocumentSource
-from onyx.connectors.models import HierarchyNode as PydanticHierarchyNode
-from onyx.db.enums import HierarchyNodeType
-from onyx.db.hierarchy import (
+from lucario.configs.constants import DocumentSource
+from lucario.connectors.models import HierarchyNode as PydanticHierarchyNode
+from lucario.db.enums import HierarchyNodeType
+from lucario.db.hierarchy import (
     ensure_source_node_exists,
     get_hierarchy_node_by_raw_id,
     upsert_hierarchy_nodes_batch,
 )
-from onyx.db.models import HierarchyNode
+from lucario.db.models import HierarchyNode
 
 # Notion can produce parent chains exceeding Python's default recursion limit
 # (sys.setrecursionlimit() defaults to 1000). 1500 is comfortably past that

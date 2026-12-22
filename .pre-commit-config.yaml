@@ -61,7 +61,7 @@ repos:
       - id: uv-run
         name: Check lazy imports
         args:
-          ["--no-project", "--with=lucario-devtools", "ods", "check-lazy-imports"]
+          ["--no-project", "--with=./tools/ods", "ods", "check-lazy-imports"]
         pass_filenames: true
         files: ^backend/(?!\.venv/|scripts/).*\.py$
       - id: uv-run
@@ -76,7 +76,7 @@ repos:
         # release that adds the embedded-copy sync, the extra trigger paths below
         # are harmless no-ops (the cli module's drift test still gates staleness).
         args:
-          ["--no-project", "--with=lucario-devtools", "ods", "generate-compose", "--write"]
+          ["--no-project", "--with=./tools/ods", "ods", "generate-compose", "--write"]
         pass_filenames: false
         files: >-
           (?x)^(
@@ -144,7 +144,7 @@ repos:
         # `ods fmt tf` and `ods lint tf` ship in lucario-devtools (tools/ods), and
         # `--with=lucario-devtools` resolves the published wheel, so both hooks
         # need an ods release before they can run. Tag `ods/` first.
-        args: ["--no-project", "--with=lucario-devtools", "ods", "fmt", "tf"]
+        args: ["--no-project", "--with=./tools/ods", "ods", "fmt", "tf"]
         pass_filenames: true
         files: \.tf$
       - id: uv-run
@@ -154,7 +154,7 @@ repos:
         # an internal value can travel across by accident. Fails on account
         # ids, access key ids, routable IPv4 CIDRs, and email addresses.
         # Append '# public-safe: ok' to accept a line.
-        args: ["--no-project", "--with=lucario-devtools", "ods", "lint", "tf"]
+        args: ["--no-project", "--with=./tools/ods", "ods", "lint", "tf"]
         pass_filenames: true
         files: ^deployment/terraform/.*\.tf$
       - id: uv-run

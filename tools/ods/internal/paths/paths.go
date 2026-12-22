@@ -107,7 +107,7 @@ func BackendDir() (string, error) {
 // ResolveInBackend resolves one provided path to an absolute path inside the
 // backend directory, or fails loudly. Relative paths are tried against the
 // working directory, the backend directory, and the repository root, so the
-// 'backend/onyx/chat' (pre-commit) and 'onyx/chat' (backend-relative) selector
+// 'backend/lucario/chat' (pre-commit) and 'onyx/chat' (backend-relative) selector
 // forms work from any working directory. Every candidate is checked against the
 // backend boundary, so a selector cannot escape it with '..' segments.
 func ResolveInBackend(p string, backendDir string) (string, os.FileInfo, error) {

@@ -10,7 +10,7 @@ from typing import IO
 
 import yaml
 
-from onyx.utils.retry_wrapper import retry_builder
+from lucario.utils.retry_wrapper import retry_builder
 
 
 def _run_command(command: str, stream_output: bool = False) -> tuple[str, str]:

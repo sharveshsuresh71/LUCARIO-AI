@@ -28,9 +28,9 @@ from fastapi_users.authentication import AuthenticationBackend, CookieTransport
 from fastapi_users.jwt import decode_jwt
 from httpx_oauth.oauth2 import BaseOAuth2
 
-from onyx.auth.mobile_sso.code_store import consume_sso_code
-from onyx.auth.users import STATE_TOKEN_AUDIENCE, generate_pkce_pair, get_oauth_router
-from onyx.error_handling.exceptions import register_onyx_exception_handlers
+from lucario.auth.mobile_sso.code_store import consume_sso_code
+from lucario.auth.users import STATE_TOKEN_AUDIENCE, generate_pkce_pair, get_oauth_router
+from lucario.error_handling.exceptions import register_onyx_exception_handlers
 
 _STATE_SECRET = "test-secret"
 _MINTED_TOKEN = "minted_session_token"
@@ -144,7 +144,7 @@ def _authorize_and_get_state(client: TestClient, params: dict[str, str]) -> str:
 def _callback(client: TestClient, state: str) -> httpx.Response:
     # Every callback test resolves the tenant the same way; centralize the patch.
     with patch(
-        "onyx.auth.users.fetch_ee_implementation_or_noop",
+        "lucario.auth.users.fetch_ee_implementation_or_noop",
         # Dispatch arity varies by target. This test guards the mobile bridge,
         # not the resolver signature.
         return_value=lambda *_args: "tenant_1",

@@ -22,32 +22,32 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.exc import OperationalError, ProgrammingError
 from sqlalchemy.pool import QueuePool
 
-from onyx.configs.app_configs import POSTGRES_API_SERVER_POOL_SIZE, POSTGRES_DB
-from onyx.db.engine import shard_registry, shard_routing, shard_version
-from onyx.db.engine.shard_registry import (
+from lucario.configs.app_configs import POSTGRES_API_SERVER_POOL_SIZE, POSTGRES_DB
+from lucario.db.engine import shard_registry, shard_routing, shard_version
+from lucario.db.engine.shard_registry import (
     ShardConfigurationError,
     get_catalog_engine,
     get_shard_specs,
 )
-from onyx.db.engine.shard_routing import (
+from lucario.db.engine.shard_routing import (
     get_engine_for_tenant,
     get_shard_for_tenant,
     invalidate_shard_cache,
 )
-from onyx.db.engine.shard_version import (
+from lucario.db.engine.shard_version import (
     bump_shard_map_version,
     poll_shard_map_version,
     reset_shard_map_version_poller,
     shard_map_propagation_seconds,
 )
-from onyx.db.engine.sql_engine import (
+from lucario.db.engine.sql_engine import (
     SYNC_DB_API,
     SqlEngine,
     build_connection_string,
     get_catalog_session,
     get_session_with_tenant,
 )
-from onyx.db.models import PublicBase, TenantShard
+from lucario.db.models import PublicBase, TenantShard
 from tests.external_dependency_unit.db.shard_test_utils import (
     DEFAULT_SHARD,
     schema_exists,
@@ -318,7 +318,7 @@ def test_shard_pool_settings_are_rejected_at_config_parse(
     """
     import importlib
 
-    from onyx.configs import app_configs
+    from lucario.configs import app_configs
 
     for value, setting in (
         ("0", "ONYX_DB_SHARD_POOL_SIZE"),
@@ -339,7 +339,7 @@ def test_zero_overflow_is_a_valid_shard_setting(
     """Unlike pool_size, 0 overflow is meaningful — it means no growth past pool_size."""
     import importlib
 
-    from onyx.configs import app_configs
+    from lucario.configs import app_configs
 
     with mock.patch.dict(os.environ, {"ONYX_DB_SHARD_POOL_OVERFLOW": "0"}):
         importlib.reload(app_configs)
@@ -357,7 +357,7 @@ def test_shard_engines_are_actually_built_with_their_own_pool(
     return value, so a regression in the engine wiring cannot pass while the helper
     stays correct.
     """
-    from onyx.db.engine.async_sql_engine import (
+    from lucario.db.engine.async_sql_engine import (
         abandon_async_engines,
         get_async_engine_for_shard,
     )
@@ -479,7 +479,7 @@ def test_schema_creation_follows_the_shard_map(
     seeds it through a shard-routed session — writing into a schema that does not
     exist on that database.
     """
-    from ee.onyx.server.tenants.schema_management import create_schema_if_not_exists
+    from ee.lucario.server.tenants.schema_management import create_schema_if_not_exists
 
     tenant_id = f"tenant_{uuid4()}"
     _set_tenant_shard(tenant_id, SECOND_SHARD)
@@ -504,7 +504,7 @@ def test_drop_schema_follows_the_shard_map(two_shards: dict[str, Any]) -> None:
 
     A default-pinned drop would silently no-op, leaving the real schema behind.
     """
-    from ee.onyx.server.tenants.schema_management import drop_schema
+    from ee.lucario.server.tenants.schema_management import drop_schema
 
     tenant_b = two_shards["tenant_b"]
     second_engine = shard_registry.get_engine_for_shard(SECOND_SHARD)
@@ -520,7 +520,7 @@ def test_alembic_url_targets_the_tenants_shard(two_shards: dict[str, Any]) -> No
 
     Checked at the URL level because running the full tree per test is far too slow.
     """
-    from ee.onyx.server.tenants.schema_management import _tenant_connection_string
+    from ee.lucario.server.tenants.schema_management import _tenant_connection_string
 
     url_a = _tenant_connection_string(two_shards["tenant_a"])
     url_b = _tenant_connection_string(two_shards["tenant_b"])
@@ -725,7 +725,7 @@ def test_run_alembic_migrations_targets_the_tenants_shard(
     """
     import sqlalchemy.ext.asyncio as sa_asyncio
 
-    from ee.onyx.server.tenants.schema_management import run_alembic_migrations
+    from ee.lucario.server.tenants.schema_management import run_alembic_migrations
 
     def _capture(url: Any, *_: Any, **__: Any) -> Any:
         raise _CapturedAlembicURL(str(url))
@@ -824,7 +824,7 @@ async def isolated_async_engines() -> AsyncGenerator[None, None]:
     whatever is cached on the way in without touching it, and dispose properly on the
     way out, when the engines do belong to this loop.
     """
-    from onyx.db.engine.async_sql_engine import (
+    from lucario.db.engine.async_sql_engine import (
         abandon_async_engines,
         reset_sqlalchemy_async_engine,
     )
@@ -845,7 +845,7 @@ async def test_async_sessions_reach_different_physical_databases(
     PAT, SAML, and token-refresh work for a migrated tenant would read a stale
     schema on the old database and write to an abandoned copy.
     """
-    from onyx.db.engine.async_sql_engine import get_async_session_context_manager
+    from lucario.db.engine.async_sql_engine import get_async_session_context_manager
 
     async with get_async_session_context_manager(two_shards["tenant_a"]) as session:
         db_a = str((await session.execute(text("SELECT current_database()"))).scalar())
@@ -863,7 +863,7 @@ async def test_async_engine_is_reused_per_shard(
     isolated_async_engines: None,  # noqa: ARG001
 ) -> None:
     """One engine per shard, not one per call — pools must not multiply."""
-    from onyx.db.engine.async_sql_engine import get_async_engine_for_tenant
+    from lucario.db.engine.async_sql_engine import get_async_engine_for_tenant
 
     first = await get_async_engine_for_tenant(two_shards["tenant_b"])
     second = await get_async_engine_for_tenant(two_shards["tenant_b"])

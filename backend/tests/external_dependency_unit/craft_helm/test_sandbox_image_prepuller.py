@@ -43,8 +43,8 @@ import yaml
 
 from tests.common.paths import find_ancestor_containing
 
-_REPO_ROOT = find_ancestor_containing("deployment/helm/charts/onyx")
-_CHART_DIR = _REPO_ROOT / "deployment" / "helm" / "charts" / "onyx"
+_REPO_ROOT = find_ancestor_containing("deployment/helm/charts/lucario")
+_CHART_DIR = _REPO_ROOT / "deployment" / "helm" / "charts" / "lucario"
 _PREPULLER_TEMPLATE = "templates/sandbox-image-prepuller.yaml"
 _PODTEMPLATE_TEMPLATE = "templates/sandbox-podtemplate.yaml"
 

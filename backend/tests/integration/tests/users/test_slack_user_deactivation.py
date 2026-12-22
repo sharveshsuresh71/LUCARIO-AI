@@ -14,11 +14,11 @@ from datetime import datetime, timedelta, timezone
 
 import redis
 
-from ee.onyx.server.license.models import LicenseMetadata, LicenseSource, PlanType
-from onyx.configs.app_configs import REDIS_DB_NUMBER, REDIS_HOST, REDIS_PORT
-from onyx.db.engine.sql_engine import get_session_with_current_tenant
-from onyx.db.users import add_slack_user_if_not_exists
-from onyx.server.settings.models import ApplicationStatus
+from ee.lucario.server.license.models import LicenseMetadata, LicenseSource, PlanType
+from lucario.configs.app_configs import REDIS_DB_NUMBER, REDIS_HOST, REDIS_PORT
+from lucario.db.engine.sql_engine import get_session_with_current_tenant
+from lucario.db.users import add_slack_user_if_not_exists
+from lucario.server.settings.models import ApplicationStatus
 from tests.integration.common_utils.constants import API_SERVER_URL
 from tests.integration.common_utils.http_client import client
 from tests.integration.common_utils.managers.user import UserManager

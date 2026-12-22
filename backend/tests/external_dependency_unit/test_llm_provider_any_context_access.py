@@ -4,13 +4,13 @@ from uuid import uuid4
 
 from sqlalchemy.orm import Session
 
-from onyx.db.llm import (
+from lucario.db.llm import (
     fetch_all_llm_providers_accessible_in_any_context,
     remove_llm_provider,
     upsert_llm_provider,
 )
-from onyx.db.models import User
-from onyx.server.manage.llm.models import (
+from lucario.db.models import User
+from lucario.server.manage.llm.models import (
     LLMProviderUpsertRequest,
     ModelConfigurationUpsertRequest,
 )

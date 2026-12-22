@@ -5,10 +5,10 @@ delegates to the projection the UI reads, so asserting one asserts both."""
 import pytest
 from sqlalchemy.orm import Session
 
-from ee.onyx.db.analytics import user_can_view_assistant_stats
-from onyx.db.enums import Permission
-from onyx.db.models import User
-from onyx.db.persona import can_view_persona_stats
+from ee.lucario.db.analytics import user_can_view_assistant_stats
+from lucario.db.enums import Permission
+from lucario.db.models import User
+from lucario.db.persona import can_view_persona_stats
 from tests.external_dependency_unit.conftest import create_test_user
 from tests.external_dependency_unit.db.agent_sharing_helpers import create_test_persona
 

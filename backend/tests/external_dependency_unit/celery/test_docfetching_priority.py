@@ -15,24 +15,24 @@ from uuid import uuid4
 import pytest
 from sqlalchemy.orm import Session
 
-from onyx.background.celery.tasks.docfetching.task_creation_utils import (
+from lucario.background.celery.tasks.docfetching.task_creation_utils import (
     try_creating_docfetching_task,
 )
-from onyx.configs.constants import DocumentSource, OnyxCeleryPriority
-from onyx.connectors.models import InputType
-from onyx.db.enums import (
+from lucario.configs.constants import DocumentSource, LucarioCeleryPriority
+from lucario.connectors.models import InputType
+from lucario.db.enums import (
     AccessType,
     ConnectorCredentialPairStatus,
     EmbeddingPrecision,
     IndexModelStatus,
 )
-from onyx.db.models import (
+from lucario.db.models import (
     Connector,
     ConnectorCredentialPair,
     Credential,
     SearchSettings,
 )
-from onyx.redis.redis_pool import get_redis_client
+from lucario.redis.redis_pool import get_redis_client
 from shared_configs.configs import POSTGRES_DEFAULT_SCHEMA_STANDARD_VALUE
 
 
@@ -120,20 +120,20 @@ class TestDocfetchingTaskPriorityWithRealObjects:
         "has_successful_index,expected_priority",
         [
             # First-time indexing (no last_successful_index_time) should get HIGH priority
-            (False, OnyxCeleryPriority.HIGH),
+            (False, LucarioCeleryPriority.HIGH),
             # Re-indexing (has last_successful_index_time) should get MEDIUM priority
-            (True, OnyxCeleryPriority.MEDIUM),
+            (True, LucarioCeleryPriority.MEDIUM),
         ],
     )
     @patch(
-        "onyx.background.celery.tasks.docfetching.task_creation_utils.IndexingCoordination.try_create_index_attempt"
+        "lucario.background.celery.tasks.docfetching.task_creation_utils.IndexingCoordination.try_create_index_attempt"
     )
     def test_priority_based_on_last_successful_index_time(
         self,
         mock_try_create_index_attempt: MagicMock,
         db_session: Session,
         has_successful_index: bool,
-        expected_priority: OnyxCeleryPriority,
+        expected_priority: LucarioCeleryPriority,
     ) -> None:
         """
         Test that first-time indexing connectors get higher priority than re-indexing.
@@ -204,7 +204,7 @@ class TestDocfetchingTaskPriorityWithRealObjects:
         )
 
     @patch(
-        "onyx.background.celery.tasks.docfetching.task_creation_utils.IndexingCoordination.try_create_index_attempt"
+        "lucario.background.celery.tasks.docfetching.task_creation_utils.IndexingCoordination.try_create_index_attempt"
     )
     def test_no_task_created_when_deleting(
         self,
@@ -250,7 +250,7 @@ class TestDocfetchingTaskPriorityWithRealObjects:
         mock_try_create_index_attempt.assert_not_called()
 
     @patch(
-        "onyx.background.celery.tasks.docfetching.task_creation_utils.IndexingCoordination.try_create_index_attempt"
+        "lucario.background.celery.tasks.docfetching.task_creation_utils.IndexingCoordination.try_create_index_attempt"
     )
     def test_redis_lock_prevents_concurrent_task_creation(
         self,
@@ -290,7 +290,7 @@ class TestDocfetchingTaskPriorityWithRealObjects:
         )
 
         # Acquire the lock before calling the function
-        from onyx.configs.constants import DANSWER_REDIS_FUNCTION_LOCK_PREFIX
+        from lucario.configs.constants import DANSWER_REDIS_FUNCTION_LOCK_PREFIX
 
         lock = redis_client.lock(
             DANSWER_REDIS_FUNCTION_LOCK_PREFIX + "try_creating_indexing_task",
@@ -322,7 +322,7 @@ class TestDocfetchingTaskPriorityWithRealObjects:
                 lock.release()
 
     @patch(
-        "onyx.background.celery.tasks.docfetching.task_creation_utils.IndexingCoordination.try_create_index_attempt"
+        "lucario.background.celery.tasks.docfetching.task_creation_utils.IndexingCoordination.try_create_index_attempt"
     )
     def test_lock_released_after_successful_task_creation(
         self,

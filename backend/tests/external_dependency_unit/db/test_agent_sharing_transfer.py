@@ -8,10 +8,10 @@ from uuid import UUID
 import pytest
 from sqlalchemy.orm import Session
 
-from onyx.db.enums import AccountType, PersonaSharePermission
-from onyx.db.models import Persona__User
-from onyx.db.persona import transfer_persona_ownership
-from onyx.db.persona_sharing import persona_ownership_is_vacant
+from lucario.db.enums import AccountType, PersonaSharePermission
+from lucario.db.models import Persona__User
+from lucario.db.persona import transfer_persona_ownership
+from lucario.db.persona_sharing import persona_ownership_is_vacant
 from tests.external_dependency_unit.conftest import create_test_user
 from tests.external_dependency_unit.db.agent_sharing_helpers import (
     create_test_persona,

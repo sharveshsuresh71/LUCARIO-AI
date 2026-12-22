@@ -7,8 +7,8 @@ import json
 import pytest
 from sqlalchemy import text
 
-from onyx.configs.constants import ANONYMOUS_USER_UUID, DEFAULT_BOOST
-from onyx.db.engine.sql_engine import get_session_with_current_tenant
+from lucario.configs.constants import ANONYMOUS_USER_UUID, DEFAULT_BOOST
+from lucario.db.engine.sql_engine import get_session_with_current_tenant
 from tests.integration.common_utils.reset import downgrade_postgres, upgrade_postgres
 
 

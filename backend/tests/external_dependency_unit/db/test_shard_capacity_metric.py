@@ -14,12 +14,12 @@ from uuid import uuid4
 import pytest
 from sqlalchemy.exc import OperationalError
 
-from onyx.db.engine import shard_registry, shard_routing, tenant_utils
-from onyx.db.engine.shard_registry import get_engine_for_shard
-from onyx.db.engine.shard_routing import invalidate_shard_cache
-from onyx.db.engine.sql_engine import SqlEngine
-from onyx.server.metrics import shard_capacity
-from onyx.server.metrics.shard_capacity import ShardCapacityCollector
+from lucario.db.engine import shard_registry, shard_routing, tenant_utils
+from lucario.db.engine.shard_registry import get_engine_for_shard
+from lucario.db.engine.shard_routing import invalidate_shard_cache
+from lucario.db.engine.sql_engine import SqlEngine
+from lucario.server.metrics import shard_capacity
+from lucario.server.metrics.shard_capacity import ShardCapacityCollector
 from tests.external_dependency_unit.db.shard_test_utils import (
     DEFAULT_SHARD,
     create_schema,

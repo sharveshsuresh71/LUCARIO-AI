@@ -15,16 +15,16 @@ import time
 from scripts.debugging.opensearch.constants import DEV_TENANT_ID
 from scripts.debugging.opensearch.embedding_io import load_query_embedding_from_file
 
-from onyx.configs.chat_configs import NUM_RETURNED_HITS
-from onyx.context.search.enums import QueryType
-from onyx.context.search.models import IndexFilters
-from onyx.db.engine.sql_engine import SqlEngine, get_session_with_current_tenant
-from onyx.db.search_settings import get_current_search_settings
-from onyx.document_index.interfaces_new import TenantState
-from onyx.document_index.opensearch.opensearch_document_index import (
+from lucario.configs.chat_configs import NUM_RETURNED_HITS
+from lucario.context.search.enums import QueryType
+from lucario.context.search.models import IndexFilters
+from lucario.db.engine.sql_engine import SqlEngine, get_session_with_current_tenant
+from lucario.db.search_settings import get_current_search_settings
+from lucario.document_index.interfaces_new import TenantState
+from lucario.document_index.opensearch.opensearch_document_index import (
     OpenSearchDocumentIndex,
 )
-from onyx.indexing.models import IndexingSetting
+from lucario.indexing.models import IndexingSetting
 from shared_configs.configs import MULTI_TENANT
 from shared_configs.contextvars import (
     CURRENT_TENANT_ID_CONTEXTVAR,

@@ -6,7 +6,7 @@ import (
 	"net/http"
 )
 
-// CredentialUpsert mirrors CredentialBase (backend/onyx/server/documents/models.py).
+// CredentialUpsert mirrors CredentialBase (backend/lucario/server/documents/models.py).
 type CredentialUpsert struct {
 	CredentialJSON map[string]any `json:"credential_json"`
 	AdminPublic    bool           `json:"admin_public"`

@@ -24,11 +24,11 @@ from jwt.algorithms import RSAAlgorithm  # ty: ignore[possibly-missing-import]
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-import onyx.auth.jwt as jwt_module
-import onyx.auth.users as users_module
-from onyx.db.engine.async_sql_engine import get_async_session_context_manager
-from onyx.db.models import User
-from onyx.server.security.store import _build_env_defaults
+import lucario.auth.jwt as jwt_module
+import lucario.auth.users as users_module
+from lucario.db.engine.async_sql_engine import get_async_session_context_manager
+from lucario.db.models import User
+from lucario.server.security.store import _build_env_defaults
 from tests.external_dependency_unit.conftest import create_test_user
 
 

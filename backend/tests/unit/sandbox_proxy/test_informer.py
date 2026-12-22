@@ -3,7 +3,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 from kubernetes import client
 
-from onyx.sandbox_proxy.identity_k8s import K8sInformerLookup, _identity_from_pod
+from lucario.sandbox_proxy.identity_k8s import K8sInformerLookup, _identity_from_pod
 
 
 def _make_pod(
@@ -18,9 +18,9 @@ def _make_pod(
     if managed_by is not None:
         labels["app.kubernetes.io/managed-by"] = managed_by
     if sandbox_id is not None:
-        labels["onyx.app/sandbox-id"] = sandbox_id
+        labels["lucario.app/sandbox-id"] = sandbox_id
     if tenant_id is not None:
-        labels["onyx.app/tenant-id"] = tenant_id
+        labels["lucario.app/tenant-id"] = tenant_id
     return client.V1Pod(
         metadata=client.V1ObjectMeta(name=name, labels=labels),
         status=client.V1PodStatus(pod_ip=pod_ip),
@@ -148,7 +148,7 @@ def test_synced_clears_after_watch_loop_returns_cleanly() -> None:
         def stop(self) -> None:
             pass
 
-    with patch("onyx.sandbox_proxy.identity_k8s.watch.Watch", _StubWatch):
+    with patch("lucario.sandbox_proxy.identity_k8s.watch.Watch", _StubWatch):
         lookup._run()
 
     assert lookup._initial_sync_done.is_set()

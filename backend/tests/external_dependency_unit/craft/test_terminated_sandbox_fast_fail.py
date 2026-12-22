@@ -12,9 +12,9 @@ from typing import Callable
 import pytest
 from sqlalchemy.orm import Session
 
-from onyx.db.enums import SandboxStatus
-from onyx.db.models import Sandbox, User
-from onyx.server.features.build.sandbox.opencode.event_bus import PodEventBus
+from lucario.db.enums import SandboxStatus
+from lucario.db.models import Sandbox, User
+from lucario.server.features.build.sandbox.opencode.event_bus import PodEventBus
 from tests.common.craft.stubs import StubSandboxManager
 
 

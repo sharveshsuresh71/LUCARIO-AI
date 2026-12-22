@@ -12,9 +12,9 @@ protocol drift.
 
 import pytest
 
-from onyx.llm.constants import LlmProviderNames
-from onyx.llm.models import ChatCompletionMessage, UserMessage
-from onyx.llm.multi_llm import LitellmLLM
+from lucario.llm.constants import LlmProviderNames
+from lucario.llm.models import ChatCompletionMessage, UserMessage
+from lucario.llm.multi_llm import LitellmLLM
 from tests.utils.secret_names import TestSecret
 
 pytestmark = pytest.mark.nightly

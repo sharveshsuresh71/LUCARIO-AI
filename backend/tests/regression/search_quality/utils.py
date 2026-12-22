@@ -17,15 +17,15 @@ from ragas.metrics import (  # ty: ignore[unresolved-import]
 )
 from sqlalchemy.orm import Session
 
-from onyx.configs.constants import DocumentSource
-from onyx.context.search.models import IndexFilters, SavedSearchDoc
-from onyx.db.engine.sql_engine import get_session_with_tenant
-from onyx.db.models import Document, FederatedConnector
-from onyx.db.search_settings import get_current_search_settings
-from onyx.document_index.factory import get_default_document_index
-from onyx.document_index.interfaces_new import DocumentSectionRequest
-from onyx.prompts.prompt_utils import build_doc_context_str
-from onyx.utils.logger import setup_logger
+from lucario.configs.constants import DocumentSource
+from lucario.context.search.models import IndexFilters, SavedSearchDoc
+from lucario.db.engine.sql_engine import get_session_with_tenant
+from lucario.db.models import Document, FederatedConnector
+from lucario.db.search_settings import get_current_search_settings
+from lucario.document_index.factory import get_default_document_index
+from lucario.document_index.interfaces_new import DocumentSectionRequest
+from lucario.prompts.prompt_utils import build_doc_context_str
+from lucario.utils.logger import setup_logger
 from tests.regression.search_quality.models import (
     CombinedMetrics,
     GroundTruth,

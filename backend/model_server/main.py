@@ -17,9 +17,9 @@ from model_server.ca_certs import configure_trusted_ca_bundle
 from model_server.encoders import router as encoders_router
 from model_server.management_endpoints import router as management_router
 from model_server.utils import get_cgroup_cpu_limit, get_gpu_type
-from onyx import __version__
-from onyx.utils.logger import setup_logger, setup_uvicorn_logger
-from onyx.utils.middleware import (
+from lucario import __version__
+from lucario.utils.logger import setup_logger, setup_uvicorn_logger
+from lucario.utils.middleware import (
     add_onyx_request_id_middleware,
     add_onyx_tenant_id_middleware,
 )
@@ -120,7 +120,7 @@ def get_model_app() -> FastAPI:
         title="Onyx Model Server", version=__version__, lifespan=lifespan
     )
     if SENTRY_DSN:
-        from onyx.configs.sentry import init_sentry
+        from lucario.configs.sentry import init_sentry
 
         init_sentry(
             traces_sample_rate=SENTRY_TRACES_SAMPLE_RATE,

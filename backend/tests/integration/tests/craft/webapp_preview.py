@@ -17,8 +17,8 @@ from uuid import UUID
 import httpx
 import pytest
 
-from onyx.server.features.build.sandbox.nextjs_dev import WEBAPP_PACKAGE_JSON_PATH
-from onyx.server.features.build.sandbox.session_workspace import SESSIONS_ROOT
+from lucario.server.features.build.sandbox.nextjs_dev import WEBAPP_PACKAGE_JSON_PATH
+from lucario.server.features.build.sandbox.session_workspace import SESSIONS_ROOT
 from tests.integration.common_utils.constants import API_SERVER_URL
 from tests.integration.common_utils.http_client import client
 from tests.integration.common_utils.test_models import DATestUser

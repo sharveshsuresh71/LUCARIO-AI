@@ -17,22 +17,22 @@ from scripts.tenant_cleanup.on_pod_scripts.cleanup_tenant_schema import (
 from sqlalchemy import text
 from sqlalchemy.exc import OperationalError, ProgrammingError
 
-from ee.onyx.server.tenants.schema_management import create_schema_if_not_exists
-from onyx.db import tenant_shard as tenant_shard_module
-from onyx.db.engine import shard_registry, shard_routing
-from onyx.db.engine.shard_registry import (
+from ee.lucario.server.tenants.schema_management import create_schema_if_not_exists
+from lucario.db import tenant_shard as tenant_shard_module
+from lucario.db.engine import shard_registry, shard_routing
+from lucario.db.engine.shard_registry import (
     ShardConfigurationError,
     get_catalog_engine,
     get_engine_for_shard,
 )
-from onyx.db.engine.shard_routing import (
+from lucario.db.engine.shard_routing import (
     get_shard_for_new_tenant,
     invalidate_shard_cache,
 )
-from onyx.db.engine.shard_version import reset_shard_map_version_poller
-from onyx.db.engine.sql_engine import SqlEngine
-from onyx.db.models import PublicBase, TenantShard, UserTenantMapping
-from onyx.db.tenant_shard import clear_tenant_placement, record_tenant_placement
+from lucario.db.engine.shard_version import reset_shard_map_version_poller
+from lucario.db.engine.sql_engine import SqlEngine
+from lucario.db.models import PublicBase, TenantShard, UserTenantMapping
+from lucario.db.tenant_shard import clear_tenant_placement, record_tenant_placement
 from tests.external_dependency_unit.db.shard_test_utils import (
     DEFAULT_SHARD,
     create_schema,
@@ -293,7 +293,7 @@ def test_rollback_keeps_the_mapping_when_the_schema_drop_fails(
 ) -> None:
     """The mapping is the only route to the schema. Clearing it after a failed drop
     strands the schema on a shard nothing can resolve."""
-    import ee.onyx.server.tenants.provisioning as provisioning
+    import ee.lucario.server.tenants.provisioning as provisioning
 
     tenant_id = f"tenant_{uuid4()}"
     placement_on_second_shard["created"].append(tenant_id)

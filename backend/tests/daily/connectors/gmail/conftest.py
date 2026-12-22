@@ -4,8 +4,8 @@ from typing import Any
 
 import pytest
 
-from onyx.connectors.gmail.connector import GmailConnector
-from onyx.connectors.google_utils.shared_constants import (
+from lucario.connectors.gmail.connector import GmailConnector
+from lucario.connectors.google_utils.shared_constants import (
     DB_CREDENTIALS_AUTHENTICATION_METHOD,
     DB_CREDENTIALS_DICT_SERVICE_ACCOUNT_KEY,
     DB_CREDENTIALS_DICT_TOKEN_KEY,

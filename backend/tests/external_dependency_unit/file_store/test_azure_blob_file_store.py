@@ -23,9 +23,9 @@ from urllib.parse import urlparse
 import pytest
 from sqlalchemy.orm import Session
 
-from onyx.configs.constants import FileOrigin
-from onyx.file_store.azure_blob_file_store import AzureBlobBackedFileStore
-from onyx.utils.logger import setup_logger
+from lucario.configs.constants import FileOrigin
+from lucario.file_store.azure_blob_file_store import AzureBlobBackedFileStore
+from lucario.utils.logger import setup_logger
 
 logger = setup_logger()
 
@@ -361,7 +361,7 @@ class TestAzureBlobBackedFileStore:
         object_key = file_store._get_object_key(file_id)
 
         with patch(
-            "onyx.file_store.azure_blob_file_store.upsert_filerecord",
+            "lucario.file_store.azure_blob_file_store.upsert_filerecord",
             side_effect=RuntimeError("simulated DB failure"),
         ):
             with pytest.raises(RuntimeError, match="simulated DB failure"):
@@ -393,7 +393,7 @@ class TestAzureBlobBackedFileStore:
         )
 
         with patch(
-            "onyx.file_store.azure_blob_file_store.upsert_filerecord",
+            "lucario.file_store.azure_blob_file_store.upsert_filerecord",
             side_effect=RuntimeError("simulated DB failure"),
         ):
             with pytest.raises(RuntimeError, match="simulated DB failure"):

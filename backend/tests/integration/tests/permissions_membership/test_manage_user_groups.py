@@ -14,8 +14,8 @@ from uuid import uuid4
 
 import pytest
 
-from ee.onyx.server.user_group.models import UserGroup as UserGroupSnapshot
-from onyx.db.enums import AccessType, Permission
+from ee.lucario.server.user_group.models import UserGroup as UserGroupSnapshot
+from lucario.db.enums import AccessType, Permission
 from tests.integration.common_utils.managers.cc_pair import CCPairManager
 from tests.integration.common_utils.managers.document_set import DocumentSetManager
 from tests.integration.common_utils.managers.persona import PersonaManager

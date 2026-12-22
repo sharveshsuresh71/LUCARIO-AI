@@ -6,7 +6,7 @@ from unittest.mock import MagicMock
 import pytest
 from docker import DockerClient
 
-from onyx.sandbox_proxy.identity_docker import (
+from lucario.sandbox_proxy.identity_docker import (
     DockerEventsLookup,
     _identity_from_container,
 )
@@ -31,11 +31,11 @@ def _make_container(
     """
     labels: dict[str, str] = {}
     if component is not None:
-        labels["onyx.app/component"] = component
+        labels["lucario.app/component"] = component
     if sandbox_id is not None:
-        labels["onyx.app/sandbox-id"] = sandbox_id
+        labels["lucario.app/sandbox-id"] = sandbox_id
     if tenant_id is not None:
-        labels["onyx.app/tenant-id"] = tenant_id
+        labels["lucario.app/tenant-id"] = tenant_id
 
     networks: dict[str, dict[str, str]] = {}
     if ip is not None:

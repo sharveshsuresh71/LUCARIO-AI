@@ -13,9 +13,9 @@ from uuid import uuid4
 import pytest
 from sqlalchemy.orm import Session
 
-from onyx.db.models import Document as DBDocument
-from onyx.kg.models import KGStage
-from onyx.tools.tool_implementations.open_url.open_url_tool import (
+from lucario.db.models import Document as DBDocument
+from lucario.kg.models import KGStage
+from lucario.tools.tool_implementations.open_url.open_url_tool import (
     _resolve_urls_to_document_ids,
 )
 

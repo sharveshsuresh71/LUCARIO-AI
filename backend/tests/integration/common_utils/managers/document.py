@@ -3,9 +3,9 @@ from uuid import uuid4
 from sqlalchemy import and_, select
 from sqlalchemy.orm import Session
 
-from onyx.configs.constants import DocumentSource
-from onyx.db.enums import AccessType
-from onyx.db.models import ConnectorCredentialPair, DocumentByConnectorCredentialPair
+from lucario.configs.constants import DocumentSource
+from lucario.db.enums import AccessType
+from lucario.db.models import ConnectorCredentialPair, DocumentByConnectorCredentialPair
 from tests.integration.common_utils.constants import API_SERVER_URL, NUM_DOCS
 from tests.integration.common_utils.http_client import client
 from tests.integration.common_utils.managers.api_key import DATestAPIKey

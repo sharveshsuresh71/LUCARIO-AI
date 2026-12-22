@@ -17,14 +17,14 @@ from uuid import UUID, uuid4
 import pytest
 from kubernetes.client.rest import ApiException
 
-from onyx.cache import factory
-from onyx.cache.interface import CacheBackendType
-from onyx.db.enums import SandboxStatus
-from onyx.server.features.build.sandbox.kubernetes import kubernetes_sandbox_manager
-from onyx.server.features.build.sandbox.kubernetes.kubernetes_sandbox_manager import (
+from lucario.cache import factory
+from lucario.cache.interface import CacheBackendType
+from lucario.db.enums import SandboxStatus
+from lucario.server.features.build.sandbox.kubernetes import kubernetes_sandbox_manager
+from lucario.server.features.build.sandbox.kubernetes.kubernetes_sandbox_manager import (
     KubernetesSandboxManager,
 )
-from onyx.server.features.build.sandbox.models import (
+from lucario.server.features.build.sandbox.models import (
     SandboxInfo,
     SandboxProvisionContentionError,
 )
@@ -159,7 +159,7 @@ def _provision(
         sandbox_id=sandbox_id,
         user_id=uuid4(),
         tenant_id=POSTGRES_DEFAULT_SCHEMA_STANDARD_VALUE,
-        onyx_pat="test-pat",
+        lucario_pat="test-pat",
         provisioning_attempt_number=1,
     )
 

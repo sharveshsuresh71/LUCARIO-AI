@@ -6,7 +6,7 @@ import (
 	"net/http"
 )
 
-// APIKeyArgs mirrors APIKeyArgs (backend/onyx/server/api_key/models.py).
+// APIKeyArgs mirrors APIKeyArgs (backend/lucario/server/api_key/models.py).
 type APIKeyArgs struct {
 	Name     *string `json:"name"`
 	GroupIDs []int64 `json:"group_ids"`
@@ -21,7 +21,7 @@ func (a APIKeyArgs) normalized() APIKeyArgs {
 	return a
 }
 
-// UserGroupInfo mirrors UserGroupInfo (backend/onyx/server/models.py).
+// UserGroupInfo mirrors UserGroupInfo (backend/lucario/server/models.py).
 type UserGroupInfo struct {
 	ID   int64  `json:"id"`
 	Name string `json:"name"`

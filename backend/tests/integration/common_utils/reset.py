@@ -7,21 +7,21 @@ from alembic import command
 from alembic.config import Config
 from sqlalchemy.orm import Session
 
-from onyx.configs.app_configs import (
+from lucario.configs.app_configs import (
     POSTGRES_HOST,
     POSTGRES_PASSWORD,
     POSTGRES_PORT,
     POSTGRES_USER,
 )
-from onyx.db.engine.sql_engine import (
+from lucario.db.engine.sql_engine import (
     SYNC_DB_API,
     build_connection_string,
     get_session_with_current_tenant,
 )
-from onyx.db.swap_index import check_and_perform_index_swap
-from onyx.file_store.file_store import get_default_file_store
-from onyx.setup import setup_postgres
-from onyx.utils.logger import setup_logger
+from lucario.db.swap_index import check_and_perform_index_swap
+from lucario.file_store.file_store import get_default_file_store
+from lucario.setup import setup_postgres
+from lucario.utils.logger import setup_logger
 from tests.integration.common_utils.timeout import run_with_timeout_multiproc
 
 logger = setup_logger()
@@ -320,8 +320,8 @@ def _seed_dev_license_if_set(db_session: Session) -> None:
     if blob.startswith(_PEM_BEGIN) and blob.endswith(_PEM_END):
         blob = "\n".join(blob.split("\n")[1:-1]).strip()
 
-    from ee.onyx.db.license import upsert_license
-    from ee.onyx.utils.license import verify_license_signature
+    from ee.lucario.db.license import upsert_license
+    from ee.lucario.utils.license import verify_license_signature
 
     verify_license_signature(blob)
     upsert_license(db_session, blob)

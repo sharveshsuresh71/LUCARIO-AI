@@ -1,5 +1,5 @@
-from onyx.db.enums import EndpointPolicy
-from onyx.external_apps.matching.engine import MatchedAction, actions_requiring_approval
+from lucario.db.enums import EndpointPolicy
+from lucario.external_apps.matching.engine import MatchedAction, actions_requiring_approval
 
 
 def _action(action_type: str, policy: EndpointPolicy) -> MatchedAction:

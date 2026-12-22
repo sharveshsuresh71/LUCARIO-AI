@@ -14,12 +14,12 @@ from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.orm import Session
 
-from onyx.auth.users import TenantAwareRedisStrategy
-from onyx.configs.app_configs import REDIS_AUTH_KEY_PREFIX
-from onyx.configs.constants import FASTAPI_USERS_AUTH_COOKIE_NAME
-from onyx.error_handling.exceptions import register_onyx_exception_handlers
-from onyx.redis.redis_pool import get_raw_redis_client
-from onyx.server.manage.users import router as user_router
+from lucario.auth.users import TenantAwareRedisStrategy
+from lucario.configs.app_configs import REDIS_AUTH_KEY_PREFIX
+from lucario.configs.constants import FASTAPI_USERS_AUTH_COOKIE_NAME
+from lucario.error_handling.exceptions import register_onyx_exception_handlers
+from lucario.redis.redis_pool import get_raw_redis_client
+from lucario.server.manage.users import router as user_router
 from tests.external_dependency_unit.conftest import create_test_user
 
 

@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from onyx.configs.constants import DocumentSource
-from onyx.connectors.models import Document, HierarchyNode
-from onyx.connectors.slab.connector import SlabConnector
+from lucario.configs.constants import DocumentSource
+from lucario.connectors.models import Document, HierarchyNode
+from lucario.connectors.slab.connector import SlabConnector
 from tests.utils.secret_names import TestSecret
 
 pytestmark = pytest.mark.secrets(TestSecret.SLAB_BOT_TOKEN)

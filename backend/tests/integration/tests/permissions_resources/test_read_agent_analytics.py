@@ -1,7 +1,7 @@
 """Integration tests for the READ_AGENT_ANALYTICS permission gate.
 
 Covers the per-agent analytics routes in ``backend/ee/onyx/server/analytics/api.py``.
-Org-wide analytics (``/analytics/admin/query|user|onyxbot``) stay FULL_ADMIN and are
+Org-wide analytics (``/analytics/admin/query|user|lucariobot``) stay FULL_ADMIN and are
 not this permission's business.
 
 Routes are ``ScopeEndpoint``s because each is built from a concrete agent, but the
@@ -14,7 +14,7 @@ from typing import Any
 
 import pytest
 
-from onyx.db.enums import Permission
+from lucario.db.enums import Permission
 from tests.integration.common_utils.managers.persona import PersonaManager
 from tests.integration.common_utils.test_models import (
     DATestAPIKey,

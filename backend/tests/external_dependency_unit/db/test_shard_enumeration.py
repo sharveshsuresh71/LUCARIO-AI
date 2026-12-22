@@ -17,13 +17,13 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
-from onyx.configs.app_configs import POSTGRES_DB
-from onyx.db.engine import shard_registry, tenant_utils
-from onyx.db.engine.shard_registry import get_engine_for_shard
-from onyx.db.engine.sql_engine import (
+from lucario.configs.app_configs import POSTGRES_DB
+from lucario.db.engine import shard_registry, tenant_utils
+from lucario.db.engine.shard_registry import get_engine_for_shard
+from lucario.db.engine.sql_engine import (
     SqlEngine,
 )
-from onyx.db.engine.tenant_utils import (
+from lucario.db.engine.tenant_utils import (
     get_all_tenant_ids,
     get_schemas_needing_migration,
     get_tenant_ids_by_shard,

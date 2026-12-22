@@ -7,7 +7,7 @@ import (
 )
 
 // ModelConfigurationUpsert mirrors ModelConfigurationUpsertRequest
-// (backend/onyx/server/manage/llm/models.py).
+// (backend/lucario/server/manage/llm/models.py).
 type ModelConfigurationUpsert struct {
 	Name               string  `json:"name"`
 	IsVisible          bool    `json:"is_visible"`

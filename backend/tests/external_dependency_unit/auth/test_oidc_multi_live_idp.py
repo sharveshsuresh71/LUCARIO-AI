@@ -27,12 +27,12 @@ from fastapi_users.password import PasswordHelper
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.orm import Session
 
-from onyx.auth.users import cookie_transport
-from onyx.db.enums import AccountType, SSOProviderType
-from onyx.db.models import ScimUserMapping, SSOProvider, User, User__UserGroup
-from onyx.db.sso_provider import create_sso_provider
-from onyx.error_handling.exceptions import register_onyx_exception_handlers
-from onyx.server import oidc_multi
+from lucario.auth.users import cookie_transport
+from lucario.db.enums import AccountType, SSOProviderType
+from lucario.db.models import ScimUserMapping, SSOProvider, User, User__UserGroup
+from lucario.db.sso_provider import create_sso_provider
+from lucario.error_handling.exceptions import register_onyx_exception_handlers
+from lucario.server import oidc_multi
 
 _MOCK_URL = os.environ.get("MOCK_OIDC_URL", "http://localhost:8086").rstrip("/")
 _STATE_SECRET = "live-idp-test-secret"

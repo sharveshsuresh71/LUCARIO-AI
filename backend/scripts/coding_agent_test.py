@@ -24,19 +24,19 @@ import argparse
 import queue
 from uuid import uuid4
 
-from onyx.chat.emitter import Emitter
-from onyx.coding_agent.mock_tools import (
+from lucario.chat.emitter import Emitter
+from lucario.coding_agent.mock_tools import (
     CODING_AGENT_QUERY_KEY,
     CODING_AGENT_REPO_KEY,
     CODING_AGENT_TOOL_NAME,
 )
-from onyx.db.engine.sql_engine import SqlEngine, get_session_with_current_tenant
-from onyx.db.models import User
-from onyx.llm.factory import get_default_llm, get_llm_token_counter
-from onyx.server.query_and_chat.placement import Placement
-from onyx.tools.fake_tools.coding_agent import run_coding_agent_call
-from onyx.tools.models import ToolCallKickoff
-from onyx.utils.logger import setup_logger
+from lucario.db.engine.sql_engine import SqlEngine, get_session_with_current_tenant
+from lucario.db.models import User
+from lucario.llm.factory import get_default_llm, get_llm_token_counter
+from lucario.server.query_and_chat.placement import Placement
+from lucario.tools.fake_tools.coding_agent import run_coding_agent_call
+from lucario.tools.models import ToolCallKickoff
+from lucario.utils.logger import setup_logger
 
 logger = setup_logger()
 

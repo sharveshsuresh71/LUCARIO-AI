@@ -4,14 +4,14 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from ee.onyx.external_permissions.confluence.doc_sync import confluence_doc_sync
-from onyx.access.models import DocExternalAccess
-from onyx.configs.constants import DocumentSource
-from onyx.connectors.confluence.connector import ConfluenceConnector
-from onyx.connectors.credentials_provider import OnyxStaticCredentialsProvider
-from onyx.connectors.models import HierarchyNode
-from onyx.db.models import ConnectorCredentialPair
-from onyx.db.utils import DocumentRow, SortOrder
+from ee.lucario.external_permissions.confluence.doc_sync import confluence_doc_sync
+from lucario.access.models import DocExternalAccess
+from lucario.configs.constants import DocumentSource
+from lucario.connectors.confluence.connector import ConfluenceConnector
+from lucario.connectors.credentials_provider import LucarioStaticCredentialsProvider
+from lucario.connectors.models import HierarchyNode
+from lucario.db.models import ConnectorCredentialPair
+from lucario.db.utils import DocumentRow, SortOrder
 from tests.daily.connectors.utils import load_all_from_connector
 from tests.utils.secret_names import TestSecret
 
@@ -27,7 +27,7 @@ def confluence_connector(
         is_cloud=True,
     )
 
-    credentials_provider = OnyxStaticCredentialsProvider(
+    credentials_provider = LucarioStaticCredentialsProvider(
         None,
         DocumentSource.CONFLUENCE,
         {
@@ -42,7 +42,7 @@ def confluence_connector(
 # This should never fail because even if the docs in the cloud change,
 # the full doc ids retrieved should always be a subset of the slim doc ids
 @patch(
-    "onyx.file_processing.extract_file_text.get_unstructured_api_key",
+    "lucario.file_processing.extract_file_text.get_unstructured_api_key",
     return_value=None,
 )
 def test_confluence_connector_permissions(
@@ -88,9 +88,9 @@ def test_confluence_connector_permissions(
     )
 
 
-@patch("ee.onyx.external_permissions.confluence.doc_sync.OnyxDBCredentialsProvider")
+@patch("ee.lucario.external_permissions.confluence.doc_sync.LucarioDBCredentialsProvider")
 @patch(
-    "onyx.file_processing.extract_file_text.get_unstructured_api_key",
+    "lucario.file_processing.extract_file_text.get_unstructured_api_key",
     return_value=None,
 )
 def test_confluence_connector_restriction_handling(
@@ -108,7 +108,7 @@ def test_confluence_connector_restriction_handling(
         "confluence_username": os.environ["CONFLUENCE_USER_NAME"],
         "confluence_access_token": test_secrets[TestSecret.CONFLUENCE_ACCESS_TOKEN],
     }
-    # this prevents redis calls inside of OnyxConfluence
+    # this prevents redis calls inside of LucarioConfluence
     mock_provider_instance.is_dynamic.return_value = False
     # Make the class return our configured instance when called
     mock_db_provider_class.return_value = mock_provider_instance

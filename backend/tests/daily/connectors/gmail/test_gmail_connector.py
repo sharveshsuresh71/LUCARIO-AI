@@ -4,8 +4,8 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from onyx.connectors.gmail.connector import GmailConnector
-from onyx.connectors.models import Document, HierarchyNode, SlimDocument
+from lucario.connectors.gmail.connector import GmailConnector
+from lucario.connectors.models import Document, HierarchyNode, SlimDocument
 from tests.unit.onyx.connectors.utils import load_everything_from_checkpoint_connector
 from tests.utils.secret_names import TestSecret
 
@@ -71,7 +71,7 @@ _THREAD_1_BY_ID: dict[str, dict[str, Any]] = {
 
 
 @patch(
-    "onyx.file_processing.extract_file_text.get_unstructured_api_key",
+    "lucario.file_processing.extract_file_text.get_unstructured_api_key",
     return_value=None,
 )
 def test_slim_docs_retrieval(
@@ -98,7 +98,7 @@ def test_slim_docs_retrieval(
 
 
 @patch(
-    "onyx.file_processing.extract_file_text.get_unstructured_api_key",
+    "lucario.file_processing.extract_file_text.get_unstructured_api_key",
     return_value=None,
 )
 def test_docs_retrieval(

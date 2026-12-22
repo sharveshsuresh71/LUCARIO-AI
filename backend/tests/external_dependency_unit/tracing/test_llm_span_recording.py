@@ -5,17 +5,17 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from onyx.llm.model_response import (
+from lucario.llm.model_response import (
     ChatCompletionMessageToolCall,
     Choice,
     Message,
     ModelResponse,
     Usage,
 )
-from onyx.llm.model_response import FunctionCall as ModelResponseFunctionCall
-from onyx.llm.models import FunctionCall, ToolCall
-from onyx.tracing.framework.span_data import GenerationSpanData
-from onyx.tracing.llm_utils import record_llm_response, record_llm_span_output
+from lucario.llm.model_response import FunctionCall as ModelResponseFunctionCall
+from lucario.llm.models import FunctionCall, ToolCall
+from lucario.tracing.framework.span_data import GenerationSpanData
+from lucario.tracing.llm_utils import record_llm_response, record_llm_span_output
 
 
 @pytest.fixture

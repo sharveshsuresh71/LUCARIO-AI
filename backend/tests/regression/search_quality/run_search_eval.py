@@ -17,15 +17,15 @@ from matplotlib.patches import Patch
 from pydantic import ValidationError
 from requests.exceptions import RequestException
 
-from onyx.utils.retry_wrapper import retry_builder
+from lucario.utils.retry_wrapper import retry_builder
 
 # add onyx/backend to path (since this isn't done automatically when running as a script)
 current_dir = Path(__file__).parent
-onyx_dir = current_dir.parent.parent.parent.parent
-sys.path.append(str(onyx_dir / "backend"))
+lucario_dir = current_dir.parent.parent.parent.parent
+sys.path.append(str(lucario_dir / "backend"))
 
 # load env before app_config loads (since env doesn't get loaded when running as a script)
-env_path = onyx_dir / ".vscode" / ".env"
+env_path = lucario_dir / ".vscode" / ".env"
 if not env_path.exists():
     raise RuntimeError(
         "Could not find .env file. Please create one in the root .vscode directory."
@@ -35,17 +35,17 @@ load_dotenv(env_path)
 # pylint: disable=E402
 # flake8: noqa: E402
 
-from ee.onyx.server.query_and_chat.models import (
+from ee.lucario.server.query_and_chat.models import (
     SearchFullResponse,
     SendSearchQueryRequest,
 )
-from onyx.configs.app_configs import (
+from lucario.configs.app_configs import (
     POSTGRES_API_SERVER_POOL_OVERFLOW,
     POSTGRES_API_SERVER_POOL_SIZE,
 )
-from onyx.context.search.models import BaseFilters, SavedSearchDoc
-from onyx.db.engine.sql_engine import SqlEngine, get_session_with_tenant
-from onyx.utils.logger import setup_logger
+from lucario.context.search.models import BaseFilters, SavedSearchDoc
+from lucario.db.engine.sql_engine import SqlEngine, get_session_with_tenant
+from lucario.utils.logger import setup_logger
 from shared_configs.configs import MULTI_TENANT, POSTGRES_DEFAULT_SCHEMA_STANDARD_VALUE
 from tests.regression.search_quality.models import (
     AnalysisSummary,

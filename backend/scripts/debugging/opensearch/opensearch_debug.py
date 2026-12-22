@@ -17,7 +17,7 @@ Environment Variables:
 
 Dependencies:
     backend/shared_configs/configs.py
-    backend/onyx/document_index/opensearch/client.py
+    backend/lucario/document_index/opensearch/client.py
 """
 
 import argparse
@@ -26,11 +26,11 @@ import os
 import sys
 from typing import Any
 
-from onyx.document_index.opensearch.client import (
+from lucario.document_index.opensearch.client import (
     OpenSearchClient,
     OpenSearchIndexClient,
 )
-from onyx.document_index.opensearch.constants import OpenSearchAuthMethod
+from lucario.document_index.opensearch.constants import OpenSearchAuthMethod
 from shared_configs.configs import MULTI_TENANT
 
 

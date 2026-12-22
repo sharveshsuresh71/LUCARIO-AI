@@ -26,21 +26,21 @@ import pytest
 from mitmproxy import http
 from sqlalchemy.orm import Session
 
-from onyx.db.enums import EndpointPolicy, ExternalAppType, GatedAppKind
-from onyx.db.gated_app import get_or_create_gated_app_id
-from onyx.db.models import ExternalApp, GatedActionPolicy, User
-from onyx.external_apps.credentials import app_is_available
-from onyx.external_apps.matching import engine as matching_engine
-from onyx.external_apps.matching.engine import (
+from lucario.db.enums import EndpointPolicy, ExternalAppType, GatedAppKind
+from lucario.db.gated_app import get_or_create_gated_app_id
+from lucario.db.models import ExternalApp, GatedActionPolicy, User
+from lucario.external_apps.credentials import app_is_available
+from lucario.external_apps.matching import engine as matching_engine
+from lucario.external_apps.matching.engine import (
     WHOLE_DOMAIN_ACTION_TYPE,
     AllMatchedActions,
     GatedTarget,
     MatchedAction,
     recognize_actions,
 )
-from onyx.external_apps.matching.request import ProxiedRequest
-from onyx.sandbox_proxy import request_evaluator as request_evaluator_mod
-from onyx.sandbox_proxy.request_evaluator import ExternalAppRequestEvaluator
+from lucario.external_apps.matching.request import ProxiedRequest
+from lucario.sandbox_proxy import request_evaluator as request_evaluator_mod
+from lucario.sandbox_proxy.request_evaluator import ExternalAppRequestEvaluator
 from tests.external_dependency_unit.craft.db_helpers import (
     make_external_app,
     make_skill,

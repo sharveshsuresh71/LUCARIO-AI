@@ -12,9 +12,9 @@ from __future__ import annotations
 import sqlalchemy as sa
 from sqlalchemy.orm import Session
 
-from onyx.db.enums import ExternalAppType
-from onyx.db.models import User
-from onyx.utils.sensitive import SensitiveValue
+from lucario.db.enums import ExternalAppType
+from lucario.db.models import User
+from lucario.utils.sensitive import SensitiveValue
 from tests.external_dependency_unit.craft.db_helpers import (
     make_external_app,
     make_skill,

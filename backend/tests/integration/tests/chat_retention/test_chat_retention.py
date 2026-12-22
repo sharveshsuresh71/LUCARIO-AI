@@ -10,12 +10,12 @@ from pytest import MonkeyPatch
 from sqlalchemy import update
 from sqlalchemy.orm import Session
 
-import ee.onyx.background.celery.tasks.ttl_management.tasks as ttl_tasks
-from onyx.configs.constants import CELERY_CHAT_TTL_DELETE_TASK_EXPIRES, OnyxRedisLocks
-from onyx.db.chat import delete_chat_session, get_chat_sessions_older_than
-from onyx.db.engine.sql_engine import get_session_with_current_tenant
-from onyx.db.models import ChatMessage, ChatSession
-from onyx.redis.redis_pool import get_redis_client
+import ee.lucario.background.celery.tasks.ttl_management.tasks as ttl_tasks
+from lucario.configs.constants import CELERY_CHAT_TTL_DELETE_TASK_EXPIRES, LucarioRedisLocks
+from lucario.db.chat import delete_chat_session, get_chat_sessions_older_than
+from lucario.db.engine.sql_engine import get_session_with_current_tenant
+from lucario.db.models import ChatMessage, ChatSession
+from lucario.redis.redis_pool import get_redis_client
 from shared_configs.contextvars import get_current_tenant_id
 from tests.integration.common_utils.managers.chat import ChatSessionManager
 from tests.integration.common_utils.managers.settings import SettingsManager
@@ -217,7 +217,7 @@ def _run_perform_ttl(retention_days: int) -> None:
     tenant_id = get_current_tenant_id()
     token = uuid.uuid4().hex
     get_redis_client(tenant_id=tenant_id).set(
-        OnyxRedisLocks.CHAT_TTL_CHAIN_ACTIVE,
+        LucarioRedisLocks.CHAT_TTL_CHAIN_ACTIVE,
         token,
         ex=CELERY_CHAT_TTL_DELETE_TASK_EXPIRES,
     )

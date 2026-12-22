@@ -19,12 +19,12 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Table, delete, inspect, select
 from sqlalchemy.orm import Session
 
-from ee.onyx.auth.sso_domain_verification import (
+from ee.lucario.auth.sso_domain_verification import (
     revalidate_tenant_domains,
     verification_record,
     verify_domain_via_dns,
 )
-from ee.onyx.db.tenant_sso_domain import (
+from ee.lucario.db.tenant_sso_domain import (
     claim_email_domains,
     is_claimed_domain,
     is_email_domain_verified,
@@ -32,22 +32,22 @@ from ee.onyx.db.tenant_sso_domain import (
     mark_domain_unverified,
     mark_domain_verified,
 )
-from ee.onyx.db.user_tenant_mapping import (
+from ee.lucario.db.user_tenant_mapping import (
     is_active_member,
     lookup_tenant_id_for_login,
 )
-from onyx.auth.sso_tenant_token import (
+from lucario.auth.sso_tenant_token import (
     decode_sso_tenant_token,
     generate_sso_tenant_token,
 )
-from onyx.db.models import (
+from lucario.db.models import (
     TenantSSODomain,
     UserTenantMapping,
     UserTenantMappingOAuthAccount,
 )
-from onyx.error_handling.error_codes import OnyxErrorCode
-from onyx.error_handling.exceptions import OnyxError, register_onyx_exception_handlers
-from onyx.server.sso_discovery import router as sso_discovery_router
+from lucario.error_handling.error_codes import LucarioErrorCode
+from lucario.error_handling.exceptions import LucarioError, register_onyx_exception_handlers
+from lucario.server.sso_discovery import router as sso_discovery_router
 
 _TEST_SECRET = "test-user-auth-secret-at-least-32-bytes-long"
 
@@ -104,7 +104,7 @@ def _mapping_active(session: Session, email: str) -> bool:
     )
 
 
-@patch("ee.onyx.db.user_tenant_mapping.MULTI_TENANT", True)
+@patch("ee.lucario.db.user_tenant_mapping.MULTI_TENANT", True)
 def test_lookup_does_not_accept_a_pending_invitation(
     catalog_session: Session,
 ) -> None:
@@ -120,7 +120,7 @@ def test_lookup_does_not_accept_a_pending_invitation(
         _cleanup(catalog_session, email)
 
 
-@patch("ee.onyx.db.user_tenant_mapping.MULTI_TENANT", True)
+@patch("ee.lucario.db.user_tenant_mapping.MULTI_TENANT", True)
 def test_lookup_refuses_to_choose_between_invitations(
     catalog_session: Session,
 ) -> None:
@@ -134,7 +134,7 @@ def test_lookup_refuses_to_choose_between_invitations(
 
 
 @pytest.mark.usefixtures("catalog_session")
-@patch("ee.onyx.db.user_tenant_mapping.MULTI_TENANT", True)
+@patch("ee.lucario.db.user_tenant_mapping.MULTI_TENANT", True)
 def test_lookup_returns_none_for_unknown_address() -> None:
     assert lookup_tenant_id_for_login(_new_email()) is None
 
@@ -172,7 +172,7 @@ class _TxtRecord:
         self.strings = [value.encode()]
 
 
-@patch("ee.onyx.db.tenant_sso_domain.MULTI_TENANT", True)
+@patch("ee.lucario.db.tenant_sso_domain.MULTI_TENANT", True)
 def test_claim_records_a_pending_unverified_domain(
     catalog_with_domains: Session,
 ) -> None:
@@ -188,7 +188,7 @@ def test_claim_records_a_pending_unverified_domain(
         _clear_domains(catalog_with_domains, tenant_id)
 
 
-@patch("ee.onyx.db.tenant_sso_domain.MULTI_TENANT", True)
+@patch("ee.lucario.db.tenant_sso_domain.MULTI_TENANT", True)
 def test_unverified_domain_does_not_route(catalog_with_domains: Session) -> None:
     """A claim proves nothing until verified, so it must not route anyone."""
     tenant_id = f"tenant_{uuid4().hex[:12]}"
@@ -200,7 +200,7 @@ def test_unverified_domain_does_not_route(catalog_with_domains: Session) -> None
         _clear_domains(catalog_with_domains, tenant_id)
 
 
-@patch("ee.onyx.db.tenant_sso_domain.MULTI_TENANT", True)
+@patch("ee.lucario.db.tenant_sso_domain.MULTI_TENANT", True)
 def test_dns_verification_marks_verified_and_routes(
     catalog_with_domains: Session,
 ) -> None:
@@ -219,7 +219,7 @@ def test_dns_verification_marks_verified_and_routes(
         _clear_domains(catalog_with_domains, tenant_id)
 
 
-@patch("ee.onyx.db.tenant_sso_domain.MULTI_TENANT", True)
+@patch("ee.lucario.db.tenant_sso_domain.MULTI_TENANT", True)
 def test_dns_verification_without_the_record_does_not_route(
     catalog_with_domains: Session,
 ) -> None:
@@ -238,7 +238,7 @@ def test_dns_verification_without_the_record_does_not_route(
         _clear_domains(catalog_with_domains, tenant_id)
 
 
-@patch("ee.onyx.db.tenant_sso_domain.MULTI_TENANT", True)
+@patch("ee.lucario.db.tenant_sso_domain.MULTI_TENANT", True)
 def test_revalidation_drops_a_domain_whose_record_disappeared(
     catalog_with_domains: Session,
 ) -> None:
@@ -258,7 +258,7 @@ def test_revalidation_drops_a_domain_whose_record_disappeared(
         _clear_domains(catalog_with_domains, tenant_id)
 
 
-@patch("ee.onyx.db.tenant_sso_domain.MULTI_TENANT", True)
+@patch("ee.lucario.db.tenant_sso_domain.MULTI_TENANT", True)
 def test_revalidation_keeps_a_domain_whose_record_is_present(
     catalog_with_domains: Session,
 ) -> None:
@@ -277,7 +277,7 @@ def test_revalidation_keeps_a_domain_whose_record_is_present(
         _clear_domains(catalog_with_domains, tenant_id)
 
 
-@patch("ee.onyx.db.tenant_sso_domain.MULTI_TENANT", True)
+@patch("ee.lucario.db.tenant_sso_domain.MULTI_TENANT", True)
 def test_revalidation_keeps_a_domain_on_a_transient_dns_failure(
     catalog_with_domains: Session,
 ) -> None:
@@ -295,7 +295,7 @@ def test_revalidation_keeps_a_domain_on_a_transient_dns_failure(
         _clear_domains(catalog_with_domains, tenant_id)
 
 
-@patch("ee.onyx.db.tenant_sso_domain.MULTI_TENANT", True)
+@patch("ee.lucario.db.tenant_sso_domain.MULTI_TENANT", True)
 def test_catalog_writes_match_a_claim_regardless_of_domain_casing(
     catalog_with_domains: Session,
 ) -> None:
@@ -317,8 +317,8 @@ def test_catalog_writes_match_a_claim_regardless_of_domain_casing(
         _clear_domains(catalog_with_domains, tenant_id)
 
 
-@patch("onyx.server.sso_discovery.MULTI_TENANT", True)
-@patch("onyx.server.sso_discovery._enforce_discovery_rate_limit", new=AsyncMock())
+@patch("lucario.server.sso_discovery.MULTI_TENANT", True)
+@patch("lucario.server.sso_discovery._enforce_discovery_rate_limit", new=AsyncMock())
 def test_unknown_address_returns_an_empty_list(client: TestClient) -> None:
     """Same shape an SSO-less workspace returns, so the response cannot be used
     to tell whether an address belongs to a customer."""
@@ -332,9 +332,9 @@ def test_malformed_address_is_rejected(client: TestClient) -> None:
     assert response.status_code == 422
 
 
-@patch("onyx.server.sso_discovery.MULTI_TENANT", True)
+@patch("lucario.server.sso_discovery.MULTI_TENANT", True)
 @patch(
-    "onyx.server.sso_discovery.get_async_redis_connection",
+    "lucario.server.sso_discovery.get_async_redis_connection",
     side_effect=ConnectionError("redis is down"),
 )
 def test_lookup_refuses_when_the_limiter_is_unavailable(
@@ -343,7 +343,7 @@ def test_lookup_refuses_when_the_limiter_is_unavailable(
     """The limiter is the only bound on probing this endpoint, so losing it has
     to cost the lookup rather than the bound."""
     response = client.post("/auth/sso/discover", json={"email": _new_email()})
-    assert response.status_code == OnyxErrorCode.RATE_LIMITED.status_code
+    assert response.status_code == LucarioErrorCode.RATE_LIMITED.status_code
 
 
 def test_workspace_pin_round_trips_and_rejects_another_signer() -> None:
@@ -351,20 +351,20 @@ def test_workspace_pin_round_trips_and_rejects_another_signer() -> None:
     token this deployment did not sign must not select one."""
     tenant_id = f"tenant_{uuid4().hex[:12]}"
 
-    with patch("onyx.auth.sso_tenant_token.USER_AUTH_SECRET", _TEST_SECRET):
+    with patch("lucario.auth.sso_tenant_token.USER_AUTH_SECRET", _TEST_SECRET):
         token = generate_sso_tenant_token(tenant_id)
         assert decode_sso_tenant_token(token) == tenant_id
 
     # Same token, a different signing secret. Flipping a character instead would
     # be flaky: base64url characters can differ while the decoded bytes match.
-    with patch("onyx.auth.sso_tenant_token.USER_AUTH_SECRET", _TEST_SECRET + "x"):
-        with pytest.raises(OnyxError):
+    with patch("lucario.auth.sso_tenant_token.USER_AUTH_SECRET", _TEST_SECRET + "x"):
+        with pytest.raises(LucarioError):
             decode_sso_tenant_token(token)
 
 
-@patch("onyx.auth.sso_tenant_token.USER_AUTH_SECRET", _TEST_SECRET)
-@patch("onyx.server.sso_discovery.MULTI_TENANT", True)
-@patch("onyx.server.sso_discovery._enforce_discovery_rate_limit", new=AsyncMock())
+@patch("lucario.auth.sso_tenant_token.USER_AUTH_SECRET", _TEST_SECRET)
+@patch("lucario.server.sso_discovery.MULTI_TENANT", True)
+@patch("lucario.server.sso_discovery._enforce_discovery_rate_limit", new=AsyncMock())
 def test_resolved_workspace_authorize_urls_carry_a_workspace_pin(
     client: TestClient,
 ) -> None:
@@ -383,12 +383,12 @@ def test_resolved_workspace_authorize_urls_carry_a_workspace_pin(
 
     with (
         patch(
-            "onyx.server.sso_discovery.fetch_ee_implementation_or_noop",
+            "lucario.server.sso_discovery.fetch_ee_implementation_or_noop",
             return_value=lambda _email: tenant_id,
         ),
-        patch("onyx.server.sso_discovery.get_session_with_tenant"),
+        patch("lucario.server.sso_discovery.get_session_with_tenant"),
         patch(
-            "onyx.server.sso_discovery.fetch_sso_providers",
+            "lucario.server.sso_discovery.fetch_sso_providers",
             return_value=[fake_provider],
         ),
     ):
@@ -400,7 +400,7 @@ def test_resolved_workspace_authorize_urls_carry_a_workspace_pin(
     assert "workspace_token=" in provider["authorize_url"]
 
 
-@patch("ee.onyx.db.tenant_sso_domain.MULTI_TENANT", True)
+@patch("ee.lucario.db.tenant_sso_domain.MULTI_TENANT", True)
 def test_is_email_domain_verified_only_after_verification(
     catalog_with_domains: Session,
 ) -> None:
@@ -446,7 +446,7 @@ def catalog_with_oauth(catalog_session: Session) -> Generator[Session, None, Non
             catalog_session.commit()
 
 
-@patch("ee.onyx.db.user_tenant_mapping.MULTI_TENANT", True)
+@patch("ee.lucario.db.user_tenant_mapping.MULTI_TENANT", True)
 def test_is_active_member_only_for_a_current_active_membership(
     catalog_with_oauth: Session,
 ) -> None:

@@ -3,9 +3,9 @@ from datetime import datetime
 from typing import Any
 from uuid import uuid4
 
-from onyx.connectors.models import InputType
-from onyx.db.enums import AccessType, ConnectorCredentialPairStatus
-from onyx.server.documents.models import (
+from lucario.connectors.models import InputType
+from lucario.db.enums import AccessType, ConnectorCredentialPairStatus
+from lucario.server.documents.models import (
     CCPairFullInfo,
     ConnectorCredentialPairIdentifier,
     ConnectorIndexingStatusLite,

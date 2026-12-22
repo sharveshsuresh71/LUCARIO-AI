@@ -12,15 +12,15 @@ import httpx
 import pytest
 from sqlalchemy.orm import Session
 
-from onyx.configs.constants import DocumentSource
-from onyx.db.enums import (
+from lucario.configs.constants import DocumentSource
+from lucario.db.enums import (
     AccessType,
     ConnectorCredentialPairStatus,
     ExternalAppType,
     SandboxStatus,
     SkillSharePermission,
 )
-from onyx.db.models import (
+from lucario.db.models import (
     Connector,
     ConnectorCredentialPair,
     Credential,
@@ -32,10 +32,10 @@ from onyx.db.models import (
     UserGroup,
     UserGroup__ConnectorCredentialPair,
 )
-from onyx.server.features.build.configs import SANDBOX_BACKEND, SandboxBackend
-from onyx.server.features.skill.models import SkillResponse, SkillUserShareRequest
-from onyx.skills.built_in import BUILT_IN_SKILLS, BuiltInSkillDefinition
-from onyx.skills.push import (
+from lucario.server.features.build.configs import SANDBOX_BACKEND, SandboxBackend
+from lucario.server.features.skill.models import SkillResponse, SkillUserShareRequest
+from lucario.skills.built_in import BUILT_IN_SKILLS, BuiltInSkillDefinition
+from lucario.skills.push import (
     build_skills_fileset_for_user,
     push_skill_to_affected_sandboxes,
 )
@@ -241,9 +241,9 @@ def _seed_custom_skill(
 ) -> Skill:
     import hashlib
 
-    from onyx.configs.constants import FileOrigin
-    from onyx.db.models import Skill__UserGroup
-    from onyx.file_store.file_store import get_default_file_store
+    from lucario.configs.constants import FileOrigin
+    from lucario.db.models import Skill__UserGroup
+    from lucario.file_store.file_store import get_default_file_store
 
     bundle_bytes = _bundle(name, body)
     file_store = get_default_file_store()
@@ -859,7 +859,7 @@ class TestSkillPushLowLevel:
         pycache.mkdir()
         (pycache / "foo.pyc").write_bytes(b"\x00\x01")
 
-        monkeypatch.setattr("onyx.skills.built_in.BUILTIN_SKILLS_PATH", skills_root)
+        monkeypatch.setattr("lucario.skills.built_in.BUILTIN_SKILLS_PATH", skills_root)
         monkeypatch.setitem(
             BUILT_IN_SKILLS,
             name,

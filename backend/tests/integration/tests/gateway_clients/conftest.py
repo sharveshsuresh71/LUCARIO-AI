@@ -22,8 +22,8 @@ from uuid import uuid4
 import httpx
 import pytest
 
-from onyx.db.enums import Permission
-from onyx.llm.constants import LlmProviderNames
+from lucario.db.enums import Permission
+from lucario.llm.constants import LlmProviderNames
 from tests.integration.common_utils import http_client
 from tests.integration.common_utils.constants import API_SERVER_URL, GENERAL_HEADERS
 from tests.integration.common_utils.managers.llm_provider import LLMProviderManager

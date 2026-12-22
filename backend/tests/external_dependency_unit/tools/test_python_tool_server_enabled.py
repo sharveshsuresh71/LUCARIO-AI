@@ -8,11 +8,11 @@ from unittest.mock import patch
 
 from sqlalchemy.orm import Session
 
-from onyx.db.code_interpreter import (
+from lucario.db.code_interpreter import (
     fetch_code_interpreter_server,
     update_code_interpreter_server_enabled,
 )
-from onyx.tools.tool_implementations.python.python_tool import PythonTool
+from lucario.tools.tool_implementations.python.python_tool import PythonTool
 
 
 def test_python_tool_unavailable_when_server_disabled(
@@ -27,7 +27,7 @@ def test_python_tool_unavailable_when_server_disabled(
         update_code_interpreter_server_enabled(db_session, enabled=False)
 
         with patch(
-            "onyx.tools.tool_implementations.python.python_tool.CODE_INTERPRETER_BASE_URL",
+            "lucario.tools.tool_implementations.python.python_tool.CODE_INTERPRETER_BASE_URL",
             "http://fake:8888",
         ):
             assert PythonTool.is_available(db_session) is False
@@ -47,7 +47,7 @@ def test_python_tool_available_when_server_enabled(
         update_code_interpreter_server_enabled(db_session, enabled=True)
 
         with patch(
-            "onyx.tools.tool_implementations.python.python_tool.CODE_INTERPRETER_BASE_URL",
+            "lucario.tools.tool_implementations.python.python_tool.CODE_INTERPRETER_BASE_URL",
             "http://fake:8888",
         ):
             assert PythonTool.is_available(db_session) is True

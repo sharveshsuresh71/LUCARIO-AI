@@ -9,9 +9,9 @@ from uuid import uuid4
 
 from sqlalchemy.orm import Session
 
-from onyx.db.slack_bot import insert_slack_bot, update_slack_bot
-from onyx.server.manage.models import SlackBot
-from onyx.utils.sensitive import SensitiveValue
+from lucario.db.slack_bot import insert_slack_bot, update_slack_bot
+from lucario.server.manage.models import SlackBot
+from lucario.utils.sensitive import SensitiveValue
 
 
 def _unique(prefix: str) -> str:

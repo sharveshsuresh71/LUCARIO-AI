@@ -7,7 +7,7 @@ craft-down:
 	deployment/helm/dev/craft-down.sh
 
 craft-sandbox-image:
-	docker build -t onyxdotapp/sandbox:dev backend/onyx/server/features/build/sandbox/image
+	docker build -t onyxdotapp/sandbox:dev backend/lucario/server/features/build/sandbox/image
 	kind load docker-image onyxdotapp/sandbox:dev --name onyx-dev
 
 # Rebuild the image the in-cluster sandbox-proxy/api-server run, then restart them.

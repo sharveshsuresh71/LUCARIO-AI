@@ -29,11 +29,11 @@ from mitmproxy import http as mitm_http
 from mitmproxy.options import Options
 from mitmproxy.tools.dump import DumpMaster
 
-from onyx.sandbox_proxy.addons import gate
-from onyx.sandbox_proxy.addons.gate import GateAddon, _IdentityResolver
-from onyx.sandbox_proxy.credential_injection import CredentialInjectionDispatcher
-from onyx.sandbox_proxy.identity import ResolvedSandbox
-from onyx.sandbox_proxy.request_evaluator import RequestEvaluator
+from lucario.sandbox_proxy.addons import gate
+from lucario.sandbox_proxy.addons.gate import GateAddon, _IdentityResolver
+from lucario.sandbox_proxy.credential_injection import CredentialInjectionDispatcher
+from lucario.sandbox_proxy.identity import ResolvedSandbox
+from lucario.sandbox_proxy.request_evaluator import RequestEvaluator
 
 # Inter-chunk delay on the upstream. The whole stream takes
 # `(_CHUNK_COUNT - 1) * _CHUNK_DELAY_S`, during which a streamed client must

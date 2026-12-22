@@ -1,7 +1,7 @@
 """Incremental parser for the Onyx chat NDJSON stream.
 
 Vendored from backend/tests/integration/common_utils/managers/chat.py
-(analyze_response) and backend/onyx/server/query_and_chat/streaming_models.py,
+(analyze_response) and backend/lucario/server/query_and_chat/streaming_models.py,
 restructured to process one line at a time so milestone latencies can be
 recorded the moment a packet arrives.
 
@@ -15,7 +15,7 @@ import json
 from dataclasses import dataclass, field
 
 # Packet type strings (subset of StreamingType in
-# backend/onyx/server/query_and_chat/streaming_models.py — keep in sync).
+# backend/lucario/server/query_and_chat/streaming_models.py — keep in sync).
 MESSAGE_START = "message_start"
 MESSAGE_DELTA = "message_delta"
 SEARCH_TOOL_START = "search_tool_start"

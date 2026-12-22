@@ -11,11 +11,11 @@ from __future__ import annotations
 from typing import Any, NamedTuple
 from uuid import UUID
 
-from onyx.db.enums import SandboxStatus, SharingScope
-from onyx.server.features.build.interactive_turns.models import InteractiveTurnResponse
-from onyx.server.features.build.models import UploadResponse
-from onyx.server.features.build.sandbox.models import DirectoryListing
-from onyx.server.features.build.session.models import (
+from lucario.db.enums import SandboxStatus, SharingScope
+from lucario.server.features.build.interactive_turns.models import InteractiveTurnResponse
+from lucario.server.features.build.models import UploadResponse
+from lucario.server.features.build.sandbox.models import DirectoryListing
+from lucario.server.features.build.session.models import (
     DetailedSessionResponse,
     MessageListResponse,
     MessageResponse,

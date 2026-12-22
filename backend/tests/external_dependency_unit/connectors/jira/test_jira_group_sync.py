@@ -3,11 +3,11 @@ from typing import Any
 import pytest
 from sqlalchemy.orm import Session
 
-from ee.onyx.external_permissions.jira.group_sync import jira_group_sync
-from onyx.configs.constants import DocumentSource
-from onyx.connectors.models import InputType
-from onyx.db.enums import AccessType, ConnectorCredentialPairStatus
-from onyx.db.models import Connector, ConnectorCredentialPair, Credential
+from ee.lucario.external_permissions.jira.group_sync import jira_group_sync
+from lucario.configs.constants import DocumentSource
+from lucario.connectors.models import InputType
+from lucario.db.enums import AccessType, ConnectorCredentialPairStatus
+from lucario.db.models import Connector, ConnectorCredentialPair, Credential
 from shared_configs.contextvars import get_current_tenant_id
 from tests.daily.connectors.confluence.models import ExternalUserGroupSet
 

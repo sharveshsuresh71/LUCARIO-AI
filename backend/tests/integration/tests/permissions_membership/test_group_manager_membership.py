@@ -19,11 +19,11 @@ from typing import Any, NamedTuple
 
 import pytest
 
-from onyx.auth.permissions import SCOPED_MANAGER_PERMISSIONS_EXPANDED
-from onyx.db.engine.sql_engine import get_session_with_current_tenant
-from onyx.db.enums import AccessType
-from onyx.db.models import User__UserGroup, UserGroup__ConnectorCredentialPair
-from onyx.db.permissions import recompute_user_permissions__no_commit
+from lucario.auth.permissions import SCOPED_MANAGER_PERMISSIONS_EXPANDED
+from lucario.db.engine.sql_engine import get_session_with_current_tenant
+from lucario.db.enums import AccessType
+from lucario.db.models import User__UserGroup, UserGroup__ConnectorCredentialPair
+from lucario.db.permissions import recompute_user_permissions__no_commit
 from tests.integration.common_utils.constants import API_SERVER_URL
 from tests.integration.common_utils.http_client import client
 from tests.integration.common_utils.managers.cc_pair import CCPairManager

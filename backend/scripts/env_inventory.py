@@ -50,7 +50,7 @@ BACKEND_DIR = REPO_ROOT / "backend"
 
 # Directories under backend/ to scan for env reads. We skip vendored/build dirs.
 SCAN_ROOTS = [
-    BACKEND_DIR / "onyx",
+    BACKEND_DIR / "lucario",
     BACKEND_DIR / "ee",
     BACKEND_DIR / "shared_configs",
     BACKEND_DIR / "model_server",
@@ -77,13 +77,13 @@ ENV_TEMPLATES = [
     REPO_ROOT / "deployment" / "docker_compose" / "env.template",
     REPO_ROOT / "deployment" / "docker_compose" / "env.prod.template",
 ]
-HELM_VALUES = REPO_ROOT / "deployment" / "helm" / "charts" / "onyx" / "values.yaml"
+HELM_VALUES = REPO_ROOT / "deployment" / "helm" / "charts" / "lucario" / "values.yaml"
 HELM_CONFIGMAP = (
     REPO_ROOT
     / "deployment"
     / "helm"
     / "charts"
-    / "onyx"
+    / "lucario"
     / "templates"
     / "configmap.yaml"
 )
@@ -916,7 +916,7 @@ def main() -> int:
                 print(f"    + {n}", file=sys.stderr)
             print(
                 "  → Document each in deployment/docker_compose/env.template and "
-                "deployment/helm/charts/onyx/values.yaml,\n"
+                "deployment/helm/charts/lucario/values.yaml,\n"
                 "    or (if intentionally left undocumented) regenerate the baseline.",
                 file=sys.stderr,
             )

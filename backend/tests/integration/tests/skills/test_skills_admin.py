@@ -8,12 +8,12 @@ import httpx
 import pytest
 from sqlalchemy import select
 
-from onyx.configs.constants import FileOrigin
-from onyx.db.engine.sql_engine import get_session_with_current_tenant
-from onyx.db.enums import SkillSharePermission
-from onyx.db.models import Skill
-from onyx.file_store.file_store import get_default_file_store
-from onyx.server.features.skill.models import SkillPatchRequest
+from lucario.configs.constants import FileOrigin
+from lucario.db.engine.sql_engine import get_session_with_current_tenant
+from lucario.db.enums import SkillSharePermission
+from lucario.db.models import Skill
+from lucario.file_store.file_store import get_default_file_store
+from lucario.server.features.skill.models import SkillPatchRequest
 from tests.integration.common_utils.constants import API_SERVER_URL
 from tests.integration.common_utils.http_client import client
 from tests.integration.common_utils.managers.skill import (

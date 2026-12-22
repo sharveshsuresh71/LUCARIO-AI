@@ -2,12 +2,12 @@ import time
 from datetime import datetime, timedelta
 from urllib.parse import urlencode
 
-from onyx.background.indexing.models import IndexAttemptErrorPydantic
-from onyx.db.engine.sql_engine import get_session_with_current_tenant
-from onyx.db.enums import IndexModelStatus
-from onyx.db.models import IndexAttempt, IndexingStatus
-from onyx.db.search_settings import get_current_search_settings
-from onyx.server.documents.models import IndexAttemptSnapshot, PaginatedReturn
+from lucario.background.indexing.models import IndexAttemptErrorPydantic
+from lucario.db.engine.sql_engine import get_session_with_current_tenant
+from lucario.db.enums import IndexModelStatus
+from lucario.db.models import IndexAttempt, IndexingStatus
+from lucario.db.search_settings import get_current_search_settings
+from lucario.server.documents.models import IndexAttemptSnapshot, PaginatedReturn
 from tests.integration.common_utils.constants import API_SERVER_URL, MAX_DELAY
 from tests.integration.common_utils.http_client import client
 from tests.integration.common_utils.test_models import DATestIndexAttempt, DATestUser

@@ -39,25 +39,25 @@ load_env_vars()
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-# Import `onyx.main` BEFORE calling fetch_versioned_implementation ourselves.
-# onyx.main's module body (line 706) already calls fetch_versioned_implementation
+# Import `lucario.main` BEFORE calling fetch_versioned_implementation ourselves.
+# lucario.main's module body (line 706) already calls fetch_versioned_implementation
 # under set_is_ee_based_on_env_variable(). If our fixture is the first to invoke
 # the dispatcher, the recursion goes:
-#   fixture -> fetch_versioned_implementation -> import ee.onyx.main
-#     -> ee.onyx.main line 53 `from onyx.main import get_application`
-#     -> onyx.main line 706 calls fetch_versioned_implementation again
-#     -> tries to import ee.onyx.main (mid-init), AttributeError on get_application.
-# Letting onyx.main load first means ee.onyx.main's back-reference to
-# onyx.main.get_application (defined at line 429, before line 706) resolves cleanly.
-import onyx.main  # noqa: E402, F401
-from onyx.background.celery.apps.client import celery_app  # noqa: E402
-from onyx.configs.constants import DocumentSource  # noqa: E402
-from onyx.db.engine.sql_engine import (  # noqa: E402
+#   fixture -> fetch_versioned_implementation -> import ee.lucario.main
+#     -> ee.lucario.main line 53 `from lucario.main import get_application`
+#     -> lucario.main line 706 calls fetch_versioned_implementation again
+#     -> tries to import ee.lucario.main (mid-init), AttributeError on get_application.
+# Letting lucario.main load first means ee.lucario.main's back-reference to
+# lucario.main.get_application (defined at line 429, before line 706) resolves cleanly.
+import lucario.main  # noqa: E402, F401
+from lucario.background.celery.apps.client import celery_app  # noqa: E402
+from lucario.configs.constants import DocumentSource  # noqa: E402
+from lucario.db.engine.sql_engine import (  # noqa: E402
     SqlEngine,
     get_session_with_current_tenant,
 )
-from onyx.db.search_settings import get_current_search_settings  # noqa: E402
-from onyx.utils.variable_functionality import (  # noqa: E402
+from lucario.db.search_settings import get_current_search_settings  # noqa: E402
+from lucario.utils.variable_functionality import (  # noqa: E402
     fetch_versioned_implementation,
 )
 from shared_configs.configs import MULTI_TENANT  # noqa: E402
@@ -224,7 +224,7 @@ def _start_celery_workers(
         cmd = [
             "celery",
             "-A",
-            f"onyx.background.celery.versioned_apps.{app_name}",
+            f"lucario.background.celery.versioned_apps.{app_name}",
             "worker",
             f"--hostname={app_name}@%n",
             "-Q",
@@ -254,7 +254,7 @@ def _start_celery_workers(
         [
             "celery",
             "-A",
-            "onyx.background.celery.versioned_apps.beat",
+            "lucario.background.celery.versioned_apps.beat",
             "beat",
             "--loglevel=info",
         ],
@@ -297,10 +297,10 @@ def _test_client(
     _start_celery_workers: None,  # noqa: ARG001
 ) -> Generator[TestClient, None, None]:
     # In-process api_server. Use the versioned dispatcher so MT / EE
-    # builds get ee.onyx.main.get_application — that's the one that
+    # builds get ee.lucario.main.get_application — that's the one that
     # registers add_api_server_tenant_id_middleware (required to populate
     # CURRENT_TENANT_ID_CONTEXTVAR from the auth cookie in cloud mode).
-    # `set_is_ee_based_on_env_variable()` already ran at onyx.main module
+    # `set_is_ee_based_on_env_variable()` already ran at lucario.main module
     # load above; the dispatcher hits the lru_cache and resolves to the
     # right implementation.
     # Patch setup_prometheus_metrics to avoid "Duplicated timeseries" if
@@ -308,9 +308,9 @@ def _test_client(
     # Use TestClient as a context manager so the real lifespan runs
     # (setup_onyx / file store init / pool metrics).
     get_application = fetch_versioned_implementation(
-        module="onyx.main", attribute="get_application"
+        module="lucario.main", attribute="get_application"
     )
-    with patch("onyx.main.setup_prometheus_metrics"):
+    with patch("lucario.main.setup_prometheus_metrics"):
         app = get_application()
     with TestClient(app) as test_client:
         http_client.set_test_client(test_client)

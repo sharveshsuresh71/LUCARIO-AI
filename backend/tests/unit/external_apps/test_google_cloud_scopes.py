@@ -7,13 +7,13 @@ from __future__ import annotations
 
 import pytest
 
-from onyx.db.enums import EndpointPolicy, ExternalAppType
-from onyx.external_apps.providers import gmail, google_calendar, google_drive, registry
-from onyx.external_apps.providers.gmail import GmailAction
-from onyx.external_apps.providers.google_drive import GoogleDriveAction
-from onyx.external_apps.providers.registry import PROVIDERS, get_endpoint_catalog
-from onyx.skills.built_in import BUILTIN_SKILLS_PATH
-from onyx.skills.rendering import render_external_app_skill
+from lucario.db.enums import EndpointPolicy, ExternalAppType
+from lucario.external_apps.providers import gmail, google_calendar, google_drive, registry
+from lucario.external_apps.providers.gmail import GmailAction
+from lucario.external_apps.providers.google_drive import GoogleDriveAction
+from lucario.external_apps.providers.registry import PROVIDERS, get_endpoint_catalog
+from lucario.skills.built_in import BUILTIN_SKILLS_PATH
+from lucario.skills.rendering import render_external_app_skill
 
 # Requesting any of these subjects the OAuth client to an annual third-party
 # security assessment: https://support.google.com/cloud/answer/13464325

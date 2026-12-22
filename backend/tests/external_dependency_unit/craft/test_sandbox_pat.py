@@ -9,12 +9,12 @@ from uuid import uuid4
 import pytest
 from sqlalchemy.orm import Session
 
-from onyx.auth.pat import hash_pat
-from onyx.db.enums import PatType, Permission, SandboxStatus
-from onyx.db.models import PersonalAccessToken, Sandbox, User
-from onyx.db.pat import create_pat, list_user_pats
-from onyx.server.features.build.db.sandbox import ensure_sandbox_pat
-from onyx.server.features.build.sandbox.kubernetes.kubernetes_sandbox_manager import (
+from lucario.auth.pat import hash_pat
+from lucario.db.enums import PatType, Permission, SandboxStatus
+from lucario.db.models import PersonalAccessToken, Sandbox, User
+from lucario.db.pat import create_pat, list_user_pats
+from lucario.server.features.build.db.sandbox import ensure_sandbox_pat
+from lucario.server.features.build.sandbox.kubernetes.kubernetes_sandbox_manager import (
     KubernetesSandboxManager,
 )
 from shared_configs.configs import POSTGRES_DEFAULT_SCHEMA_STANDARD_VALUE
@@ -284,7 +284,7 @@ class TestEnsureSandboxPat:
                 sandbox_id=uuid4(),
                 user_id=uuid4(),
                 tenant_id=POSTGRES_DEFAULT_SCHEMA_STANDARD_VALUE,
-                onyx_pat="",
+                lucario_pat="",
                 provisioning_attempt_number=1,
             )
 

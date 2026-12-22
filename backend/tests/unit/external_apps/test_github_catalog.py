@@ -12,11 +12,11 @@ import json
 
 import pytest
 
-from onyx.db.enums import EndpointPolicy, ExternalAppType
-from onyx.external_apps.matching.request import MatchContext, ProxiedRequest
-from onyx.external_apps.matching.rules import rule_matches
-from onyx.external_apps.providers.github import GitHubAction
-from onyx.external_apps.providers.registry import get_endpoint_catalog
+from lucario.db.enums import EndpointPolicy, ExternalAppType
+from lucario.external_apps.matching.request import MatchContext, ProxiedRequest
+from lucario.external_apps.matching.rules import rule_matches
+from lucario.external_apps.providers.github import GitHubAction
+from lucario.external_apps.providers.registry import get_endpoint_catalog
 
 _CATALOG = get_endpoint_catalog(ExternalAppType.GITHUB)
 
@@ -60,7 +60,7 @@ def _graphql(query: str) -> bytes:
         ("GET", "/repos/onyx/onyx/git/ref/heads/main", {GitHubAction.REFS_READ}),
         (
             "GET",
-            "/repos/onyx/onyx/contents/backend/onyx/main.py",
+            "/repos/onyx/onyx/contents/backend/lucario/main.py",
             {GitHubAction.CONTENTS_READ},
         ),
         ("GET", "/repos/onyx/onyx/git/trees/abc123", {GitHubAction.GIT_DATA_READ}),
@@ -71,12 +71,12 @@ def _graphql(query: str) -> bytes:
         # Writes.
         (
             "PUT",
-            "/repos/onyx/onyx/contents/backend/onyx/main.py",
+            "/repos/onyx/onyx/contents/backend/lucario/main.py",
             {GitHubAction.CONTENTS_WRITE},
         ),
         (
             "DELETE",
-            "/repos/onyx/onyx/contents/backend/onyx/main.py",
+            "/repos/onyx/onyx/contents/backend/lucario/main.py",
             {GitHubAction.CONTENTS_WRITE},
         ),
         ("POST", "/repos/onyx/onyx/git/refs", {GitHubAction.REFS_WRITE}),

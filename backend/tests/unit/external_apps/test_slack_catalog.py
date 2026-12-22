@@ -8,11 +8,11 @@ from __future__ import annotations
 
 import pytest
 
-from onyx.db.enums import EndpointPolicy, ExternalAppType
-from onyx.external_apps.matching.request import MatchContext, ProxiedRequest
-from onyx.external_apps.matching.rules import rule_matches
-from onyx.external_apps.providers.registry import get_endpoint_catalog
-from onyx.external_apps.providers.slack import SlackAction, SlackProvider
+from lucario.db.enums import EndpointPolicy, ExternalAppType
+from lucario.external_apps.matching.request import MatchContext, ProxiedRequest
+from lucario.external_apps.matching.rules import rule_matches
+from lucario.external_apps.providers.registry import get_endpoint_catalog
+from lucario.external_apps.providers.slack import SlackAction, SlackProvider
 
 _CATALOG = get_endpoint_catalog(ExternalAppType.SLACK)
 

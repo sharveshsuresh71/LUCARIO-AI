@@ -1,7 +1,7 @@
 """Contract tests for the mock LLM server.
 
 Each test replays the exact request shapes Onyx's LLM loops send (per
-backend/onyx/chat/llm_loop.py, llm_step.py and deep_research/dr_loop.py) and
+backend/lucario/chat/llm_loop.py, llm_step.py and deep_research/dr_loop.py) and
 asserts the mock responds the way those loops need to make progress.
 
 Run:  uv run pytest tests/ -q

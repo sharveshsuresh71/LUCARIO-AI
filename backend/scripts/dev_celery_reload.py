@@ -14,7 +14,7 @@ Args after the script name are forwarded verbatim to celery's CLI.
 
 Example launch.json entry:
     program: ${workspaceFolder}/backend/scripts/dev_celery_reload.py
-    args: ["-A", "onyx.background.celery.versioned_apps.primary", "worker",
+    args: ["-A", "lucario.background.celery.versioned_apps.primary", "worker",
            "--pool=threads", "-Q", "celery", ...]
     subProcess: true
 """
@@ -28,11 +28,11 @@ from watchfiles import DefaultFilter, run_process
 # Built-in ext-app + craft skill bundles are content shipped to the sandbox,
 # not imported by the worker, so editing them shouldn't trigger a restart.
 # Mirrors BUILTIN_SKILLS_PATH (onyx/skills/built_in.py); kept inline to avoid
-# importing onyx.db into the reloader supervisor just for a path.
+# importing lucario.db into the reloader supervisor just for a path.
 _BACKEND_DIR = Path(__file__).resolve().parents[1]
-_SKILLS_BUNDLE_DIR = str(_BACKEND_DIR / "onyx" / "skills" / "builtin")
+_SKILLS_BUNDLE_DIR = str(_BACKEND_DIR / "lucario" / "skills" / "builtin")
 _SANDBOX_IMAGE_DIR = str(
-    _BACKEND_DIR / "onyx" / "server" / "features" / "build" / "sandbox" / "image"
+    _BACKEND_DIR / "lucario" / "server" / "features" / "build" / "sandbox" / "image"
 )
 
 

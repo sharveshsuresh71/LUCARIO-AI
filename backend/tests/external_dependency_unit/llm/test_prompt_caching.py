@@ -15,15 +15,15 @@ import pytest
 from litellm import completion_cost
 from sqlalchemy.orm import Session
 
-from onyx.llm.model_response import Usage
-from onyx.llm.models import (
+from lucario.llm.model_response import Usage
+from lucario.llm.models import (
     AssistantMessage,
     ChatCompletionMessage,
     SystemMessage,
     UserMessage,
 )
-from onyx.llm.multi_llm import LitellmLLM
-from onyx.llm.prompt_cache.processor import process_with_prompt_cache
+from lucario.llm.multi_llm import LitellmLLM
+from lucario.llm.prompt_cache.processor import process_with_prompt_cache
 
 VERTEX_CREDENTIALS_ENV = "VERTEX_CREDENTIALS"
 VERTEX_LOCATION_ENV = "VERTEX_LOCATION"

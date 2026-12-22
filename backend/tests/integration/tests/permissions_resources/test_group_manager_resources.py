@@ -21,16 +21,16 @@ from uuid import uuid4
 import pytest
 from sqlalchemy import select, update
 
-from onyx.configs.constants import DocumentSource
-from onyx.db.engine.sql_engine import get_session_with_current_tenant
-from onyx.db.enums import AccessType
-from onyx.db.models import (
+from lucario.configs.constants import DocumentSource
+from lucario.db.engine.sql_engine import get_session_with_current_tenant
+from lucario.db.enums import AccessType
+from lucario.db.models import (
     ConnectorCredentialPair,
     Document,
     DocumentByConnectorCredentialPair,
     User__UserGroup,
 )
-from onyx.db.permissions import recompute_user_permissions__no_commit
+from lucario.db.permissions import recompute_user_permissions__no_commit
 from tests.integration.common_utils.constants import ADMIN_USER_NAME
 from tests.integration.common_utils.managers.cc_pair import CCPairManager
 from tests.integration.common_utils.managers.connector import ConnectorManager

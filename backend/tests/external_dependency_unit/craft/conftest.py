@@ -15,22 +15,22 @@ from fastapi_users.password import PasswordHelper
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from onyx.configs.constants import FileOrigin
-from onyx.db.engine.sql_engine import SqlEngine, get_session_with_current_tenant
-from onyx.db.enums import (
+from lucario.configs.constants import FileOrigin
+from lucario.db.engine.sql_engine import SqlEngine, get_session_with_current_tenant
+from lucario.db.enums import (
     AccountType,
     BuildSessionStatus,
     SandboxStatus,
     SkillSharePermission,
 )
-from onyx.db.llm import (
+from lucario.db.llm import (
     fetch_default_llm_model,
     fetch_existing_llm_provider,
     remove_llm_provider,
     update_default_provider,
     upsert_llm_provider,
 )
-from onyx.db.models import (
+from lucario.db.models import (
     BuildSession,
     Sandbox,
     Skill,
@@ -38,12 +38,12 @@ from onyx.db.models import (
     User,
     UserGroup,
 )
-from onyx.file_store.file_store import get_default_file_store
-from onyx.llm.constants import LlmProviderNames
-from onyx.server.features.build.db.sandbox import create_sandbox__no_commit
-from onyx.server.features.build.session import llm_config
-from onyx.server.features.build.session.manager import SessionManager
-from onyx.server.manage.llm.models import (
+from lucario.file_store.file_store import get_default_file_store
+from lucario.llm.constants import LlmProviderNames
+from lucario.server.features.build.db.sandbox import create_sandbox__no_commit
+from lucario.server.features.build.session import llm_config
+from lucario.server.features.build.session.manager import SessionManager
+from lucario.server.manage.llm.models import (
     LLMProviderUpsertRequest,
     ModelConfigurationUpsertRequest,
 )
@@ -363,11 +363,11 @@ def session_manager_with_stub(
 ) -> SessionManager:
     """``SessionManager`` bound to the stub sandbox backend (patches both lookup sites)."""
     monkeypatch.setattr(
-        "onyx.server.features.build.session.manager.get_sandbox_manager",
+        "lucario.server.features.build.session.manager.get_sandbox_manager",
         lambda: stub_sandbox_manager,
     )
     monkeypatch.setattr(
-        "onyx.server.features.build.sandbox.factory._sandbox_manager_instance",
+        "lucario.server.features.build.sandbox.factory._sandbox_manager_instance",
         stub_sandbox_manager,
     )
     sm = SessionManager(db_session)

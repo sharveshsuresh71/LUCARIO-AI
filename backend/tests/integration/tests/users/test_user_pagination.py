@@ -1,5 +1,5 @@
-from onyx.db.enums import AccountType
-from onyx.server.models import FullUserSnapshot
+from lucario.db.enums import AccountType
+from lucario.server.models import FullUserSnapshot
 from tests.integration.common_utils.constants import API_SERVER_URL
 from tests.integration.common_utils.http_client import client
 from tests.integration.common_utils.managers.user import UserManager

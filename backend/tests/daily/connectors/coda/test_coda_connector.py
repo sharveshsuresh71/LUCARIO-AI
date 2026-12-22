@@ -5,10 +5,10 @@ from typing import Any
 
 import pytest
 
-from onyx.configs.constants import DocumentSource
-from onyx.connectors.coda.connector import CodaConnector
-from onyx.connectors.exceptions import CredentialInvalidError
-from onyx.connectors.models import Document, HierarchyNode
+from lucario.configs.constants import DocumentSource
+from lucario.connectors.coda.connector import CodaConnector
+from lucario.connectors.exceptions import CredentialInvalidError
+from lucario.connectors.models import Document, HierarchyNode
 
 
 def connector_doc_generator(

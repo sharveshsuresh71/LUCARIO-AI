@@ -7,9 +7,9 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from onyx.configs.constants import DocumentSource
-from onyx.connectors.highspot.connector import HighspotConnector
-from onyx.connectors.models import Document, HierarchyNode
+from lucario.configs.constants import DocumentSource
+from lucario.connectors.highspot.connector import HighspotConnector
+from lucario.connectors.models import Document, HierarchyNode
 from tests.utils.secret_names import TestSecret
 
 # Since 2026-08-10 the Highspot API answers 403 for valid credentials, so no test
@@ -59,7 +59,7 @@ def highspot_connector(
 
 
 @patch(
-    "onyx.file_processing.extract_file_text.get_unstructured_api_key",
+    "lucario.file_processing.extract_file_text.get_unstructured_api_key",
     return_value=None,
 )
 def test_highspot_connector_basic(
@@ -101,7 +101,7 @@ def test_highspot_connector_basic(
 
 
 @patch(
-    "onyx.file_processing.extract_file_text.get_unstructured_api_key",
+    "lucario.file_processing.extract_file_text.get_unstructured_api_key",
     return_value=None,
 )
 def test_highspot_connector_slim(
@@ -135,7 +135,7 @@ def test_highspot_connector_slim(
 
 @pytest.mark.xfail(reason="Highspot is not returning updated documents as expected.")
 @patch(
-    "onyx.file_processing.extract_file_text.get_unstructured_api_key",
+    "lucario.file_processing.extract_file_text.get_unstructured_api_key",
     return_value=None,
 )
 def test_highspot_connector_poll_source(

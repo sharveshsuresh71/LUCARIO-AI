@@ -17,17 +17,17 @@ from uuid import uuid4
 
 from sqlalchemy.orm import Session
 
-from onyx.context.search.models import SavedSearchSettings
-from onyx.db.connector_credential_pair import compute_wont_port_cc_pair_ids
-from onyx.db.enums import (
+from lucario.context.search.models import SavedSearchSettings
+from lucario.db.connector_credential_pair import compute_wont_port_cc_pair_ids
+from lucario.db.enums import (
     ConnectorCredentialPairStatus,
     EmbeddingPrecision,
     IndexModelStatus,
     IndexReclaimStatus,
     SwitchoverType,
 )
-from onyx.db.models import ConnectorCredentialPair, SearchSettings
-from onyx.db.search_settings import (
+from lucario.db.models import ConnectorCredentialPair, SearchSettings
+from lucario.db.search_settings import (
     advance_to_deleting__no_commit,
     advance_to_soaking__no_commit,
     clear_reclaim_intent__no_commit,

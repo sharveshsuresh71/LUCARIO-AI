@@ -6,10 +6,10 @@ from typing import Any, cast
 
 import pytest
 
-from onyx.configs.constants import DocumentSource
-from onyx.connectors.models import Document, HierarchyNode
-from onyx.connectors.salesforce.connector import SalesforceConnector
-from onyx.connectors.salesforce.utils import ACCOUNT_OBJECT_TYPE
+from lucario.configs.constants import DocumentSource
+from lucario.connectors.models import Document, HierarchyNode
+from lucario.connectors.salesforce.connector import SalesforceConnector
+from lucario.connectors.salesforce.utils import ACCOUNT_OBJECT_TYPE
 from tests.utils.secret_names import TestSecret
 
 pytestmark = pytest.mark.secrets(

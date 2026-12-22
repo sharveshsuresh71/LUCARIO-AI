@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import pytest
 
-from onyx.db.enums import EndpointPolicy, ExternalAppType
-from onyx.external_apps.providers import registry
-from onyx.external_apps.providers.actions import (
+from lucario.db.enums import EndpointPolicy, ExternalAppType
+from lucario.external_apps.providers import registry
+from lucario.external_apps.providers.actions import (
     EndpointSpec,
     ExternalAppAction,
     RestRoute,

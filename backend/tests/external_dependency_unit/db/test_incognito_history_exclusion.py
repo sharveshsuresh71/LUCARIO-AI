@@ -12,23 +12,23 @@ from uuid import UUID
 import pytest
 from sqlalchemy.orm import Session
 
-from ee.onyx.db.query_history import (
+from ee.lucario.db.query_history import (
     fetch_chat_sessions_eagerly_by_time,
     fetch_persisting_chat_session_by_id,
     get_page_of_chat_sessions,
 )
-from onyx.configs.constants import MessageType
-from onyx.db.chat import (
+from lucario.configs.constants import MessageType
+from lucario.db.chat import (
     create_chat_session,
     create_new_chat_message,
     get_chat_sessions_by_user,
     get_or_create_root_message,
     update_chat_session,
 )
-from onyx.db.chat_search import search_chat_sessions
-from onyx.db.enums import IncognitoRecordMode
-from onyx.db.models import ChatSession, User, UserProject
-from onyx.server.features.projects.models import UserProjectSnapshot
+from lucario.db.chat_search import search_chat_sessions
+from lucario.db.enums import IncognitoRecordMode
+from lucario.db.models import ChatSession, User, UserProject
+from lucario.server.features.projects.models import UserProjectSnapshot
 from tests.external_dependency_unit.conftest import create_test_user, delete_test_user
 
 

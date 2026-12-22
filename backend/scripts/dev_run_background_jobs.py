@@ -22,7 +22,7 @@ def run_jobs() -> None:
     cmd_worker_primary = [
         "celery",
         "-A",
-        "onyx.background.celery.versioned_apps.primary",
+        "lucario.background.celery.versioned_apps.primary",
         "worker",
         "--pool=threads",
         "--concurrency=6",
@@ -36,7 +36,7 @@ def run_jobs() -> None:
     cmd_worker_light = [
         "celery",
         "-A",
-        "onyx.background.celery.versioned_apps.light",
+        "lucario.background.celery.versioned_apps.light",
         "worker",
         "--pool=threads",
         "--concurrency=16",
@@ -50,7 +50,7 @@ def run_jobs() -> None:
     cmd_worker_docprocessing = [
         "celery",
         "-A",
-        "onyx.background.celery.versioned_apps.docprocessing",
+        "lucario.background.celery.versioned_apps.docprocessing",
         "worker",
         "--pool=threads",
         "--concurrency=6",
@@ -63,7 +63,7 @@ def run_jobs() -> None:
     cmd_worker_docfetching = [
         "celery",
         "-A",
-        "onyx.background.celery.versioned_apps.docfetching",
+        "lucario.background.celery.versioned_apps.docfetching",
         "worker",
         "--pool=threads",
         "--concurrency=1",
@@ -76,7 +76,7 @@ def run_jobs() -> None:
     cmd_worker_heavy = [
         "celery",
         "-A",
-        "onyx.background.celery.versioned_apps.heavy",
+        "lucario.background.celery.versioned_apps.heavy",
         "worker",
         "--pool=threads",
         "--concurrency=4",
@@ -90,7 +90,7 @@ def run_jobs() -> None:
     cmd_worker_monitoring = [
         "celery",
         "-A",
-        "onyx.background.celery.versioned_apps.monitoring",
+        "lucario.background.celery.versioned_apps.monitoring",
         "worker",
         "--pool=threads",
         "--concurrency=1",
@@ -104,7 +104,7 @@ def run_jobs() -> None:
     cmd_worker_user_file_processing = [
         "celery",
         "-A",
-        "onyx.background.celery.versioned_apps.user_file_processing",
+        "lucario.background.celery.versioned_apps.user_file_processing",
         "worker",
         "--pool=threads",
         "--concurrency=2",
@@ -118,7 +118,7 @@ def run_jobs() -> None:
     cmd_worker_scheduled_tasks = [
         "celery",
         "-A",
-        "onyx.background.celery.versioned_apps.scheduled_tasks",
+        "lucario.background.celery.versioned_apps.scheduled_tasks",
         "worker",
         "--pool=threads",
         "--concurrency=4",
@@ -132,7 +132,7 @@ def run_jobs() -> None:
     cmd_beat = [
         "celery",
         "-A",
-        "onyx.background.celery.versioned_apps.beat",
+        "lucario.background.celery.versioned_apps.beat",
         "beat",
         "--loglevel=INFO",
     ]

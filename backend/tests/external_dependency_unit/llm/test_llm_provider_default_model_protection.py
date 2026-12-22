@@ -11,15 +11,15 @@ from uuid import uuid4
 import pytest
 from sqlalchemy.orm import Session
 
-from onyx.db.llm import (
+from lucario.db.llm import (
     fetch_existing_llm_provider,
     remove_llm_provider,
     update_default_provider,
     update_default_vision_provider,
     upsert_llm_provider,
 )
-from onyx.llm.constants import LlmProviderNames
-from onyx.server.manage.llm.models import (
+from lucario.llm.constants import LlmProviderNames
+from lucario.server.manage.llm.models import (
     LLMProviderUpsertRequest,
     LLMProviderView,
     ModelConfigurationUpsertRequest,

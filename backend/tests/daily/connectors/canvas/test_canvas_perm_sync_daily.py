@@ -4,15 +4,15 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from ee.onyx.connectors.perm_sync_valid import validate_canvas_perm_sync
-from ee.onyx.external_permissions.canvas.access import (
+from ee.lucario.connectors.perm_sync_valid import validate_canvas_perm_sync
+from ee.lucario.external_permissions.canvas.access import (
     CanvasCoursePermissionContext,
     build_course_permission_context,
 )
-from ee.onyx.external_permissions.canvas.doc_sync import canvas_doc_sync
-from ee.onyx.external_permissions.canvas.group_sync import canvas_group_sync
-from onyx.access.models import DocExternalAccess, ExternalAccess
-from onyx.connectors.canvas.connector import (
+from ee.lucario.external_permissions.canvas.doc_sync import canvas_doc_sync
+from ee.lucario.external_permissions.canvas.group_sync import canvas_group_sync
+from lucario.access.models import DocExternalAccess, ExternalAccess
+from lucario.connectors.canvas.connector import (
     CanvasAnnouncement,
     CanvasAssignment,
     CanvasConnector,
@@ -21,10 +21,10 @@ from onyx.connectors.canvas.connector import (
     canvas_group_group_id,
     canvas_section_group_id,
 )
-from onyx.connectors.exceptions import InsufficientPermissionsError
-from onyx.connectors.models import HierarchyNode, SlimDocument
-from onyx.db.models import ConnectorCredentialPair
-from onyx.db.utils import DocumentRow, SortOrder
+from lucario.connectors.exceptions import InsufficientPermissionsError
+from lucario.connectors.models import HierarchyNode, SlimDocument
+from lucario.db.models import ConnectorCredentialPair
+from lucario.db.utils import DocumentRow, SortOrder
 from tests.daily.connectors.utils import load_all_from_connector
 from tests.utils.secret_names import TestSecret
 

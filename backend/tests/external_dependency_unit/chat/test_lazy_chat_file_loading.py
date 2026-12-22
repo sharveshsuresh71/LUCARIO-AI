@@ -18,18 +18,18 @@ from uuid import uuid4
 import pytest
 from sqlalchemy.orm import Session
 
-from onyx.chat.chat_utils import load_all_chat_files, load_chat_file
-from onyx.chat.models import ChatLoadedFile
-from onyx.configs.constants import FileOrigin, MessageType
-from onyx.db.chat import (
+from lucario.chat.chat_utils import load_all_chat_files, load_chat_file
+from lucario.chat.models import ChatLoadedFile
+from lucario.configs.constants import FileOrigin, MessageType
+from lucario.db.chat import (
     create_chat_session,
     create_new_chat_message,
     get_or_create_root_message,
 )
-from onyx.file_store import file_store as file_store_module
-from onyx.file_store.file_store import get_default_file_store
-from onyx.file_store.models import ChatFileType, FileDescriptor
-from onyx.tools.models import ChatFile
+from lucario.file_store import file_store as file_store_module
+from lucario.file_store.file_store import get_default_file_store
+from lucario.file_store.models import ChatFileType, FileDescriptor
+from lucario.tools.models import ChatFile
 from tests.external_dependency_unit.conftest import create_test_user
 
 # ---------------------------------------------------------------------------
@@ -81,7 +81,7 @@ def read_counter(
 
     def _counting_read_file(self, file_id, mode=None, use_tempfile=False):
         # Plaintext-cache reads use the ``plaintext_{file_id}`` naming
-        # convention (see onyx.file_store.utils.plaintext_file_name_for_id).
+        # convention (see lucario.file_store.utils.plaintext_file_name_for_id).
         # These are by-design cheap and are not the OOM-relevant load — skip
         # counting them.
         if isinstance(file_id, str) and file_id.startswith("plaintext_"):
@@ -209,7 +209,7 @@ class TestLazyShimContract:
         per-instance ``threading.Lock`` to make check-and-set atomic."""
         import threading
 
-        from onyx.chat.models import ChatLoadedFile
+        from lucario.chat.models import ChatLoadedFile
 
         call_count = {"n": 0}
         gate = threading.Event()
@@ -412,7 +412,7 @@ class TestLoadAllChatFilesLazy:
             return [None] * len(funcs)
 
         with patch(
-            "onyx.chat.chat_utils.run_functions_tuples_in_parallel", side_effect=_spy
+            "lucario.chat.chat_utils.run_functions_tuples_in_parallel", side_effect=_spy
         ):
             # Synthetic 200-file "message" — we patch the parallel runner so
             # actual DB/file_store access never happens. Casting through Any
@@ -428,7 +428,7 @@ class TestLoadAllChatFilesLazy:
                     for i in range(200)
                 ]
 
-            from onyx.chat.chat_utils import load_all_chat_files as _llc
+            from lucario.chat.chat_utils import load_all_chat_files as _llc
 
             _llc(cast(Any, [_FakeMsg()]), cast(Any, None))
             assert captured["max_workers"] == 16
@@ -450,7 +450,7 @@ class TestConvertLoadedFilesToChatFilesLazy:
         file_cleanup: list[str],
         db_session: Session,
     ) -> None:
-        from onyx.chat.process_message import _convert_loaded_files_to_chat_files
+        from lucario.chat.process_message import _convert_loaded_files_to_chat_files
 
         file_id = _write_file(b"some-bytes", file_type="image/png")
         file_cleanup.append(file_id)

@@ -15,13 +15,13 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from onyx.external_apps.matching.engine import AllMatchedActions
-from onyx.sandbox_proxy.credential_injection import (
+from lucario.external_apps.matching.engine import AllMatchedActions
+from lucario.sandbox_proxy.credential_injection import (
     CredentialUnavailableError,
     InjectionContext,
 )
-from onyx.sandbox_proxy.resolvers import external_app
-from onyx.sandbox_proxy.resolvers.external_app import ExternalAppResolver
+from lucario.sandbox_proxy.resolvers import external_app
+from lucario.sandbox_proxy.resolvers.external_app import ExternalAppResolver
 from tests.unit.sandbox_proxy.conftest import (
     make_flow,
     make_matched_actions,

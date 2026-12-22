@@ -19,18 +19,18 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
-from onyx.access.models import ExternalAccess
-from onyx.background.celery.celery_utils import extract_ids_from_runnable_connector
-from onyx.configs.constants import DocumentSource
-from onyx.connectors.interfaces import (
+from lucario.access.models import ExternalAccess
+from lucario.background.celery.celery_utils import extract_ids_from_runnable_connector
+from lucario.configs.constants import DocumentSource
+from lucario.connectors.interfaces import (
     GenerateSlimDocumentOutput,
     SecondsSinceUnixEpoch,
     SlimConnectorWithPermSync,
 )
-from onyx.connectors.models import HierarchyNode as PydanticHierarchyNode
-from onyx.connectors.models import InputType, SlimDocument
-from onyx.db.enums import AccessType, ConnectorCredentialPairStatus, HierarchyNodeType
-from onyx.db.hierarchy import (
+from lucario.connectors.models import HierarchyNode as PydanticHierarchyNode
+from lucario.connectors.models import InputType, SlimDocument
+from lucario.db.enums import AccessType, ConnectorCredentialPairStatus, HierarchyNodeType
+from lucario.db.hierarchy import (
     delete_orphaned_hierarchy_nodes,
     ensure_source_node_exists,
     get_all_hierarchy_nodes_for_source,
@@ -42,16 +42,16 @@ from onyx.db.hierarchy import (
     upsert_hierarchy_node_cc_pair_entries,
     upsert_hierarchy_nodes_batch,
 )
-from onyx.db.models import (
+from lucario.db.models import (
     Connector,
     ConnectorCredentialPair,
     Credential,
     HierarchyNodeByConnectorCredentialPair,
 )
-from onyx.db.models import Document as DbDocument
-from onyx.db.models import HierarchyNode as DBHierarchyNode
-from onyx.indexing.indexing_heartbeat import IndexingHeartbeatInterface
-from onyx.kg.models import KGStage
+from lucario.db.models import Document as DbDocument
+from lucario.db.models import HierarchyNode as DBHierarchyNode
+from lucario.indexing.indexing_heartbeat import IndexingHeartbeatInterface
+from lucario.kg.models import KGStage
 
 # ---------------------------------------------------------------------------
 # Constants

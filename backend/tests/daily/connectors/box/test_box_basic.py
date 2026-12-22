@@ -12,16 +12,16 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from ee.onyx.external_permissions.box.group_sync import box_group_sync
-from onyx.connectors.box.connector import (
+from ee.lucario.external_permissions.box.group_sync import box_group_sync
+from lucario.connectors.box.connector import (
     BOX_ROOT_FOLDER_ID,
     BoxConnector,
     box_all_enterprise_users_group_id,
     box_group_id,
 )
-from onyx.connectors.exceptions import ConnectorValidationError
-from onyx.connectors.models import Document, TextSection
-from onyx.db.models import ConnectorCredentialPair
+from lucario.connectors.exceptions import ConnectorValidationError
+from lucario.connectors.models import Document, TextSection
+from lucario.db.models import ConnectorCredentialPair
 from tests.daily.connectors.utils import load_all_from_connector
 from tests.utils.secret_names import TestSecret
 

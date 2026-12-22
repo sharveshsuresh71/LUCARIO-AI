@@ -26,11 +26,11 @@ from collections import defaultdict
 
 from pydantic import BaseModel
 
-from onyx.configs.constants import DocumentSource, MessageType
-from onyx.llm.interfaces import LLM
-from onyx.secondary_llm_flows.source_filter import decide_search_scope
-from onyx.tools.models import ChatMinimalTextMessage
-from onyx.utils.threadpool_concurrency import run_functions_tuples_in_parallel
+from lucario.configs.constants import DocumentSource, MessageType
+from lucario.llm.interfaces import LLM
+from lucario.secondary_llm_flows.source_filter import decide_search_scope
+from lucario.tools.models import ChatMinimalTextMessage
+from lucario.utils.threadpool_concurrency import run_functions_tuples_in_parallel
 from tests.evals.connector_filter_eval.scope_eval_cases import (
     SCOPE_EVAL_CASES,
     ScopeEvalCase,

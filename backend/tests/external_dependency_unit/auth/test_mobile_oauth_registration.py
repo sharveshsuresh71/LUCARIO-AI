@@ -10,17 +10,17 @@ gateway's SSO exchange and the dedicated mobile OAuth router.
 
 import pytest
 
-import onyx.main as onyx_main
+import lucario.main as lucario_main
 
 
 def test_mobile_routes_registered_with_env_google_oauth(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setattr(onyx_main, "OAUTH_ENABLED", True)
-    monkeypatch.setattr(onyx_main, "OAUTH_CLIENT_ID", "test-client-id")
-    monkeypatch.setattr(onyx_main, "OAUTH_CLIENT_SECRET", "test-client-secret")
+    monkeypatch.setattr(lucario_main, "OAUTH_ENABLED", True)
+    monkeypatch.setattr(lucario_main, "OAUTH_CLIENT_ID", "test-client-id")
+    monkeypatch.setattr(lucario_main, "OAUTH_CLIENT_SECRET", "test-client-secret")
 
-    paths = {getattr(route, "path", "") for route in onyx_main.get_application().routes}
+    paths = {getattr(route, "path", "") for route in lucario_main.get_application().routes}
 
     # Dedicated OAuth router (callback routes to the api_server, not the web app)
     # plus the gateway's exchange that swaps the one-time code for the token.

@@ -15,12 +15,12 @@ from unittest.mock import MagicMock
 import pytest
 from sqlalchemy import delete
 
-from onyx.cache.interface import CacheBackend
-from onyx.cache.postgres_backend import PostgresCacheBackend
-from onyx.db.engine.sql_engine import get_session_with_tenant
-from onyx.db.models import CacheStore, KVStore
-from onyx.key_value_store.interface import KvKeyNotFoundError
-from onyx.key_value_store.store import REDIS_KEY_PREFIX, PgRedisKVStore
+from lucario.cache.interface import CacheBackend
+from lucario.cache.postgres_backend import PostgresCacheBackend
+from lucario.db.engine.sql_engine import get_session_with_tenant
+from lucario.db.models import CacheStore, KVStore
+from lucario.key_value_store.interface import KvKeyNotFoundError
+from lucario.key_value_store.store import REDIS_KEY_PREFIX, PgRedisKVStore
 from shared_configs.configs import POSTGRES_DEFAULT_SCHEMA_STANDARD_VALUE
 
 

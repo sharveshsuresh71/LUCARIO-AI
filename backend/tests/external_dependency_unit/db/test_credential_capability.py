@@ -11,23 +11,23 @@ from datetime import datetime, timezone
 import pytest
 from sqlalchemy.orm import Session
 
-from onyx.configs.constants import DocumentSource
-from onyx.connectors.capabilities import CredentialCapability
-from onyx.connectors.capability_checks.models import (
+from lucario.configs.constants import DocumentSource
+from lucario.connectors.capabilities import CredentialCapability
+from lucario.connectors.capability_checks.models import (
     CapabilityCheckResult,
     CapabilityCheckStatus,
     CapabilityVerdict,
     CredentialCapabilityReport,
 )
-from onyx.db.credential_capability import (
+from lucario.db.credential_capability import (
     get_capability_report_row,
     get_capability_report_rows_for_source,
     mark_capability_report_running,
     upsert_completed_capability_report,
     upsert_completed_capability_report_unless_granular,
 )
-from onyx.db.enums import CapabilityCheckTrigger, CapabilityReportRunStatus
-from onyx.db.models import Credential
+from lucario.db.enums import CapabilityCheckTrigger, CapabilityReportRunStatus
+from lucario.db.models import Credential
 from tests.external_dependency_unit.indexing_helpers import make_cc_pair
 
 

@@ -15,17 +15,17 @@ from uuid import uuid4
 
 from sqlalchemy.orm import Session
 
-from onyx.background.celery.celery_utils import extract_ids_from_runnable_connector
-from onyx.connectors.interfaces import (
+from lucario.background.celery.celery_utils import extract_ids_from_runnable_connector
+from lucario.connectors.interfaces import (
     GenerateSlimDocumentOutput,
     SecondsSinceUnixEpoch,
     SlimConnector,
 )
-from onyx.connectors.models import HierarchyNode, SlimDocument
-from onyx.db.document import backfill_docs_created_at__no_commit
-from onyx.db.models import Document as DbDocument
-from onyx.indexing.indexing_heartbeat import IndexingHeartbeatInterface
-from onyx.kg.models import KGStage
+from lucario.connectors.models import HierarchyNode, SlimDocument
+from lucario.db.document import backfill_docs_created_at__no_commit
+from lucario.db.models import Document as DbDocument
+from lucario.indexing.indexing_heartbeat import IndexingHeartbeatInterface
+from lucario.kg.models import KGStage
 
 _CREATED_AT = datetime(2021, 6, 1, tzinfo=timezone.utc)
 

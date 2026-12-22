@@ -21,19 +21,19 @@ from uuid import uuid4
 import pytest
 from sqlalchemy.orm import Session
 
-from onyx.chat.emitter import Emitter
-from onyx.db.enums import (
+from lucario.chat.emitter import Emitter
+from lucario.db.enums import (
     MCPAuthenticationPerformer,
     MCPAuthenticationType,
     MCPTransport,
 )
-from onyx.db.mcp import create_mcp_server__no_commit
-from onyx.db.models import OAuthAccount, Persona, Tool, User
-from onyx.llm.factory import get_default_llm
-from onyx.server.query_and_chat.placement import Placement
-from onyx.tools.models import CustomToolCallSummary
-from onyx.tools.tool_constructor import SearchToolConfig, construct_tools
-from onyx.tools.tool_implementations.mcp.mcp_tool import MCPTool
+from lucario.db.mcp import create_mcp_server__no_commit
+from lucario.db.models import OAuthAccount, Persona, Tool, User
+from lucario.llm.factory import get_default_llm
+from lucario.server.query_and_chat.placement import Placement
+from lucario.tools.models import CustomToolCallSummary
+from lucario.tools.tool_constructor import SearchToolConfig, construct_tools
+from lucario.tools.tool_implementations.mcp.mcp_tool import MCPTool
 from tests.external_dependency_unit.answer.conftest import ensure_default_llm_provider
 from tests.external_dependency_unit.conftest import create_test_user
 
@@ -376,7 +376,7 @@ class TestMCPPassThroughOAuth:
             return mocked_response
 
         with patch(
-            "onyx.tools.tool_implementations.mcp.mcp_tool.call_mcp_tool",
+            "lucario.tools.tool_implementations.mcp.mcp_tool.call_mcp_tool",
             side_effect=mock_call_mcp_tool,
         ):
             # Run the tool

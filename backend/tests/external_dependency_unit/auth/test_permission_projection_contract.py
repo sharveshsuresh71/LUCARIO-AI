@@ -14,14 +14,14 @@ from uuid import uuid4
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
-from ee.onyx.db.analytics import user_can_view_assistant_stats
-from ee.onyx.db.token_limit import insert_user_group_token_rate_limit
-from ee.onyx.server.token_rate_limits.api import (
+from ee.lucario.db.analytics import user_can_view_assistant_stats
+from ee.lucario.db.token_limit import insert_user_group_token_rate_limit
+from ee.lucario.server.token_rate_limits.api import (
     _authorize_group_token_rate_limit_write,
     get_group_token_limit_settings,
 )
-from ee.onyx.server.user_group.api import delete_user_group, set_user_group_permissions
-from onyx.auth.permission_projection import (
+from ee.lucario.server.user_group.api import delete_user_group, set_user_group_permissions
+from lucario.auth.permission_projection import (
     CC_PAIR_ACTIONS,
     CUSTOM_SKILL_ACTIONS,
     DOCUMENT_SET_ACTIONS,
@@ -37,25 +37,25 @@ from onyx.auth.permission_projection import (
     tool_permissions,
     user_group_permissions,
 )
-from onyx.auth.permissions import has_global_permission, has_permission
-from onyx.auth.scoped_permissions import (
+from lucario.auth.permissions import has_global_permission, has_permission
+from lucario.auth.scoped_permissions import (
     assert_manages_group,
     assert_within_scope,
     manages_group,
     within_scope,
 )
-from onyx.configs.constants import DocumentSource
-from onyx.connectors.models import InputType
-from onyx.db.connector_credential_pair import (
+from lucario.configs.constants import DocumentSource
+from lucario.connectors.models import InputType
+from lucario.db.connector_credential_pair import (
     get_connector_credential_pair_from_id_for_user,
     user_owns_groupless_cc_pair,
 )
-from onyx.db.document_set import (
+from lucario.db.document_set import (
     fetch_all_document_sets_for_user,
     user_owns_groupless_document_set,
 )
-from onyx.db.engine.sql_engine import get_session_with_current_tenant
-from onyx.db.enums import (
+from lucario.db.engine.sql_engine import get_session_with_current_tenant
+from lucario.db.enums import (
     AccessType,
     ConnectorCredentialPairStatus,
     MCPServerStatus,
@@ -64,7 +64,7 @@ from onyx.db.enums import (
     PersonaSharePermission,
     SkillSharePermission,
 )
-from onyx.db.models import (
+from lucario.db.models import (
     Connector,
     ConnectorCredentialPair,
     Credential,
@@ -84,7 +84,7 @@ from onyx.db.models import (
     UserGroup,
     UserGroup__ConnectorCredentialPair,
 )
-from onyx.db.persona import (
+from lucario.db.persona import (
     _assert_persona_update_within_managed_scope,
     can_delete_persona,
     can_edit_persona,
@@ -94,37 +94,37 @@ from onyx.db.persona import (
     is_persona_editable_by_user,
     persona_edit_within_scope,
 )
-from onyx.db.skill import get_group_ids_for_skill
-from onyx.db.token_limit import insert_global_token_rate_limit
-from onyx.db.tools import can_manage_mcp_server, can_manage_tool
-from onyx.error_handling.exceptions import OnyxError
-from onyx.server.documents.credential import (
+from lucario.db.skill import get_group_ids_for_skill
+from lucario.db.token_limit import insert_global_token_rate_limit
+from lucario.db.tools import can_manage_mcp_server, can_manage_tool
+from lucario.error_handling.exceptions import LucarioError
+from lucario.server.documents.credential import (
     _assert_credential_share_within_scope,
     create_credential_from_model,
     create_credential_with_private_key,
 )
-from onyx.server.documents.models import CredentialBase
-from onyx.server.features.document_set.api import (
+from lucario.server.documents.models import CredentialBase
+from lucario.server.features.document_set.api import (
     delete_document_set as delete_document_set_route,
 )
-from onyx.server.features.mcp.api import (
+from lucario.server.features.mcp.api import (
     _ensure_mcp_server_owner_or_admin,
     _ensure_mcp_server_viewable,
 )
-from onyx.server.features.persona.api import (
+from lucario.server.features.persona.api import (
     delete_persona,
     patch_user_persona_public_status,
 )
-from onyx.server.features.persona.models import PersonaUpsertRequest
-from onyx.server.features.tool.api import (
+from lucario.server.features.persona.models import PersonaUpsertRequest
+from lucario.server.features.tool.api import (
     _connected_tool_ids,
     _get_manageable_custom_tool,
     _may_view_tool,
     get_custom_tool,
     list_tools,
 )
-from onyx.server.manage.administrative import create_deletion_attempt_for_connector_id
-from onyx.server.token_rate_limits.models import TokenRateLimitArgs
+from lucario.server.manage.administrative import create_deletion_attempt_for_connector_id
+from lucario.server.token_rate_limits.models import TokenRateLimitArgs
 from tests.external_dependency_unit.conftest import create_test_user
 
 
@@ -134,7 +134,7 @@ def _guard_raises(
     try:
         guard(*args, **kwargs)
         return False
-    except OnyxError:
+    except LucarioError:
         return True
 
 
@@ -615,7 +615,7 @@ def test_group_share_gate_anchors_on_pre_update_public_state(
 ) -> None:
     """A public->private convert must be judged on the state from before the caller staged
     it — otherwise a scoped manager could pull a public agent into a group in one call."""
-    from ee.onyx.db.persona import update_persona_access
+    from ee.lucario.db.persona import update_persona_access
 
     managed = _make_group(db_session)
     manager = create_test_user(db_session, "b-anchor-mgr")
@@ -1413,7 +1413,7 @@ def test_group_token_rate_limit_write_scope(db_session: Session) -> None:
     assert denied(out_scope, other.id, managed_limit.id)
     assert denied(in_scope, other.id, managed_limit.id)
 
-    # an unknown id folds into the same OnyxError 404, not the helper's raw ValueError
+    # an unknown id folds into the same LucarioError 404, not the helper's raw ValueError
     nonexistent_limit_id = -1
     assert denied(in_scope, managed.id, nonexistent_limit_id)
     assert denied(admin, managed.id, nonexistent_limit_id)

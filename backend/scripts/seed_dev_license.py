@@ -16,12 +16,12 @@ import sys
 parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(parent_dir)
 
-from ee.onyx.db.license import upsert_license  # noqa: E402
-from ee.onyx.utils.license import (  # noqa: E402
+from ee.lucario.db.license import upsert_license  # noqa: E402
+from ee.lucario.utils.license import (  # noqa: E402
     normalize_license_file,
     verify_license_signature,
 )
-from onyx.db.engine.sql_engine import (  # noqa: E402
+from lucario.db.engine.sql_engine import (  # noqa: E402
     SqlEngine,
     get_session_with_current_tenant,
 )

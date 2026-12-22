@@ -14,12 +14,12 @@ from uuid import uuid4
 
 import pytest
 
-from onyx.server.features.build.configs import (
+from lucario.server.features.build.configs import (
     SANDBOX_BACKEND,
     SANDBOX_PROXY_INJECTED_PLACEHOLDER,
     SandboxBackend,
 )
-from onyx.server.features.build.sandbox.docker.docker_sandbox_manager import (
+from lucario.server.features.build.sandbox.docker.docker_sandbox_manager import (
     SANDBOX_EXEC_USER,
 )
 from tests.integration.common_utils.managers.user import UserManager

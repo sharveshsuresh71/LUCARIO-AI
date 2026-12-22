@@ -17,15 +17,15 @@ from uuid import UUID, uuid4
 import pytest
 from sqlalchemy import select
 
-from onyx.db.engine.sql_engine import get_session_with_tenant
-from onyx.db.enums import SandboxStatus
-from onyx.db.models import Sandbox
-from onyx.server.features.build.configs import SANDBOX_BACKEND, SandboxBackend
-from onyx.server.features.build.sandbox.docker.docker_sandbox_manager import (
+from lucario.db.engine.sql_engine import get_session_with_tenant
+from lucario.db.enums import SandboxStatus
+from lucario.db.models import Sandbox
+from lucario.server.features.build.configs import SANDBOX_BACKEND, SandboxBackend
+from lucario.server.features.build.sandbox.docker.docker_sandbox_manager import (
     OPENCODE_DATA_DIR,
     SANDBOX_EXEC_USER,
 )
-from onyx.server.features.build.sandbox.session_workspace import SESSIONS_ROOT
+from lucario.server.features.build.sandbox.session_workspace import SESSIONS_ROOT
 from tests.integration.common_utils.managers.build_session import BuildSessionManager
 from tests.integration.common_utils.managers.user import UserManager
 from tests.integration.common_utils.test_models import DATestUser

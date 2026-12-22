@@ -2,8 +2,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
-from onyx.connectors.models import Document, HierarchyNode
-from onyx.connectors.web.connector import WEB_CONNECTOR_VALID_SETTINGS, WebConnector
+from lucario.connectors.models import Document, HierarchyNode
+from lucario.connectors.web.connector import WEB_CONNECTOR_VALID_SETTINGS, WebConnector
 
 EXPECTED_QUOTE = (
     "If you can't explain it to a six year old, you don't understand it yourself."

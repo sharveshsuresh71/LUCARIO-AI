@@ -8,12 +8,12 @@ from pydantic import BaseModel, ConfigDict
 from sqlalchemy import text, update
 from sqlalchemy.orm import Session
 
-from ee.onyx.db.hierarchy import _get_accessible_hierarchy_nodes_for_source
-from onyx.configs.constants import DocumentSource
-from onyx.db.document import get_accessible_documents_for_hierarchy_node_paginated
-from onyx.db.enums import AccessType, AccountType, HierarchyNodeType
-from onyx.db.hierarchy import get_source_hierarchy_node
-from onyx.db.models import (
+from ee.lucario.db.hierarchy import _get_accessible_hierarchy_nodes_for_source
+from lucario.configs.constants import DocumentSource
+from lucario.db.document import get_accessible_documents_for_hierarchy_node_paginated
+from lucario.db.enums import AccessType, AccountType, HierarchyNodeType
+from lucario.db.hierarchy import get_source_hierarchy_node
+from lucario.db.models import (
     Credential,
     Document,
     DocumentByConnectorCredentialPair,
@@ -23,7 +23,7 @@ from onyx.db.models import (
     UserGroup,
     UserGroup__ConnectorCredentialPair,
 )
-from onyx.kg.models import KGStage
+from lucario.kg.models import KGStage
 from tests.external_dependency_unit.indexing_helpers import make_cc_pair
 
 

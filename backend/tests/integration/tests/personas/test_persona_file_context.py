@@ -15,7 +15,7 @@ until files reach COMPLETED before chatting.
 
 import time
 
-from onyx.db.enums import UserFileStatus
+from lucario.db.enums import UserFileStatus
 from tests.integration.common_utils.constants import API_SERVER_URL, MAX_DELAY
 from tests.integration.common_utils.http_client import client
 from tests.integration.common_utils.managers.chat import ChatSessionManager

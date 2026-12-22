@@ -5,10 +5,10 @@ import sys
 from sqlalchemy import delete
 from sqlalchemy.orm import Session
 
-from onyx.db.document import delete_documents_complete__no_commit
-from onyx.db.enums import ConnectorCredentialPairStatus
-from onyx.db.search_settings import get_active_search_settings
-from onyx.db.tag import delete_orphan_tags_batched
+from lucario.db.document import delete_documents_complete__no_commit
+from lucario.db.enums import ConnectorCredentialPairStatus
+from lucario.db.search_settings import get_active_search_settings
+from lucario.db.tag import delete_orphan_tags_batched
 
 # Modify sys.path
 current_dir = os.path.dirname(os.path.abspath(__file__))
@@ -19,31 +19,31 @@ sys.path.append(parent_dir)
 # flake8: noqa: E402
 
 # Now import Onyx modules
-from onyx.configs.constants import DocumentSource
-from onyx.db.connector import fetch_connector_by_id
-from onyx.db.connector_credential_pair import (
+from lucario.configs.constants import DocumentSource
+from lucario.db.connector import fetch_connector_by_id
+from lucario.db.connector_credential_pair import (
     get_connector_credential_pair,
     get_connector_credential_pair_from_id,
 )
-from onyx.db.document import get_documents_for_connector_credential_pair
-from onyx.db.engine.sql_engine import get_session_with_current_tenant
-from onyx.db.index_attempt import (
+from lucario.db.document import get_documents_for_connector_credential_pair
+from lucario.db.engine.sql_engine import get_session_with_current_tenant
+from lucario.db.index_attempt import (
     cancel_indexing_attempts_for_ccpair,
     delete_index_attempts,
 )
-from onyx.db.models import (
+from lucario.db.models import (
     ConnectorCredentialPair,
     DocumentSet__ConnectorCredentialPair,
     UserGroup__ConnectorCredentialPair,
 )
-from onyx.db.permission_sync_attempt import (
+from lucario.db.permission_sync_attempt import (
     delete_doc_permission_sync_attempts__no_commit,
     delete_external_group_permission_sync_attempts__no_commit,
 )
-from onyx.document_index.factory import get_all_document_indices
-from onyx.document_index.interfaces_new import DocumentIndex
-from onyx.file_store.file_store import get_default_file_store
-from onyx.utils.logger import setup_logger
+from lucario.document_index.factory import get_all_document_indices
+from lucario.document_index.interfaces_new import DocumentIndex
+from lucario.file_store.file_store import get_default_file_store
+from lucario.utils.logger import setup_logger
 
 # pylint: enable=E402
 # flake8: noqa: E402

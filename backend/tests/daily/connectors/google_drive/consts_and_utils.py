@@ -3,9 +3,9 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field, replace
 from urllib.parse import urlparse
 
-from onyx.connectors.google_drive.connector import GoogleDriveConnector
-from onyx.connectors.models import Document, HierarchyNode, TextSection
-from onyx.db.enums import HierarchyNodeType
+from lucario.connectors.google_drive.connector import GoogleDriveConnector
+from lucario.connectors.models import Document, HierarchyNode, TextSection
+from lucario.db.enums import HierarchyNodeType
 from tests.daily.connectors.utils import ConnectorOutput, load_all_from_connector
 
 ALL_FILES = list(range(0, 60))

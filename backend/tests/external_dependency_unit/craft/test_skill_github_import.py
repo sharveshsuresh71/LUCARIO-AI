@@ -8,12 +8,12 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from onyx.db.models import Skill, User, UserSkillPreference
-from onyx.file_store.file_store import get_default_file_store
-from onyx.server.features.skill.api import import_github_skills
-from onyx.server.features.skill.models import GitHubSkillsImportRequest
-from onyx.skills.bundle import build_skill_md
-from onyx.skills.models import GitHubRepository, GitHubSkillBundle
+from lucario.db.models import Skill, User, UserSkillPreference
+from lucario.file_store.file_store import get_default_file_store
+from lucario.server.features.skill.api import import_github_skills
+from lucario.server.features.skill.models import GitHubSkillsImportRequest
+from lucario.skills.bundle import build_skill_md
+from lucario.skills.models import GitHubRepository, GitHubSkillBundle
 from tests.external_dependency_unit.craft.db_helpers import make_skill
 
 _REVISION = "a" * 40
@@ -79,7 +79,7 @@ def test_import_creates_conflicting_skills_disabled_without_blocking_others(
         ),
     ]
     monkeypatch.setattr(
-        "onyx.server.features.skill.api.fetch_github_skill_bundles",
+        "lucario.server.features.skill.api.fetch_github_skill_bundles",
         lambda *_args, **_kwargs: (
             GitHubRepository(
                 owner="owner",
@@ -90,12 +90,12 @@ def test_import_creates_conflicting_skills_disabled_without_blocking_others(
         ),
     )
     monkeypatch.setattr(
-        "onyx.server.features.skill.api._github_authorization_header",
+        "lucario.server.features.skill.api._github_authorization_header",
         lambda *_args: None,
     )
     pushed_user_ids: list[set[UUID]] = []
     monkeypatch.setattr(
-        "onyx.server.features.skill.api.push_skills_for_users",
+        "lucario.server.features.skill.api.push_skills_for_users",
         lambda user_ids, _db: pushed_user_ids.append(user_ids),
     )
 
@@ -166,7 +166,7 @@ def test_import_enables_only_first_new_skill_with_each_name(
         ),
     ]
     monkeypatch.setattr(
-        "onyx.server.features.skill.api.fetch_github_skill_bundles",
+        "lucario.server.features.skill.api.fetch_github_skill_bundles",
         lambda *_args, **_kwargs: (
             GitHubRepository(
                 owner="owner",
@@ -177,11 +177,11 @@ def test_import_enables_only_first_new_skill_with_each_name(
         ),
     )
     monkeypatch.setattr(
-        "onyx.server.features.skill.api._github_authorization_header",
+        "lucario.server.features.skill.api._github_authorization_header",
         lambda *_args: None,
     )
     monkeypatch.setattr(
-        "onyx.server.features.skill.api.push_skills_for_users",
+        "lucario.server.features.skill.api.push_skills_for_users",
         lambda *_args: None,
     )
 

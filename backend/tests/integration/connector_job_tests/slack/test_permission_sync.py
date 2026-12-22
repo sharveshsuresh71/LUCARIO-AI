@@ -3,10 +3,10 @@ from datetime import datetime, timezone
 
 import pytest
 
-from onyx.connectors.models import InputType
-from onyx.connectors.slack.models import ChannelType
-from onyx.db.enums import AccessType
-from onyx.server.documents.models import DocumentSource
+from lucario.connectors.models import InputType
+from lucario.connectors.slack.models import ChannelType
+from lucario.db.enums import AccessType
+from lucario.server.documents.models import DocumentSource
 from tests.integration.common_utils.managers.cc_pair import CCPairManager
 from tests.integration.common_utils.managers.connector import ConnectorManager
 from tests.integration.common_utils.managers.credential import CredentialManager

@@ -8,13 +8,13 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ee.onyx.access.access import _get_access_for_documents
-from ee.onyx.db.external_perm import fetch_external_groups_for_user
-from onyx.access.utils import prefix_external_group, prefix_user_email
-from onyx.configs.constants import PUBLIC_DOC_PAT
-from onyx.db.models import DocumentByConnectorCredentialPair, User
-from onyx.db.users import fetch_user_by_id
-from onyx.utils.logger import setup_logger
+from ee.lucario.access.access import _get_access_for_documents
+from ee.lucario.db.external_perm import fetch_external_groups_for_user
+from lucario.access.utils import prefix_external_group, prefix_user_email
+from lucario.configs.constants import PUBLIC_DOC_PAT
+from lucario.db.models import DocumentByConnectorCredentialPair, User
+from lucario.db.users import fetch_user_by_id
+from lucario.utils.logger import setup_logger
 from tests.integration.common_utils.test_models import DATestCCPair, DATestUser
 
 logger = setup_logger()

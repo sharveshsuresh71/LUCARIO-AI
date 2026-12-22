@@ -15,26 +15,26 @@ from redis.exceptions import RedisError
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from onyx.cache.factory import get_cache_backend
-from onyx.configs.constants import NotificationType
-from onyx.db.engine.sql_engine import get_session_with_tenant
-from onyx.db.enums import (
+from lucario.cache.factory import get_cache_backend
+from lucario.configs.constants import NotificationType
+from lucario.db.engine.sql_engine import get_session_with_tenant
+from lucario.db.enums import (
     ApprovalDecision,
     BuildSessionStatus,
     EndpointPolicy,
     GatedAppKind,
 )
-from onyx.db.models import ActionApproval, BuildSession, Notification
-from onyx.external_apps.matching.engine import (
+from lucario.db.models import ActionApproval, BuildSession, Notification
+from lucario.external_apps.matching.engine import (
     AllMatchedActions,
     GatedTarget,
     MatchedAction,
 )
-from onyx.sandbox_proxy import approval_cache
-from onyx.sandbox_proxy.addons.gate import GateAddon, _IdentityResolver
-from onyx.sandbox_proxy.credential_injection import CredentialInjectionDispatcher
-from onyx.sandbox_proxy.identity import ResolvedSandbox, SessionContext
-from onyx.sandbox_proxy.request_evaluator import RequestEvaluator
+from lucario.sandbox_proxy import approval_cache
+from lucario.sandbox_proxy.addons.gate import GateAddon, _IdentityResolver
+from lucario.sandbox_proxy.credential_injection import CredentialInjectionDispatcher
+from lucario.sandbox_proxy.identity import ResolvedSandbox, SessionContext
+from lucario.sandbox_proxy.request_evaluator import RequestEvaluator
 from shared_configs.contextvars import POSTGRES_DEFAULT_SCHEMA
 from tests.common.craft.payloads import action_entry
 from tests.external_dependency_unit.conftest import create_test_user

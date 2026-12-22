@@ -40,21 +40,21 @@ from cryptography.hazmat.primitives.serialization import (
 )
 from kubernetes import client
 
-import onyx.server.features.build.sandbox.kubernetes.kubernetes_sandbox_manager as ksm
-import onyx.server.features.build.sandbox.kubernetes.sidecar_client as sidecar
-from onyx.server.features.build.configs import SANDBOX_PROXY_INJECTED_PLACEHOLDER
-from onyx.server.features.build.sandbox.image.sandbox_daemon.contract import (
+import lucario.server.features.build.sandbox.kubernetes.kubernetes_sandbox_manager as ksm
+import lucario.server.features.build.sandbox.kubernetes.sidecar_client as sidecar
+from lucario.server.features.build.configs import SANDBOX_PROXY_INJECTED_PLACEHOLDER
+from lucario.server.features.build.sandbox.image.sandbox_daemon.contract import (
     PUSH_DAEMON_PORT,
     SIDECAR_HEALTH_PATH,
     SIDECAR_READY_PATH,
 )
-from onyx.server.features.build.sandbox.kubernetes.kubernetes_sandbox_manager import (
+from lucario.server.features.build.sandbox.kubernetes.kubernetes_sandbox_manager import (
     KubernetesSandboxManager,
 )
 from tests.common.paths import find_ancestor_containing
 
-_REPO_ROOT = find_ancestor_containing("deployment/helm/charts/onyx")
-_CHART_DIR = _REPO_ROOT / "deployment" / "helm" / "charts" / "onyx"
+_REPO_ROOT = find_ancestor_containing("deployment/helm/charts/lucario")
+_CHART_DIR = _REPO_ROOT / "deployment" / "helm" / "charts" / "lucario"
 _DEFAULT_KUBE_VERSION_ARGS = ["--kube-version", "1.33.0"]
 _HELM_TEST_SECRET_ARGS = [
     "--set-string",

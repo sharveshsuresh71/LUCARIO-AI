@@ -6,40 +6,40 @@ from unittest.mock import MagicMock, patch
 import pytest
 from sqlalchemy.orm import Session
 
-from onyx.context.search.models import (
+from lucario.context.search.models import (
     SavedSearchSettings,
     SearchSettingsCreationRequest,
 )
-from onyx.db.enums import ConnectorCredentialPairStatus, EmbeddingPrecision
-from onyx.db.llm import (
+from lucario.db.enums import ConnectorCredentialPairStatus, EmbeddingPrecision
+from lucario.db.llm import (
     fetch_default_contextual_rag_model,
     update_default_contextual_model,
     upsert_llm_provider,
 )
-from onyx.db.models import IndexAttempt, IndexModelStatus, SearchSettings
-from onyx.db.search_settings import (
+from lucario.db.models import IndexAttempt, IndexModelStatus, SearchSettings
+from lucario.db.search_settings import (
     create_search_settings,
     get_current_search_settings,
     get_secondary_search_settings,
     update_search_settings,
     update_search_settings_status,
 )
-from onyx.db.swap_index import check_and_perform_index_swap
-from onyx.error_handling.error_codes import OnyxErrorCode
-from onyx.error_handling.exceptions import OnyxError
-from onyx.indexing.indexing_pipeline import (
+from lucario.db.swap_index import check_and_perform_index_swap
+from lucario.error_handling.error_codes import LucarioErrorCode
+from lucario.error_handling.exceptions import LucarioError
+from lucario.indexing.indexing_pipeline import (
     IndexingPipelineResult,
     run_indexing_pipeline,
 )
-from onyx.server.manage.llm.models import (
+from lucario.server.manage.llm.models import (
     LLMProviderUpsertRequest,
     ModelConfigurationUpsertRequest,
 )
-from onyx.server.manage.search_settings import (
+from lucario.server.manage.search_settings import (
     set_new_search_settings,
     update_saved_search_settings,
 )
-from onyx.utils.audit import AuditAction, AuditOutcome
+from lucario.utils.audit import AuditAction, AuditOutcome
 from shared_configs.configs import PRESERVED_SEARCH_FIELDS
 from tests.external_dependency_unit.indexing_helpers import (
     cleanup_cc_pair,
@@ -183,7 +183,7 @@ def test_contextual_model_update_rejects_future_settings(
     )
 
     try:
-        with pytest.raises(OnyxError) as exc:
+        with pytest.raises(LucarioError) as exc:
             update_saved_search_settings(
                 search_settings=SavedSearchSettings.from_db_model(current).model_copy(
                     update={"contextual_rag_model_configuration_id": 1}
@@ -192,7 +192,7 @@ def test_contextual_model_update_rejects_future_settings(
                 db_session=db_session,
             )
 
-        assert exc.value.error_code == OnyxErrorCode.CONFLICT
+        assert exc.value.error_code == LucarioErrorCode.CONFLICT
     finally:
         update_search_settings_status(
             search_settings=future,
@@ -201,7 +201,7 @@ def test_contextual_model_update_rejects_future_settings(
         )
 
 
-@patch("onyx.server.manage.search_settings._active_port_settings")
+@patch("lucario.server.manage.search_settings._active_port_settings")
 def test_contextual_model_update_rejects_instant_backfill(
     mock_active_port_settings: MagicMock,
     baseline_search_settings: None,  # noqa: ARG001
@@ -210,7 +210,7 @@ def test_contextual_model_update_rejects_instant_backfill(
     current = get_current_search_settings(db_session)
     mock_active_port_settings.return_value = current
 
-    with pytest.raises(OnyxError) as exc:
+    with pytest.raises(LucarioError) as exc:
         update_saved_search_settings(
             search_settings=SavedSearchSettings.from_db_model(current).model_copy(
                 update={"contextual_rag_model_configuration_id": 1}
@@ -219,7 +219,7 @@ def test_contextual_model_update_rejects_instant_backfill(
             db_session=db_session,
         )
 
-    assert exc.value.error_code == OnyxErrorCode.CONFLICT
+    assert exc.value.error_code == LucarioErrorCode.CONFLICT
 
 
 def test_contextual_model_update_rejects_other_changes(
@@ -238,14 +238,14 @@ def test_contextual_model_update_rejects_other_changes(
 
     with (
         patch(
-            "onyx.server.manage.search_settings.get_secondary_search_settings",
+            "lucario.server.manage.search_settings.get_secondary_search_settings",
             return_value=None,
         ),
         patch(
-            "onyx.server.manage.search_settings._active_port_settings",
+            "lucario.server.manage.search_settings._active_port_settings",
             return_value=None,
         ),
-        pytest.raises(OnyxError) as exc,
+        pytest.raises(LucarioError) as exc,
     ):
         update_saved_search_settings(
             search_settings=requested,
@@ -253,7 +253,7 @@ def test_contextual_model_update_rejects_other_changes(
             db_session=db_session,
         )
 
-    assert exc.value.error_code == OnyxErrorCode.INVALID_INPUT
+    assert exc.value.error_code == LucarioErrorCode.INVALID_INPUT
     assert "Only the Contextual Retrieval model" in exc.value.detail
 
 
@@ -268,14 +268,14 @@ def test_contextual_model_update_rejects_unknown_model(
 
     with (
         patch(
-            "onyx.server.manage.search_settings.get_secondary_search_settings",
+            "lucario.server.manage.search_settings.get_secondary_search_settings",
             return_value=None,
         ),
         patch(
-            "onyx.server.manage.search_settings._active_port_settings",
+            "lucario.server.manage.search_settings._active_port_settings",
             return_value=None,
         ),
-        pytest.raises(OnyxError) as exc,
+        pytest.raises(LucarioError) as exc,
     ):
         update_saved_search_settings(
             search_settings=SavedSearchSettings.from_db_model(current).model_copy(
@@ -289,12 +289,12 @@ def test_contextual_model_update_rejects_unknown_model(
             db_session=db_session,
         )
 
-    assert exc.value.error_code == OnyxErrorCode.INVALID_INPUT
+    assert exc.value.error_code == LucarioErrorCode.INVALID_INPUT
     assert str(unknown_model_configuration_id) in exc.value.detail
 
 
-@patch("onyx.server.manage.search_settings.get_all_document_indices")
-@patch("onyx.server.manage.search_settings.get_default_document_index")
+@patch("lucario.server.manage.search_settings.get_all_document_indices")
+@patch("lucario.server.manage.search_settings.get_default_document_index")
 def test_port_seed_excludes_invalid_cc_pair(
     mock_get_default_doc_index: MagicMock,  # noqa: ARG001
     mock_get_all_doc_indices: MagicMock,
@@ -349,14 +349,14 @@ def test_port_seed_excludes_invalid_cc_pair(
 
 # port-flow swap gate: no cc_pair requires porting in this test, so it swaps now
 @patch(
-    "onyx.db.swap_index.fetch_indexable_standard_connector_credential_pair_ids",
+    "lucario.db.swap_index.fetch_indexable_standard_connector_credential_pair_ids",
     new=lambda *_a, **_k: [],
 )
-@patch("onyx.db.swap_index.get_all_document_indices")
-@patch("onyx.server.manage.search_settings.get_all_document_indices")
-@patch("onyx.server.manage.search_settings.get_default_document_index")
-@patch("onyx.indexing.indexing_pipeline.get_contextual_rag_llm_for_search_settings")
-@patch("onyx.indexing.indexing_pipeline.index_doc_batch_with_handler")
+@patch("lucario.db.swap_index.get_all_document_indices")
+@patch("lucario.server.manage.search_settings.get_all_document_indices")
+@patch("lucario.server.manage.search_settings.get_default_document_index")
+@patch("lucario.indexing.indexing_pipeline.get_contextual_rag_llm_for_search_settings")
+@patch("lucario.indexing.indexing_pipeline.index_doc_batch_with_handler")
 def test_indexing_pipeline_uses_contextual_rag_settings_from_create(
     mock_index_handler: MagicMock,
     mock_get_llm: MagicMock,
@@ -407,14 +407,14 @@ def test_indexing_pipeline_uses_contextual_rag_settings_from_create(
 
 # port-flow swap gate: no cc_pair requires porting in this test, so it swaps now
 @patch(
-    "onyx.db.swap_index.fetch_indexable_standard_connector_credential_pair_ids",
+    "lucario.db.swap_index.fetch_indexable_standard_connector_credential_pair_ids",
     new=lambda *_a, **_k: [],
 )
-@patch("onyx.db.swap_index.get_all_document_indices")
-@patch("onyx.server.manage.search_settings.get_all_document_indices")
-@patch("onyx.server.manage.search_settings.get_default_document_index")
-@patch("onyx.indexing.indexing_pipeline.get_contextual_rag_llm_for_search_settings")
-@patch("onyx.indexing.indexing_pipeline.index_doc_batch_with_handler")
+@patch("lucario.db.swap_index.get_all_document_indices")
+@patch("lucario.server.manage.search_settings.get_all_document_indices")
+@patch("lucario.server.manage.search_settings.get_default_document_index")
+@patch("lucario.indexing.indexing_pipeline.get_contextual_rag_llm_for_search_settings")
+@patch("lucario.indexing.indexing_pipeline.index_doc_batch_with_handler")
 def test_indexing_pipeline_uses_updated_contextual_rag_settings(
     mock_index_handler: MagicMock,
     mock_get_llm: MagicMock,
@@ -464,7 +464,7 @@ def test_indexing_pipeline_uses_updated_contextual_rag_settings(
     # Update the PRESENT model configuration
     current_settings = get_current_search_settings(db_session)
     with patch(
-        "onyx.server.manage.search_settings.emit_audit_event"
+        "lucario.server.manage.search_settings.emit_audit_event"
     ) as mock_emit_audit_event:
         response = update_saved_search_settings(
             search_settings=SavedSearchSettings.from_db_model(
@@ -504,10 +504,10 @@ def test_indexing_pipeline_uses_updated_contextual_rag_settings(
     assert called_settings.contextual_rag_model_configuration_id == updated_mc_id
 
 
-@patch("onyx.server.manage.search_settings.get_all_document_indices")
-@patch("onyx.server.manage.search_settings.get_default_document_index")
-@patch("onyx.indexing.indexing_pipeline.get_contextual_rag_llm_for_search_settings")
-@patch("onyx.indexing.indexing_pipeline.index_doc_batch_with_handler")
+@patch("lucario.server.manage.search_settings.get_all_document_indices")
+@patch("lucario.server.manage.search_settings.get_default_document_index")
+@patch("lucario.indexing.indexing_pipeline.get_contextual_rag_llm_for_search_settings")
+@patch("lucario.indexing.indexing_pipeline.index_doc_batch_with_handler")
 def test_indexing_pipeline_skips_llm_when_contextual_rag_disabled(
     mock_index_handler: MagicMock,
     mock_get_llm: MagicMock,

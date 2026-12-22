@@ -2,8 +2,8 @@ import time
 
 import pytest
 
-from onyx.connectors.slack.connector import SlackConnector
-from onyx.db.enums import HierarchyNodeType
+from lucario.connectors.slack.connector import SlackConnector
+from lucario.db.enums import HierarchyNodeType
 from tests.daily.connectors.utils import (
     load_all_from_connector,
     to_sections,

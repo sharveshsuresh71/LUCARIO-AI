@@ -2,9 +2,9 @@ import time
 
 import pytest
 
-from onyx.access.models import ExternalAccess
-from onyx.connectors.models import HierarchyNode
-from onyx.connectors.teams.connector import TeamsConnector
+from lucario.access.models import ExternalAccess
+from lucario.connectors.models import HierarchyNode
+from lucario.connectors.teams.connector import TeamsConnector
 from tests.daily.connectors.teams.models import TeamsThread
 from tests.daily.connectors.utils import load_all_from_connector
 from tests.utils.secret_names import TestSecret

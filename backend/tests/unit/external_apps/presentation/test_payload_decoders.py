@@ -4,9 +4,9 @@ import base64
 from email.message import EmailMessage
 from typing import Any
 
-from onyx.external_apps.presentation.decode import decode_payload
-from onyx.external_apps.presentation.payload_decoders import GmailRawMimeDecoder
-from onyx.external_apps.providers.gmail import GmailAction, GmailProvider
+from lucario.external_apps.presentation.decode import decode_payload
+from lucario.external_apps.presentation.payload_decoders import GmailRawMimeDecoder
+from lucario.external_apps.providers.gmail import GmailAction, GmailProvider
 
 # The `messages.send` decoder; draft create/update wrap the MIME under `message`.
 _SEND_DECODER = GmailRawMimeDecoder()

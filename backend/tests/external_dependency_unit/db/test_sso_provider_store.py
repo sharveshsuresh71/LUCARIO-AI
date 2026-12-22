@@ -9,9 +9,9 @@ import pytest
 from sqlalchemy import delete
 from sqlalchemy.orm import Session
 
-from onyx.db.enums import SSOProviderType
-from onyx.db.models import SSOProvider
-from onyx.db.sso_provider import (
+from lucario.db.enums import SSOProviderType
+from lucario.db.models import SSOProvider
+from lucario.db.sso_provider import (
     create_sso_provider,
     fetch_sso_provider_by_name,
     fetch_sso_providers,
