@@ -890,5 +890,17 @@
   "tint-02": {
     "value": "{stone-02}",
     "type": "color"
+  },
+  "glaze-mist": {
+    "value": "#f4f7fb",
+    "type": "color"
+  },
+  "glaze-ink": {
+    "value": "#16191f",
+    "type": "color"
+  },
+  "glaze-ink-hover": {
+    "value": "#2b3140",
+    "type": "color"
   }
 }

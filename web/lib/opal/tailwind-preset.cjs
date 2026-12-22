@@ -56,8 +56,8 @@ module.exports = {
         "collapsible-up": "collapsible-up 0.2s ease-out",
       },
       fontFamily: {
-        sans: ["Hanken Grotesk", "sans-serif"],
-        hanken: ["Hanken Grotesk", "sans-serif"],
+        sans: ["Inter Tight", "sans-serif"],
+        hanken: ["Inter Tight", "sans-serif"],
       },
       colors: {
         "text-05": "var(--text-05)",

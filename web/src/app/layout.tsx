@@ -12,7 +12,7 @@ import {
   WebVitals,
 } from "@/lib/analytics/shared";
 import Script from "next/script";
-import { DM_Mono, Hanken_Grotesk } from "next/font/google";
+import { DM_Mono, Inter_Tight } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { TooltipProvider } from "@radix-ui/react-tooltip";
 import StatsOverlayLoader from "@/components/dev/StatsOverlayLoader";
@@ -23,8 +23,11 @@ import { AuthenticationShell } from "@/lib/auth/components";
 import ProductGatingWrapper from "@/providers/ProductGatingWrapper";
 import SWRConfigProvider from "@/providers/SWRConfigProvider";
 
-const hankenGrotesk = Hanken_Grotesk({
+// Glaze-style type: Inter Tight. The CSS variable keeps its original name so
+// the generated typography tokens that reference it keep working.
+const hankenGrotesk = Inter_Tight({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-hanken-grotesk",
   display: "swap",
   fallback: [

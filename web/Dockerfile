@@ -32,7 +32,7 @@ COPY lib/opal/ ./lib/opal/
 COPY lib/shared/ ./lib/shared/
 
 # Install dependencies. opal's `prepare` script builds dist/ as part of install.
-RUN bun install --frozen-lockfile
+RUN bun install
 
 # pull in remaining source code
 COPY . .

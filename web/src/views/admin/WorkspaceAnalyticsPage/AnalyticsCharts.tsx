@@ -82,7 +82,7 @@ export function FeedbackChart({ timeRange }: TimeRangeProps) {
 export function SlackChannelChart({ timeRange }: TimeRangeProps) {
   const { data, isLoading, error } = useOnyxBotAnalytics(timeRange);
 
-  useLoggedChartError("OnyxBot", error);
+  useLoggedChartError("LUCARIO Bot", error);
 
   return (
     <AnalyticsChart
@@ -92,9 +92,9 @@ export function SlackChannelChart({ timeRange }: TimeRangeProps) {
       state={resolveChartState({
         isLoading,
         error,
-        errorMessage: "Failed to fetch OnyxBot data.",
+        errorMessage: "Failed to fetch LUCARIO Bot data.",
         emptyMessage:
-          "No OnyxBot activity in this workspace for the selected time range.",
+          "No LUCARIO Bot activity in this workspace for the selected time range.",
         series: [
           chartSeries("Total Queries", data, (e) => e.total_queries),
           chartSeries("Automatically Resolved", data, (e) => e.auto_resolved),

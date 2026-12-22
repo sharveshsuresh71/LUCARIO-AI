@@ -117,7 +117,7 @@
       "type": "color"
     },
     "background-tint-00": {
-      "value": "{grey-00}",
+      "value": "{glaze-mist}",
       "type": "color"
     },
     "background-tint-01": {
@@ -205,11 +205,11 @@
       "type": "color"
     },
     "theme-primary-06": {
-      "value": "{lucario-ink-100}",
+      "value": "{glaze-ink}",
       "type": "color"
     },
     "theme-primary-05": {
-      "value": "{lucario-ink-95}",
+      "value": "{glaze-ink-hover}",
       "type": "color"
     },
     "theme-primary-04": {

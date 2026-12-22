@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>glyph animals</title>
+<style>
+:root{
+  --bg:#06070c; --text:#e8ebf7; --text-soft:rgba(232,235,247,.72); --muted:rgba(232,235,247,.4);
+  --accent:#7aa2ff; --chip-edge:rgba(255,255,255,.1); --thumb:rgba(255,255,255,.14);
+  --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;color:var(--text);
+  font-family:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+#field{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
+
+/* ---------- liquid-glass material (3D-ish: layered rims, sheen and depth shadow) ---------- */
+.surface{
+  background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.32),inset -1px -1px 0 rgba(255,255,255,.08),
+             0 16px 48px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.4);
+  backdrop-filter:blur(var(--blur,6px)) saturate(180%);
+  -webkit-backdrop-filter:blur(var(--blur,6px)) saturate(180%);
+}
+
+/* ---------- species bar ---------- */
+#bar{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:30;max-width:calc(100vw - 24px)}
+#choices{--blur:5px;position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;
+  overflow-x:auto;scrollbar-width:none;max-width:100%}
+#choices::-webkit-scrollbar{display:none}
+#thumb{position:absolute;left:0;top:0;height:32px;width:0;border-radius:999px;background:var(--thumb);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 10px rgba(0,0,0,.35);
+  transition:transform .35s cubic-bezier(.3,1.3,.5,1),width .35s cubic-bezier(.3,1.3,.5,1),height .35s;pointer-events:none}
+.pill{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px 0 11px;
+  border:0;background:none;color:var(--muted);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;
+  white-space:nowrap;transition:color .3s}
+.pill:hover{color:var(--text-soft)}
+.pill[aria-checked="true"]{color:var(--text)}
+.pill:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:999px}
+.dot{width:9px;height:9px;border-radius:50%;box-shadow:inset -1px -1px 2px rgba(0,0,0,.35)}
+
+/* ---------- centre stage ---------- */
+#stage{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(720px,calc(100vw - 32px));
+  display:flex;flex-direction:column;align-items:center;gap:26px;z-index:10;pointer-events:none}
+#stage > *{pointer-events:auto}
+.masthead{display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none}
+.avatar{position:relative;width:66px;height:66px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#d9dce3 0%,#9a9ea8 28%,#4a4d55 66%,#24262c 100%);
+  box-shadow:inset -8px -10px 18px rgba(0,0,0,.55),inset 6px 6px 12px rgba(255,255,255,.15),0 14px 30px rgba(0,0,0,.6);
+  transform:perspective(300px) rotateX(10deg) rotateY(-14deg)}
+.avatar::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:repeating-linear-gradient(176deg,rgba(255,255,255,.08) 0 2px,rgba(0,0,0,.1) 2px 5px);mix-blend-mode:overlay}
+#greet{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Geist,system-ui,sans-serif;
+  font-size:clamp(24px,5vw,32px);font-weight:500;line-height:1.15;letter-spacing:-.02em;color:#e8e8e8;white-space:nowrap;
+  text-shadow:0 0 6px var(--bg),0 0 24px var(--bg)}
+.composer{--blur:7px;position:relative;width:100%;display:flex;flex-direction:column;gap:18px;padding:18px 12px 12px 18px;
+  border-radius:24px;transform:perspective(1200px) rotateX(3deg);transform-origin:50% 100%;
+  transition:border-color .4s,box-shadow .4s}
+.composer:focus-within{border-color:rgba(122,162,255,.3);box-shadow:inset 1px 1px 0 rgba(255,255,255,.32),0 0 0 3px rgba(122,162,255,.12),0 24px 56px rgba(0,0,0,.6)}
+.row-top{display:flex;gap:12px;align-items:flex-start}
+.row-top svg{flex:none;margin-top:4px}
+#ask{flex:1;resize:none;border:0;outline:0;background:transparent;color:#ececec;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Geist,system-ui,sans-serif;
+  font-size:17px;line-height:1.55;max-height:200px;padding:0;margin:0}
+#ask::placeholder{color:#8d8d8d}
+.row-bottom{display:flex;justify-content:flex-end}
+.send{width:34px;height:34px;border-radius:50%;border:0;display:grid;place-items:center;background:#3a3a3a;color:#e6e6e6;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 10px rgba(0,0,0,.35);transition:background .2s,color .2s}
+.send:not(:disabled):hover{background:#f2f2f2;color:#1c1c1c}
+.send:disabled{background:#333;color:#7c7c7c;cursor:default}
+.hint{position:fixed;left:14px;bottom:12px;margin:0;font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.02em;
+  color:var(--muted);user-select:none;pointer-events:none;z-index:5}
+
+/* ---------- reply panel ---------- */
+.reply{--blur:8px;width:100%;max-height:38vh;overflow:auto;padding:14px 18px;border-radius:20px;color:#e8e8e8;
+  font-size:15px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.reply[hidden]{display:none}
+.reply.err{color:#ffb4b4}
+
+/* ---------- tweaks ---------- */
+.opener{position:fixed;top:16px;right:16px;z-index:40;--blur:10px;height:34px;padding:0 14px 0 12px;border-radius:999px;
+  color:var(--text-soft);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:7px}
+.opener:hover{color:var(--text)}
+.panel{--blur:18px;position:fixed;top:16px;right:16px;z-index:41;width:288px;max-height:calc(100vh - 32px);
+  overflow:auto;border-radius:20px;font-size:12px;color:var(--text-soft)}
+.panel[hidden],.opener[hidden]{display:none}
+.phead{display:flex;align-items:center;justify-content:space-between;padding:12px 10px 10px 16px;border-bottom:1px solid var(--chip-edge)}
+.phead h2{margin:0;font-size:13px;font-weight:500;color:var(--text)}
+.chip{height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--chip-edge);background:rgba(255,255,255,.05);
+  color:var(--text-soft);font-family:inherit;font-size:12px;cursor:pointer}
+.chip:hover{background:rgba(255,255,255,.12)}
+.pbody{padding:6px 16px 14px}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:6px 0}
+.row output{font-family:var(--mono);font-weight:600;font-size:11px;color:var(--muted)}
+.row input{grid-column:1/-1;width:100%;accent-color:var(--accent);margin:0}
+
+/* ---------- responsive ---------- */
+@media (max-width:920px){
+  #choices{flex-wrap:wrap;justify-content:center;overflow:visible;border-radius:22px}
+}
+@media (max-width:720px){
+  #bar{top:max(12px,env(safe-area-inset-top))}
+  .opener{top:auto;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}
+  .panel{top:auto;left:12px;right:12px;bottom:12px;width:auto;max-height:70vh}
+  .hint{bottom:max(22px,calc(env(safe-area-inset-bottom) + 10px))}
+}
+@media (max-width:640px){
+  .pill{height:30px;padding:0 11px 0 9px;gap:6px;font-size:12.5px}
+  #thumb{height:30px}
+  .avatar{width:48px;height:48px}
+  #stage{gap:18px}
+}
+@media (max-width:520px){ .composer{padding:14px 10px 10px 14px} }
+@media (max-width:360px){ .pill{padding:0 8px 0 7px;gap:5px;font-size:12px} }
+@media (max-height:520px){
+  .avatar{display:none}
+  #greet{font-size:22px}
+  #stage{gap:10px}
+  .composer{gap:10px;padding:12px 10px 10px 14px}
+}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<div id="bar">
+  <div id="choices" class="surface" role="radiogroup" aria-label="Animal">
+    <span id="thumb"></span>
+  </div>
+</div>
+
+<main id="stage">
+  <div class="masthead">
+    <div class="avatar" aria-hidden="true"></div>
+    <h1 id="greet"></h1>
+  </div>
+  <div id="reply" class="surface reply" hidden aria-live="polite"></div>
+  <form id="composer" class="surface composer" autocomplete="off">
+    <div class="row-top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8d8d8d" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="20.5" y2="20.5"/>
+      </svg>
+      <textarea id="ask" rows="1" placeholder="Ask anything..." aria-label="Ask anything"></textarea>
+    </div>
+    <div class="row-bottom">
+      <button id="send" class="send" type="submit" disabled aria-label="Send">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
+        </svg>
+      </button>
+    </div>
+  </form>
+</main>
+
+<p class="hint">click to scatter</p>
+
+<button id="tweaksBtn" class="surface opener" aria-expanded="false" aria-controls="tweaks">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
+    <circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="8" cy="18" r="2" fill="currentColor"/>
+  </svg>Tweaks
+</button>
+<aside id="tweaks" class="surface panel" hidden></aside>
+
+<script>
+(() => {
+"use strict";
+
+/* ================= settings ================= */
+const NAME = "Rosalie";                       // greeting name, change freely
+const TAU = Math.PI * 2;
+const DEF = { density: 1, speed: 1, size: 1, sway: 0.04, hue: 0, grid: 1.05, detail: 1.3 };
+const S = { ...DEF };
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch (e) {} },
+  del(k){ try { localStorage.removeItem(k); } catch (e) {} }
+};
+try { Object.assign(S, JSON.parse(store.get("glyph-animals:tweaks") || "{}")); } catch (e) {}
+const CONTROLS = [
+  ["density","Density",.2,3,.05],["speed","Speed",.2,3,.05],["size","Size",.5,2,.05],
+  ["sway","Sway",0,.6,.01],["hue","Hue shift",-180,180,1],["grid","Grid",0,3,.05],["detail","ASCII detail",.6,2,.05]
+];
+
+/* ================= helpers ================= */
+const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
+const rand  = (a=0,b=1) => a + Math.random()*(b-a);
+const lerpAng = (a,b,k) => { let d=b-a; while(d>Math.PI) d-=TAU; while(d<-Math.PI) d+=TAU; return a+d*k; };
+const E = (u,v,cu,cv,ru,rv) => { const x=(u-cu)/ru, y=(v-cv)/rv; return x*x+y*y; };   // ellipse test (<=1 inside)
+const PLAIN = ".:;+=*%#", FUR = "%#8", DARK = "#%@";
+const BGC = [6,7,12];
+const mix = (c,b,k) => [c[0]*(1-k)+b[0]*k, c[1]*(1-k)+b[1]*k, c[2]*(1-k)+b[2]*k];
+const rgbS = c => `rgb(${c[0]|0},${c[1]|0},${c[2]|0})`;
+
+/* ================= procedural shapes ================= */
+// Each sampler gets local coords: u along heading, v across (units of span).
+// Returns [r,g,b,glyphRamp] when the point is part of the animal, else null.
+
+function sMoth(a,u,v){
+  const av=Math.abs(v), o=a.open;
+  if (E(u,v,.15,0,.04,.04)<=1) return [112,70,50,FUR];                       // head
+  if (u>-.04 && u<.11 && E(u,v,.035,0,.075,.05)<=1) return [112,70,50,FUR];   // thorax
+  if (u<=-.04 && u>-.34){                                                       // banded abdomen
+    const w=.046*(1-(-u-.04)/.3)+.012;
+    if (av<w) return (Math.floor(-u*22)%2) ? [70,42,32,FUR] : [150,98,72,FUR];
+  }
+  const f=E(u,av,.28,.3*o,.32,.3*o+.02);
+  if (f<=1){
+    const r=Math.sqrt(f);
+    if (r>.86) return [84,46,32,DARK];
+    if (r<.1)  return [120,72,50,FUR];
+    if (Math.abs(r-.5)<.04) return [150,88,60,DARK];
+    if (E(u,av,.36,.2*o,.02,.02)<=1) return [252,230,204,"o*"];
+    return [200+48*r,132+46*r,96+40*r,PLAIN];
+  }
+  const h=E(u,av,-.12,.22*o,.2,.22*o+.02);
+  if (h<=1){
+    if (E(u,av,-.12,.22*o,.05,.07*o+.02)<=1) return [40,24,18,"@"];
+    const r=Math.sqrt(h);
+    return r>.86 ? [84,46,32,DARK] : [190+40*r,124+40*r,90+36*r,PLAIN];
+  }
+  return null;
+}
+
+function sRabbit(a,u,v){
+  if (E(u,v,.13,-.19,.034,.13)<=1 || E(u,v,.105,-.18,.03,.12)<=1) return [246,190,190,"*"];   // ears
+  if (E(u,v,.17,-.07,.09,.072)<=1) return [248,199,181,"%8"];                                  // head
+  if (E(u,v,.2,-.09,.018,.018)<=1) return [20,20,24,"#"];                                      // eye
+  if (E(u,v,-.28,-.01,.048,.048)<=1) return [255,250,246,"*@"];                               // cotton tail
+  if (E(u,v,-.05,.02,.2,.125)<=1 || E(u,v,-.15,.05,.12,.12)<=1)
+    return v>.08 ? [206,150,132,FUR] : [248,199,181,"%8"];                                    // body
+  return null;
+}
+
+function sTurtle(a,u,v){
+  const av=Math.abs(v);
+  if (E(u,v,.33,0,.085,.07)<=1) return [142,200,164,"%8"];                                    // head
+  if (E(u,v,-.02,0,.28,.22)<=1){                                                                // shell
+    return Math.sqrt(E(u,v,-.02,0,.28,.22))>.83 ? [74,132,100,"="] : [109,176,138,PLAIN];
+  }
+  const beat=.2+.03*Math.sin(a.ph);
+  if (E(u,av,.12,beat,.14,.05)<=1) return [109,176,138,"=#"];                                   // front flippers
+  if (E(u,av,-.2,.14,.07,.03)<=1) return [109,176,138,"=#"];                                    // rear flippers
+  if (E(u,av,.37,.045,.02,.02)<=1) return [20,30,25,"#"];                                        // eyes
+  return null;
+}
+
+function sSquid(a,u,v){
+  const s=(u+.02)/.54, av=Math.abs(v);
+  if (s>=0 && s<=1){
+    const hw=.1*(1-.16*a.sq)*Math.sqrt(Math.max(0,1-Math.pow(s,2.4)));
+    if (av<hw) return av>hw*.85 ? [255,200,226,":;"] : [232,106,160,PLAIN];                 // mantle
+  }
+  if (E(u,v,-.06,0,.07,.09)<=1) return [232,106,160,PLAIN];                                    // head
+  if (E(u,av,-.055,.06,.012,.012)<=1) return [20,10,20,"#"];                                  // eyes
+  if (u<-.02 && u>-.46 && E(u,av,-.28,.08,.2,.03)<=1) return [232,104,168,":;"];              // arms
+  return null;
+}
+
+function sOwl(a,u,v){
+  const av=Math.abs(v), o=a.open;
+  if (E(u,v,.13,0,.1,.1)<=1){                                                                  // face
+    if (E(u,v,.135,-.045,.03,.03)<=1 || E(u,v,.135,.045,.03,.03)<=1) return [250,186,58,"#"];
+    return [244,232,206,"o*"];
+  }
+  if (E(u,av,.22,.06,.04,.03)<=1) return [217,195,160,"^"];                                     // ear tufts
+  if (E(u,v,-.06,0,.16,.085)<=1) return [217,195,160,"%8"];                                    // body
+  const w=E(u,av,-.02,.06+.25*o,.2,.25*o+.02);
+  if (w<=1){
+    const r=Math.sqrt(w);
+    if (r>.9) return [150,118,82,"#"];
+    return u>.08 ? [238,220,184,PLAIN] : [217,195,160,PLAIN];
+  }
+  return null;
+}
+
+function sFish(a,u,v){
+  const av=Math.abs(v), o=a.open;
+  if (E(u,av,.24,.032,.022,.022)<=1) return [10,30,30,"#"];                                    // eyes
+  if (E(u,av,.12,.15+.25*o,.2,.12+.25*o)<=1) return [160,238,232,".:"];                        // pectoral fins
+  if (E(u,av,-.4,.05,.07,.06)<=1) return [133,227,221,PLAIN];                                  // forked tail (lobe)
+  if (E(u,v,0,0,.32,.082)<=1){
+    if (v<-.04) return [62,150,150,"=:"];
+    if (v>.03)  return [224,250,246,"o."];
+    return [133,227,221,PLAIN];
+  }
+  return null;
+}
+
+function sEagle(a,u,v){
+  const av=Math.abs(v), arm=a.arm;
+  if (E(u,v,.215,0,.075,.048)<=1) return [252,252,255,"o."];                                   // head
+  if (E(u,v,.28,0,.03,.02)<=1) return [240,190,70,"@"];                                        // beak
+  if (E(u,v,.17,0,.17,.062)<=1) return [240,240,246,"v"];                                      // body
+  const w=E(u,av,.22,.3*arm+.06,.33,.3*arm+.06);
+  if (w<=1){
+    const r=Math.sqrt(w);
+    if (r>.92) return [112,120,144,"=#"];
+    return u<.1 ? [236,238,246,PLAIN] : [150,158,180,"=#"];
+  }
+  if (u<-.14 && u>-.38 && av < .03 + .1*((-.14-u)/.24)) return [236,238,246,"#"];           // fan tail
+  return null;
+}
+
+/* ================= per-species motion ================= */
+// Each updater sets a.tx/a.ty (target velocity) and a.gain, or returns true when it moves
+// the animal itself.
+const UPD = {
+  moths(a,dt,t,e){
+    a.ph += dt*2.6*TAU*(0.8+0.6*Math.min(1,Math.hypot(a.vx,a.vy)/e.cruise));
+    const down=Math.max(0,-Math.sin(a.ph));
+    a.open=0.1+0.9*Math.pow(0.5+0.5*Math.cos(a.ph),0.8);
+    a.tx=e.ux*e.cruise*(0.5+1.2*down)+Math.sin(t*1.3+a.id)*12;
+    a.ty=e.uy*e.cruise*(0.5+1.2*down)+Math.cos(t*1.1+a.id)*12;
+    a.gain=3;
+  },
+  rabbits(a,dt,t,e){
+    if (a.flee>0){
+      a.flee-=dt;
+      a.tx=a.fx*e.cruise*3; a.ty=a.fy*e.cruise*3; a.gain=10;
+    } else {
+      a.timer-=dt;
+      if (a.timer<=0){ a.run=!a.run; a.timer=a.run?rand(.5,1.6):rand(.3,1.4); }
+      a.tx=a.run?e.ux*e.cruise*2:0; a.ty=a.run?e.uy*e.cruise*2:0; a.gain=a.run?3:6;
+    }
+    a.alarm = a.flee>0 ? 1 : Math.max(0,a.alarm-dt*.7);
+    a.gait += dt*(Math.hypot(a.vx,a.vy)+30*(a.run?1:0))/(a.span*.9);
+    a.hop = Math.pow(Math.max(0,Math.sin(a.gait*Math.PI*2)),.9);
+    a.hopScale = 1+.08*a.hop;
+  },
+  turtles(a,dt,t,e){
+    a.ph += dt*(1.4+Math.hypot(a.vx,a.vy)/40);
+    const m=.24*Math.sin(.35*t+1.7*a.id), c=Math.cos(m), s=Math.sin(m);
+    let ux=e.ux*c-e.uy*s, uy=e.ux*s+e.uy*c, speed=e.cruise*(0.85+0.25*Math.sin(.5*t+a.id));
+    let best=null, bd=Infinity;
+    for (const p of pellets){
+      const d=Math.hypot(p.x-a.x,p.y-a.y);
+      if (d<bd && d<200){ bd=d; best=p; }
+    }
+    if (best){
+      if (bd < .32*a.span+6){ best.life=0; }
+      else { ux=(best.x-a.x)/bd; uy=(best.y-a.y)/bd; speed=e.cruise*1.8; }
+    }
+    a.tx=ux*speed; a.ty=uy*speed; a.gain=2.6;
+  },
+  squid(a,dt,t,e){
+    a.ph += dt*0.6*(0.9+0.2*a.roll);
+    const cyc=a.ph%1, sm=x=>x*x*(3-2*x);
+    a.sq = cyc<.22 ? sm(cyc/.22) : 1-sm((cyc-.22)/.78);
+    const jet=cyc<.22;
+    a.tx=e.ux*e.cruise*(jet?1.8:.3); a.ty=e.uy*e.cruise*(jet?1.8:.3);
+    a.gain=jet?6:1.4;
+  },
+  owls(a,dt,t,e){
+    a.timer-=dt;
+    if (a.timer<=0){
+      if (a.mode==="hover"){ a.mode="swoop"; a.timer=rand(.25,.55); }
+      else { a.mode="hover"; a.timer=rand(1,4); }
+    }
+    if (a.mode==="hover"){
+      a.tx=Math.cos(t*.9+a.id)*e.cruise*.3+e.ux*e.cruise*.1;
+      a.ty=Math.sin(t*.9+a.id*1.3)*e.cruise*.3; a.gain=1.5;
+    } else {
+      a.tx=e.ux*e.cruise*4; a.ty=e.uy*e.cruise*4; a.gain=14;
+    }
+    a.ph += dt*3.4*TAU*(a.mode==="hover"?1:.65);
+    const tk=a.mode==="swoop"?1:0;
+    a.tuck += (tk-a.tuck)*Math.min(1,dt*6);
+    a.open=Math.max(.3,(0.55+0.45*Math.pow(0.5+0.5*Math.cos(a.ph),.8))*(1-.5*a.tuck));
+  },
+  flyingfish(a,dt,t,e){
+    if (a.mode==="wait"){
+      a.timer-=dt; a.vx=0; a.vy=0; a.open=.42; a.tx=0; a.ty=0; a.gain=3;
+      if (a.timer<=0){
+        a.mode="leap"; a.leapT=0; a.leapDur=rand(.42,.55);
+        const dist=a.span*rand(2.4,3.6)*.8;
+        const h=e.ang+rand(-.35,.35);
+        a.lx=Math.cos(h)*dist; a.ly=-Math.sin(h)*dist;
+        a.fx0=a.x; a.fy0=a.y;
+      }
+      return false;
+    }
+    a.leapT += dt/a.leapDur;
+    const s=Math.min(1,a.leapT);
+    a.x=a.fx0+a.lx*s; a.y=a.fy0+a.ly*s;
+    a.vx=a.lx/a.leapDur; a.vy=a.ly/a.leapDur;
+    a.arc=4*s*(1-s);
+    a.open=.42+.58*Math.sin(Math.PI*clamp((s-.16)/.56,0,1));
+    a.hopScale=1+.35*a.arc;
+    if (s>=1){ a.mode="wait"; a.timer=rand(.5,2.2)/(S.speed||1); a.arc=0; a.hopScale=1; }
+    return true;
+  },
+  eagles(a,dt,t,e){
+    a.glideT -= dt;
+    if (a.glideT<=0){
+      a.gliding=!a.gliding;
+      a.glideT = a.gliding ? rand(1,2.5) : rand(1.5,3.5);
+    }
+    a.gl += ((a.gliding?1:0)-a.gl)*Math.min(1,dt*3);
+    a.ph += dt*1.25*.85*(0.8+0.4*a.roll)*(1-.92*a.gl)*TAU;
+    const flap=Math.pow(0.5+0.5*Math.cos(a.ph),.8);
+    a.arm=Math.max(.12,.25+.75*(flap*(1-a.gl)+a.gl));
+    a.tx=e.ux*e.cruise*(1.4-.6*a.gl); a.ty=e.uy*e.cruise*(1.4-.6*a.gl); a.gain=3;
+  }
+};
+
+/* ================= species table ================= */
+const SPECIES = [
+  { key:"moths",      name:"Moth",        dot:[232,162,124], dir:49,  scale:1,    sizeMul:1.25, area:48000,  speed:90, dens:1.05, detail:1.3, extent:.8,  trailAmt:1.55, trail:[255,196,156], sample:sMoth,   update:UPD.moths,      tap:"scatter" },
+  { key:"rabbits",    name:"Rabbit",      dot:[248,199,181], dir:0,   scale:1.15, sizeMul:1,    area:80000,  speed:95, dens:1.6,  detail:1.7, extent:.6,  trailAmt:1.2,  trail:[226,190,168], sample:sRabbit, update:UPD.rabbits,    tap:"scatter" },
+  { key:"turtles",    name:"Sea turtle",  dot:[109,176,138], dir:49,  scale:1.6,  sizeMul:1,    area:110000, speed:46, dens:1.4,  detail:1.3, extent:.6,  trailAmt:3,    trail:[110,200,186], sample:sTurtle, update:UPD.turtles,    tap:"food" },
+  { key:"squid",      name:"Squid",       dot:[232,106,160], dir:131, scale:1.55, sizeMul:1,    area:95000,  speed:55, dens:1,    detail:1.3, extent:.7,  trailAmt:.8,   trail:[255,140,196], sample:sSquid,  update:UPD.squid,     tap:"scatter" },
+  { key:"owls",       name:"Owl",         dot:[217,195,160], dir:49,  scale:2.1,  sizeMul:1,    area:130000, speed:70, dens:1.5,  detail:1.3, extent:.66, trailAmt:.6,   trail:[236,212,170], sample:sOwl,    update:UPD.owls,      tap:"scatter" },
+  { key:"flyingfish", name:"Flying fish", dot:[133,227,221], dir:131, scale:1.25, sizeMul:1.2,  area:85000,  speed:80, dens:1.3,  detail:1.3, extent:.5,  trailAmt:3.45, trail:[120,214,226], sample:sFish,   update:UPD.flyingfish, tap:"scatter" },
+  { key:"eagles",     name:"Eagle",       dot:[230,233,242], dir:49,  scale:1.5,  sizeMul:1,    area:60000,  speed:82, dens:.75,  detail:1.7, extent:.68, trailAmt:0,    trail:[200,204,226], sample:sEagle,  update:UPD.eagles,    tap:"scatter" }
+];
+
+/* ================= state ================= */
+const canvas = document.getElementById("field");
+const ctx = canvas.getContext("2d");
+const reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches:false, addEventListener(){} };
+let cur = 0, flock = [], pellets = [], nextId = 1;
+let trail = null, trailCols = 0, trailRows = 0, bgCanvas = null, bgKey = "";
+let T = 0, last = 0, running = false;
+
+const baseSize = sp => clamp(Math.min(innerWidth,innerHeight)*.2,80,190)*sp.scale*sp.sizeMul*S.size;
+const cellSize = sp => {
+  const detail = sp.detail*S.detail/1.3;
+  const cw = clamp(Math.round(innerWidth/124/detail),5,24);
+  return [cw, Math.round(cw*1.45)];
+};
+const groupHeading = (sp,t) => sp.dir*Math.PI/180 + S.sway*(Math.sin(.13*t)+.5*Math.sin(.31*t+1.7));
+
+function spawn(sp){
+  const roll=Math.random(), depth=.35+.65*Math.pow(roll,1.4);
+  return {
+    id:nextId++, sp, roll, depth, span:0, bias:rand(-1,1),
+    x:rand(0,innerWidth), y:rand(0,innerHeight), vx:0, vy:0, tx:0, ty:0, gain:2,
+    hd:sp.dir*Math.PI/180, custom:false,
+    ph:rand(0,TAU), open:.7, arm:.6, gl:0, gliding:false, glideT:rand(.5,2),
+    timer:rand(0,2), run:Math.random()<.5, flee:0, fx:0, fy:0, alarm:0, gait:Math.random(), hop:0, hopScale:1,
+    mode: sp.key==="owls" ? "hover" : "wait", tuck:0, sq:0, leapT:1, leapDur:.5,
+    lx:0, ly:0, fx0:0, fy0:0, arc:0
+  };
+}
+
+function rebuild(){
+  const sp=SPECIES[cur], base=baseSize(sp);
+  const n=clamp(Math.round(innerWidth*innerHeight/(sp.area*Math.pow(base/sp.scale/160,2))*sp.dens*S.density),1,200);
+  flock=[];
+  for (let i=0;i<n;i++) flock.push(spawn(sp));
+  pellets=[]; trail=null; bgKey="";
+}
+
+/* ================= simulation ================= */
+function ensureTrail(W,H,cw,ch){
+  const cols=Math.ceil(W/cw), rows=Math.ceil(H/ch);
+  if (!trail || cols!==trailCols || rows!==trailRows){
+    trail=new Float32Array(cols*rows); trailCols=cols; trailRows=rows;
+  }
+}
+
+function wrap(a){
+  const W=innerWidth, H=innerHeight, m=a.span*1.6;
+  if (a.x<-m && a.vx<0){ a.x=W+m; a.y=rand(0,H); }
+  else if (a.x>W+m && a.vx>0){ a.x=-m; a.y=rand(0,H); }
+  if (a.y<-m && a.vy<0){ a.y=H+m; a.x=rand(0,W); }
+  else if (a.y>H+m && a.vy>0){ a.y=-m; a.x=rand(0,W); }
+  if (a.x<-4*m || a.x>W+4*m || a.y<-4*m || a.y>H+4*m){ a.x=rand(0,W); a.y=rand(0,H); }
+}
+
+function step(dt,t){
+  const sp=SPECIES[cur], W=innerWidth, H=innerHeight, base=baseSize(sp);
+  const [cw,ch]=cellSize(sp);
+  ensureTrail(W,H,cw,ch);
+  for (let i=0;i<trail.length;i++) trail[i]*=Math.exp(-dt*1.3);
+
+  for (const a of flock){
+    a.span = base*a.depth;
+    const cruise = sp.speed*S.speed*(.55+.45*a.depth);
+    const h = groupHeading(sp,t)+a.bias*.04;
+    const e = { ux:Math.cos(h), uy:-Math.sin(h), cruise, ang:h };
+    a.custom = sp.update(a,dt,t,e) === true;
+    if (!a.custom){
+      const k=Math.min(1,a.gain*dt);
+      a.vx += (a.tx-a.vx)*k; a.vy += (a.ty-a.vy)*k;
+    }
+  }
+
+  // separation between animals of similar depth
+  for (let i=0;i<flock.length;i++){
+    const A=flock[i];
+    for (let j=i+1;j<flock.length;j++){
+      const B=flock[j];
+      if (Math.abs(A.depth-B.depth)>.18) continue;
+      const dx=B.x-A.x, dy=B.y-A.y, d=Math.hypot(dx,dy)||.01;
+      const reach=(A.span+B.span)*.45;
+      if (d>=reach) continue;
+      const f=(reach-d)/reach*260*dt;
+      A.vx-=dx/d*f; A.vy-=dy/d*f; B.vx+=dx/d*f; B.vy+=dy/d*f;
+    }
+  }
+
+  for (const a of flock){
+    if (!a.custom){ a.x+=a.vx*dt; a.y+=a.vy*dt; }
+    if (Math.hypot(a.vx,a.vy)>4) a.hd=lerpAng(a.hd,Math.atan2(-a.vy,a.vx),Math.min(1,dt*4));
+    wrap(a);
+    const amt=sp.trailAmt;
+    if (amt>0){
+      const c=Math.floor(a.x/cw), r=Math.floor(a.y/ch);
+      if (c>=0 && r>=0 && c<trailCols && r<trailRows){
+        const idx=r*trailCols+c;
+        trail[idx]=Math.min(1.6, trail[idx]+dt*amt*a.depth*.8);
+      }
+    }
+  }
+
+  pellets = pellets.filter(p => {
+    p.life-=dt; p.vx*=Math.exp(-.8*dt); p.vy*=Math.exp(-.8*dt);
+    p.x+=p.vx*dt; p.y+=p.vy*dt;
+    return p.life>0;
+  });
+}
+
+/* ================= rendering ================= */
+function hueMatrix(deg){
+  if (!deg) return null;
+  const r=deg*Math.PI/180, c=Math.cos(r), s=Math.sin(r);
+  return [
+    .213+c*.787-s*.213, .715-c*.715-s*.715, .072-c*.072+s*.928,
+    .213-c*.213+s*.143, .715+c*.285+s*.140, .072-c*.072-s*.283,
+    .213-c*.213-s*.787, .715-c*.715+s*.715, .072+c*.928+s*.072
+  ];
+}
+const applyHue = (m,c) => [m[0]*c[0]+m[1]*c[1]+m[2]*c[2], m[3]*c[0]+m[4]*c[1]+m[5]*c[2], m[6]*c[0]+m[7]*c[1]+m[8]*c[2]];
+
+function buildBackground(W,H,dpr,cw,ch){
+  bgCanvas = bgCanvas || document.createElement("canvas");
+  bgCanvas.width=Math.round(W*dpr); bgCanvas.height=Math.round(H*dpr);
+  const g=bgCanvas.getContext("2d");
+  g.setTransform(dpr,0,0,dpr,0,0);
+  g.fillStyle=rgbS(BGC); g.fillRect(0,0,W,H);
+  g.fillStyle=`rgba(255,255,255,${.055*S.grid})`;
+  for (let x=0;x<=W;x+=cw) g.fillRect(x,0,1,H);
+  for (let y=0;y<=H;y+=ch) g.fillRect(0,y,W,1);
+}
+
+function drawAnimal(a,cw,ch,m,t){
+  const sp=a.sp, span=a.span*a.hopScale, R=sp.extent*span;
+  const cs=Math.cos(a.hd), sn=Math.sin(a.hd);
+  const fog=clamp((1-a.depth)*.75 + (sp.key==="flyingfish" && a.mode!=="leap" ? .22 : 0),0,1);
+  const x0=Math.floor((a.x-R)/cw), x1=Math.ceil((a.x+R)/cw);
+  const y0=Math.floor((a.y-R)/ch), y1=Math.ceil((a.y+R)/ch);
+  const SUB=[[.5,.5],[.25,.3],[.75,.3],[.25,.72],[.75,.72]];
+
+  for (let cy=Math.max(0,y0); cy<=y1 && cy*ch<innerHeight; cy++){
+    for (let cx=Math.max(0,x0); cx<=x1 && cx*cw<innerWidth; cx++){
+      const px=cx*cw, py=cy*ch;
+      let hits=0, sr=0, sg=0, sb=0, centre=null, ramp=null;
+      for (let k=0;k<5;k++){
+        const dx=px+SUB[k][0]*cw-a.x, dy=py+SUB[k][1]*ch-a.y;
+        const u=(dx*cs-dy*sn)/span, v=(dx*sn+dy*cs)/span;
+        const s=sp.sample(a,u,v,t);
+        if (!s) continue;
+        hits++; sr+=s[0]; sg+=s[1]; sb+=s[2];
+        if (!ramp) ramp=s[3];
+        if (k===0) centre=s;
+      }
+      if (!hits) continue;
+      const cov=hits/5;
+      if (cov<.15) continue;
+      let col=[sr/hits, sg/hits, sb/hits];
+      col=mix(col,BGC,fog);
+      if (m) col=applyHue(m,col);
+      col=col.map(c=>clamp(c,0,255));
+      const idx=((a.id*73856093) ^ (cx*19349663) ^ (cy*83492791))>>>0;
+
+      if (!centre || cov<.6){
+        const glyphs = cov>=.5 ? ":;" : ".'`";
+        ctx.fillStyle=rgbS(mix(col,BGC,clamp(.55-.45*cov,0,1)));
+        ctx.fillText(glyphs[idx%glyphs.length], px+cw/2, py+ch/2+1);
+      } else {
+        ctx.fillStyle=rgbS(col);
+        ctx.fillRect(px+1,py+1,cw-1,ch-1);
+        const lum=(col[0]+col[1]+col[2])/3;
+        const gc = lum>110 ? col.map(c=>c*.42) : col.map(c=>clamp(c*1.7+30,0,255));
+        ctx.fillStyle=rgbS(gc);
+        const rp = (centre[3]||PLAIN);
+        ctx.fillText(rp[idx%rp.length], px+cw/2, py+ch/2+1);
+      }
+    }
+  }
+}
+
+function render(t){
+  const sp=SPECIES[cur], W=innerWidth, H=innerHeight;
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  const [cw,ch]=cellSize(sp);
+  const key=[W,H,dpr,cw,ch,S.grid].join("|");
+  if (key!==bgKey){ bgKey=key; buildBackground(W,H,dpr,cw,ch); }
+
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.drawImage(bgCanvas,0,0);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  // trails
+  ensureTrail(W,H,cw,ch);
+  const sz=Math.max(2,Math.round(.19*cw));
+  ctx.fillStyle=`rgba(${sp.trail[0]},${sp.trail[1]},${sp.trail[2]},1)`;
+  for (let j=0;j<trailRows;j++) for (let i=0;i<trailCols;i++){
+    const e=trail[j*trailCols+i];
+    if (e<.03) continue;
+    ctx.globalAlpha=Math.min(.85,e*.5);
+    ctx.fillRect(i*cw+cw*.5-sz/2, j*ch+ch*.6-sz/2, sz, sz);
+  }
+  ctx.globalAlpha=1;
+
+  ctx.font=`600 ${Math.round(ch*.74)}px ${"\"Geist Mono\", ui-monospace, Menlo, monospace"}`;
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+
+  const m=hueMatrix(S.hue);
+  const order = flock.slice().sort((p,q)=>p.depth-q.depth);   // far first, near last
+  for (const a of order) drawAnimal(a,cw,ch,m,t);
+
+  // food pellets (turtles)
+  for (const p of pellets){
+    const fade=p.life<4 ? p.life/4 : 1;
+    ctx.fillStyle=`rgba(190,226,150,${fade})`;
+    ctx.fillText(p.life<4 ? "." : "o", p.x, p.y);
+  }
+}
+
+/* ================= input ================= */
+function tap(x,y){
+  if (reduce.matches) return;
+  const sp=SPECIES[cur];
+  if (sp.tap==="food"){
+    const n=7+Math.floor(Math.random()*5);
+    for (let i=0;i<n && pellets.length<60;i++){
+      const ang=rand(0,TAU), r=rand(0,70), sp2=rand(4,14);
+      pellets.push({ x:x+Math.cos(ang)*r, y:y+Math.sin(ang)*r,
+        vx:Math.cos(ang)*sp2, vy:Math.sin(ang)*sp2, life:14 });
+    }
+    return;
+  }
+  for (const a of flock){
+    const dx=a.x-x, dy=a.y-y, d=Math.hypot(dx,dy);
+    if (d>240) continue;
+    const k=1-d/240, ux=dx/(d||1), uy=dy/(d||1);
+    a.vx+=ux*k*300*a.depth; a.vy+=uy*k*300*a.depth;
+    if (a.sp.key==="rabbits"){ a.flee=(1+1.5*k)*.6; a.fx=ux; a.fy=uy; a.fk=k; }
+    if (a.sp.key==="squid"){ a.ph=Math.ceil(a.ph); }
+    if (a.sp.key==="owls" && a.mode==="hover"){ a.mode="swoop"; a.timer=.25+.3*k; }
+    if (a.sp.key==="flyingfish" && a.mode==="wait"){ a.timer=0; }
+  }
+}
+
+canvas.addEventListener("pointerdown", e => tap(e.clientX, e.clientY));
+
+/* ================= loop ================= */
+function stillFrame(){
+  for (let i=0;i<240;i++) step(1/60, i/60);
+  T=4; render(T);
+}
+function loop(now){
+  if (reduce.matches){ running=false; stillFrame(); return; }
+  const dt=Math.min(.05,(now-last)/1000); last=now; T+=dt;
+  step(dt,T); render(T);
+  requestAnimationFrame(loop);
+}
+function start(){
+  if (reduce.matches){ stillFrame(); return; }
+  if (!running){ running=true; last=performance.now(); requestAnimationFrame(loop); }
+}
+
+/* ================= UI: species bar ================= */
+const choices=document.getElementById("choices"), thumb=document.getElementById("thumb");
+const pills=SPECIES.map((sp,i)=>{
+  const b=document.createElement("button");
+  b.className="pill"; b.type="button"; b.setAttribute("role","radio");
+  const lit=sp.dot.map(c=>c*.5+127.5);
+  b.innerHTML=`<span class="dot" style="background:radial-gradient(circle at 35% 30%,${rgbS(lit)} 0%,${rgbS(sp.dot)} 70%)"></span>${sp.name}`;
+  b.addEventListener("click",()=>setSpecies(i));
+  choices.appendChild(b);
+  return b;
+});
+function moveThumb(){
+  const b=pills[cur];
+  thumb.style.width=b.offsetWidth+"px";
+  thumb.style.height=b.offsetHeight+"px";
+  thumb.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;
+}
+function markPills(){
+  pills.forEach((b,i)=>{ b.setAttribute("aria-checked", String(i===cur)); b.tabIndex = i===cur ? 0 : -1; });
+  moveThumb();
+}
+choices.addEventListener("keydown", e => {
+  if (e.key!=="ArrowLeft" && e.key!=="ArrowRight") return;
+  e.preventDefault();
+  setSpecies((cur + (e.key==="ArrowRight"?1:SPECIES.length-1)) % SPECIES.length);
+  pills[cur].focus();
+});
+function setSpecies(i){
+  cur=i;
+  store.set("glyph-animals:animal", SPECIES[i].key);
+  markPills(); rebuild(); buildTweaks();
+  if (reduce.matches) stillFrame();
+}
+
+/* ================= UI: greeting ================= */
+function greet(){
+  const h=new Date().getHours();
+  const w = h>=5&&h<=11 ? "Good morning" : h>=12&&h<=16 ? "Good afternoon" : h>=17&&h<=21 ? "Good evening" : null;
+  document.getElementById("greet").textContent = w ? `${w}, ${NAME}` : `Still up, ${NAME}?`;
+}
+
+/* ================= UI: composer ================= */
+const form=document.getElementById("composer"), ask=document.getElementById("ask"), send=document.getElementById("send");
+ask.addEventListener("input",()=>{
+  ask.style.height="auto";
+  ask.style.height=Math.min(200,ask.scrollHeight)+"px";
+  send.disabled=!ask.value.trim();
+});
+ask.addEventListener("keydown", e => {
+  if (e.key==="Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); form.requestSubmit(); }
+});
+let chatSessionId=null, parentMessageId=null, busy=false;
+const replyEl=document.getElementById("reply");
+function showReply(text,isErr){
+  replyEl.hidden=false; replyEl.classList.toggle("err",!!isErr); replyEl.textContent=text;
+  replyEl.scrollTop=replyEl.scrollHeight;
+}
+async function ensureSession(){
+  if (chatSessionId) return chatSessionId;
+  const r=await fetch("/api/chat/create-chat-session",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({persona_id:0,description:null,project_id:null,incognito:false,incognito_session_id:null})});
+  if (!r.ok) throw new Error("Could not start a chat (HTTP "+r.status+"). Are you signed in?");
+  chatSessionId=(await r.json()).chat_session_id;
+  return chatSessionId;
+}
+async function sendToLucario(text){
+  busy=true; send.disabled=true;
+  try{
+    const sid=await ensureSession();
+    const r=await fetch("/api/chat/send-chat-message",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:text,chat_session_id:sid,parent_message_id:parentMessageId,file_descriptors:[],
+        internal_search_filters:null,deep_research:false,allowed_tool_ids:null,forced_tool_id:null,
+        llm_override:null,llm_overrides:null,origin:"webapp",additional_context:null})});
+    if (!r.ok){
+      const j=await r.json().catch(()=>({}));
+      throw new Error(j.detail || ("Request failed (HTTP "+r.status+")"));
+    }
+    const reader=r.body.getReader(), dec=new TextDecoder();
+    let buf="", answer="";
+    showReply("…");
+    const handle=line=>{
+      if(!line.trim()) return;
+      let pk; try{ pk=JSON.parse(line); }catch(e){ return; }
+      const o=pk.obj||{};
+      if (o.type==="message_id_info") parentMessageId=o.reserved_assistant_message_id;
+      else if (o.type==="message_delta"){ answer+=o.content||""; showReply(answer); }
+      else if (o.error){ throw new Error(o.error); }
+    };
+    for(;;){
+      const {done,value}=await reader.read();
+      if (done) break;
+      buf+=dec.decode(value,{stream:true});
+      const lines=buf.split("\n"); buf=lines.pop();
+      lines.forEach(handle);
+    }
+    handle(buf);
+    if(!answer) showReply("(no reply)");
+  }catch(err){
+    showReply(String(err.message||err), true);
+  }finally{
+    busy=false; send.disabled=!ask.value.trim();
+  }
+}
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const text=ask.value.trim();
+  if (!text || busy) return;
+  form.dispatchEvent(new CustomEvent("chat:submit",{bubbles:true, detail:{text}}));
+  ask.value=""; ask.style.height="auto"; send.disabled=true;
+  sendToLucario(text);
+});
+
+/* ================= UI: tweaks ================= */
+const panel=document.getElementById("tweaks"), opener=document.getElementById("tweaksBtn");
+const fmt = (k,v) => (k==="hue" ? Math.round(v)+"°" : (+v).toFixed(k==="sway"?2:1));
+function saveTweaks(){ store.set("glyph-animals:tweaks", JSON.stringify(S)); }
+function buildTweaks(){
+  panel.innerHTML="";
+  const head=document.createElement("div"); head.className="phead";
+  head.innerHTML=`<h2>Tweaks</h2><div><button class="chip" type="button" data-act="reset">Reset</button> <button class="chip" type="button" data-act="close" aria-label="Close">×</button></div>`;
+  const body=document.createElement("div"); body.className="pbody";
+  for (const [k,label,min,max,step] of CONTROLS){
+    const row=document.createElement("label"); row.className="row";
+    row.innerHTML=`<span>${label}</span><output>${fmt(k,S[k])}</output><input type="range" min="${min}" max="${max}" step="${step}" value="${S[k]}">`;
+    const input=row.querySelector("input"), out=row.querySelector("output");
+    input.addEventListener("input",()=>{
+      S[k]=+input.value; out.textContent=fmt(k,S[k]); saveTweaks();
+      if (k==="density"||k==="size") rebuild();
+      if (k==="detail") trail=null;
+    });
+    body.appendChild(row);
+  }
+  panel.append(head, body);
+  head.addEventListener("click", e => {
+    const act=e.target.closest("[data-act]")?.dataset.act;
+    if (act==="close") setPanel(false);
+    if (act==="reset"){
+      Object.assign(S,DEF); store.del("glyph-animals:tweaks");
+      buildTweaks(); rebuild();
+    }
+  });
+}
+function setPanel(open){
+  panel.hidden=!open; opener.hidden=open; opener.setAttribute("aria-expanded",String(open));
+}
+opener.addEventListener("click",()=>setPanel(true));
+
+/* ================= boot ================= */
+function resize(){
+  trail=null; bgKey="";
+  markPills();
+  if (reduce.matches) stillFrame();
+}
+let rz=null;
+window.addEventListener("resize",()=>{
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  canvas.width=Math.round(innerWidth*dpr); canvas.height=Math.round(innerHeight*dpr);
+  canvas.style.width=innerWidth+"px"; canvas.style.height=innerHeight+"px";
+  clearTimeout(rz); rz=setTimeout(()=>{ rebuild(); resize(); start(); },150);
+});
+reduce.addEventListener && reduce.addEventListener("change",()=>{ if (reduce.matches) stillFrame(); else start(); });
+
+(function init(){
+  const params=new URLSearchParams(location.search);
+  const want=params.get("animal") || store.get("glyph-animals:animal");
+  const idx=SPECIES.findIndex(s=>s.key===want);
+  cur = idx>=0 ? idx : 0;
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  canvas.width=Math.round(innerWidth*dpr); canvas.height=Math.round(innerHeight*dpr);
+  canvas.style.width=innerWidth+"px"; canvas.style.height=innerHeight+"px";
+  greet(); setInterval(greet,60000);
+  markPills(); buildTweaks(); setPanel(false);
+  rebuild();
+  if (window.matchMedia && window.matchMedia("(pointer: fine)").matches) ask.focus();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveThumb);
+  start();
+})();
+
+})();
+</script>
+</body>
+</html>

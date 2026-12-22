@@ -929,8 +929,8 @@ export const connectorConfigs: Record<
         name: "sites",
         optional: true,
         description: `• If no sites are specified, all sites in your organization will be indexed (Sites.Read.All permission required).
-• Specifying 'https://onyxai.sharepoint.com/sites/support' for example only indexes this site.
-• Specifying 'https://onyxai.sharepoint.com/sites/support/subfolder' for example only indexes this folder.
+• Specifying 'https://your-org.sharepoint.com/sites/support' for example only indexes this site.
+• Specifying 'https://your-org.sharepoint.com/sites/support/subfolder' for example only indexes this folder.
 • Specifying sites currently works for SharePoint instances using English, Spanish, or German. Contact the LUCARIO team if you need another language supported.
 `,
       },
@@ -1037,7 +1037,7 @@ export const connectorConfigs: Record<
         label: "Teams",
         name: "teams",
         optional: true,
-        description: `Specify 0 or more Teams to index. For example, specifying the Team 'Support' for the 'onyxai' Org will cause us to only index messages sent in channels belonging to the 'Support' Team. If no Teams are specified, all Teams in your organization will be indexed.`,
+        description: `Specify 0 or more Teams to index. For example, specifying the Team 'Support' for the 'your-org' Org will cause us to only index messages sent in channels belonging to the 'Support' Team. If no Teams are specified, all Teams in your organization will be indexed.`,
       },
     ],
     advanced_values: [

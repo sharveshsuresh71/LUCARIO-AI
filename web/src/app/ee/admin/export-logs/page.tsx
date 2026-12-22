@@ -14,7 +14,7 @@ import { Section } from "@/layouts/general-layouts";
 const route = ADMIN_ROUTES.EXPORT_LOGS;
 
 const DESCRIPTION =
-  "Download a zip of server log files to attach to an Onyx support thread.";
+  "Download a zip of server log files to attach to an LUCARIO support thread.";
 const EXPORT_URL = "/api/admin/log-export";
 const EXPORT_ID_QUERY_PARAM = "export";
 // Export ids are uuid4().hex values; anything else found in the URL is noise.
