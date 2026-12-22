@@ -36,6 +36,12 @@ jobs:
       - name: Install node dependencies
         working-directory: ./web
         run: bun install --frozen-lockfile
+      - name: Setup Go (for local ods tooling used by pre-commit hooks)
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # zizmor: ignore[cache-poisoning]
+        with:
+          go-version-file: tools/ods/go.mod
+          cache-dependency-path: "tools/ods/go.sum"
+
       - uses: j178/prek-action@bdca6f102f98e2b4c7029491a53dfd366469e33d
         env:
           SKIP: ty,desktop-rust-fmt,desktop-rust-clippy
