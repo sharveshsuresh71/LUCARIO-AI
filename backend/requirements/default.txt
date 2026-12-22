@@ -413,8 +413,8 @@ brotli==1.2.0 \
     --hash=sha256:e7c0af964e0b4e3412a0ebf341ea26ec767fa0b4cf81abb5e897c9338b5ad6a3 \
     --hash=sha256:fc1530af5c3c275b8524f2e24841cbe2599d74462455e9bae5109e9ff42e9361
     # via
-    #   mitmproxy
     #   lucario
+    #   mitmproxy
 cachetools==6.2.2 \
     --hash=sha256:6c09c98183bf58560c97b2abfcedcbaf6a896a490f534b031b661d3723b45ace \
     --hash=sha256:8e6d266b25e539df852251cfd6f990b4bc3a141db73b939058d809ebd2590fc6
@@ -2249,8 +2249,8 @@ pydantic==2.12.5 \
     #   langfuse
     #   langsmith
     #   litellm
-    #   mcp
     #   lucario
+    #   mcp
     #   openai
     #   openapi-pydantic
     #   pyairtable
@@ -3188,8 +3188,8 @@ uvicorn==0.49.0 \
     --hash=sha256:ebf4271aa580d9de97f93192d4595176df6e91f9aae919ca73e4fc07df1e66a3
     # via
     #   fastmcp
-    #   mcp
     #   lucario
+    #   mcp
 vine==5.1.0 \
     --hash=sha256:40fdf3c48b2cfe1c38a49e9ae2da6fda88e4794c810050a728bd7413811fb1dc \
     --hash=sha256:8b62e981d35c41049211cf62a0a1242d8c1ee9bd15bb196ce38aefd6799e61e0
