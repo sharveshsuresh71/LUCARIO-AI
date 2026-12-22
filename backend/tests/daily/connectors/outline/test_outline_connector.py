@@ -5,7 +5,10 @@ from typing import Any
 import pytest
 
 from lucario.configs.constants import DocumentSource
-from lucario.connectors.exceptions import ConnectorValidationError, CredentialExpiredError
+from lucario.connectors.exceptions import (
+    ConnectorValidationError,
+    CredentialExpiredError,
+)
 from lucario.connectors.models import (
     ConnectorMissingCredentialError,
     Document,

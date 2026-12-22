@@ -438,7 +438,9 @@ class TestHandleMessageInviteGate:
     @patch(f"{_HANDLE_MSG}.add_slack_user_if_not_exists")
     @patch(
         f"{_HANDLE_MSG}.verify_email_domain",
-        side_effect=LucarioError(LucarioErrorCode.INVALID_INPUT, "Email domain is not valid"),
+        side_effect=LucarioError(
+            LucarioErrorCode.INVALID_INPUT, "Email domain is not valid"
+        ),
     )
     @patch(f"{_HANDLE_MSG}.verify_email_is_invited")
     @patch(f"{_HANDLE_MSG}.get_user_by_email", return_value=None)

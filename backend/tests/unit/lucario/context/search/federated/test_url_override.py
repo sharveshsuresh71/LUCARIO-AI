@@ -4,7 +4,9 @@ from unittest.mock import MagicMock, patch
 
 from lucario.context.search.federated.models import DirectThreadFetch
 from lucario.context.search.federated.slack_search import _fetch_thread_from_url
-from lucario.context.search.federated.slack_search_utils import extract_slack_message_urls
+from lucario.context.search.federated.slack_search_utils import (
+    extract_slack_message_urls,
+)
 
 
 class TestExtractSlackMessageUrls:

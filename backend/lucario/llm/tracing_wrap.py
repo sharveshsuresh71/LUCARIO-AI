@@ -193,7 +193,10 @@ def wrap_stream(
             return
 
         from lucario.tracing.flows import LLMFlow
-        from lucario.tracing.llm_utils import llm_generation_span, record_llm_span_output
+        from lucario.tracing.llm_utils import (
+            llm_generation_span,
+            record_llm_span_output,
+        )
 
         prompt, tools = _extract_prompt_and_tools(sig, self, args, kwargs)
         with llm_generation_span(

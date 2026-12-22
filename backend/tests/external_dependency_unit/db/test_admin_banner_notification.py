@@ -10,7 +10,11 @@ import pytest
 from sqlalchemy.orm import Session
 
 from lucario.configs.constants import NotificationType
-from lucario.db.admin_banner import clear_admin_banner, get_admin_banner, set_admin_banner
+from lucario.db.admin_banner import (
+    clear_admin_banner,
+    get_admin_banner,
+    set_admin_banner,
+)
 from lucario.db.notification import get_notifications
 from lucario.server.features.admin_banner import api as admin_banner_api
 from lucario.server.features.admin_banner.api import AdminBannerUpdateRequest

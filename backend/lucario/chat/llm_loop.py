@@ -74,7 +74,9 @@ from lucario.tools.models import (
     ToolCallKickoff,
     ToolResponse,
 )
-from lucario.tools.tool_implementations.images.models import FinalImageGenerationResponse
+from lucario.tools.tool_implementations.images.models import (
+    FinalImageGenerationResponse,
+)
 from lucario.tools.tool_implementations.memory.models import MemoryToolResponse
 from lucario.tools.tool_implementations.open_url.open_url_tool import OpenURLTool
 from lucario.tools.tool_implementations.python.python_tool import PythonTool

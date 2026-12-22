@@ -117,7 +117,9 @@ def _get_hook_or_404(
 def _raise_for_validation_failure(validation: HookValidateResponse) -> None:
     """Raise an appropriate LucarioError for a non-passed validation result."""
     if validation.status == HookValidateStatus.auth_failed:
-        raise LucarioError(LucarioErrorCode.CREDENTIAL_INVALID, validation.error_message)
+        raise LucarioError(
+            LucarioErrorCode.CREDENTIAL_INVALID, validation.error_message
+        )
     if validation.status == HookValidateStatus.timeout:
         raise LucarioError(
             LucarioErrorCode.GATEWAY_TIMEOUT,

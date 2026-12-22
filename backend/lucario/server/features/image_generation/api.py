@@ -198,7 +198,9 @@ def _keepalive_stream(run: _GenerationRun) -> Iterator[bytes]:
             )
             run.abandoned.set()
             yield _error_envelope(
-                LucarioError(LucarioErrorCode.GATEWAY_TIMEOUT, "Image generation timed out.")
+                LucarioError(
+                    LucarioErrorCode.GATEWAY_TIMEOUT, "Image generation timed out."
+                )
             )
             return
         if run.done.wait(min(_KEEPALIVE_INTERVAL_S, remaining)):
@@ -209,7 +211,9 @@ def _keepalive_stream(run: _GenerationRun) -> Iterator[bytes]:
         return
     if run.images is None:
         yield _error_envelope(
-            LucarioError(LucarioErrorCode.LLM_PROVIDER_ERROR, "Image generation failed.")
+            LucarioError(
+                LucarioErrorCode.LLM_PROVIDER_ERROR, "Image generation failed."
+            )
         )
         return
     yield _build_response(run.images).model_dump_json().encode()

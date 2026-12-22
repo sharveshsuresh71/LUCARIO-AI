@@ -185,7 +185,9 @@ def _get_enabled_oauth_connector(
 ) -> type[OAuthConnector]:
     connector_cls = _discover_oauth_connectors().get(source)
     if connector_cls is None:
-        raise LucarioError(LucarioErrorCode.INVALID_INPUT, f"Unknown OAuth source: {source}")
+        raise LucarioError(
+            LucarioErrorCode.INVALID_INPUT, f"Unknown OAuth source: {source}"
+        )
     if not connector_cls.oauth_enabled():
         raise LucarioError(
             LucarioErrorCode.INVALID_INPUT, f"OAuth is not configured for {source}"

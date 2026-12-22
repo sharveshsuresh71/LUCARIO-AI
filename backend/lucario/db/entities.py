@@ -9,7 +9,12 @@ from sqlalchemy.orm import Session
 
 import lucario.db.document as dbdocument
 from lucario.db.entity_type import UNGROUNDED_SOURCE_NAME
-from lucario.db.models import Document, KGEntity, KGEntityExtractionStaging, KGEntityType
+from lucario.db.models import (
+    Document,
+    KGEntity,
+    KGEntityExtractionStaging,
+    KGEntityType,
+)
 from lucario.kg.models import KGGroundingType, KGStage
 from lucario.kg.utils.formatting_utils import make_entity_id
 

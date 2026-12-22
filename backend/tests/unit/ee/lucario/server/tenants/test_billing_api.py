@@ -21,7 +21,9 @@ class TestGetStripePublishableKey:
         billing_api._stripe_publishable_key_cache = None
 
     @pytest.mark.asyncio
-    @patch("ee.lucario.server.tenants.billing_api.STRIPE_PUBLISHABLE_KEY_OVERRIDE", None)
+    @patch(
+        "ee.lucario.server.tenants.billing_api.STRIPE_PUBLISHABLE_KEY_OVERRIDE", None
+    )
     @patch(
         "ee.lucario.server.tenants.billing_api.STRIPE_PUBLISHABLE_KEY_URL",
         "https://example.com/key.txt",
@@ -75,7 +77,9 @@ class TestGetStripePublishableKey:
         assert exc_info.value.detail == "Invalid Stripe publishable key format"
 
     @pytest.mark.asyncio
-    @patch("ee.lucario.server.tenants.billing_api.STRIPE_PUBLISHABLE_KEY_OVERRIDE", None)
+    @patch(
+        "ee.lucario.server.tenants.billing_api.STRIPE_PUBLISHABLE_KEY_OVERRIDE", None
+    )
     @patch(
         "ee.lucario.server.tenants.billing_api.STRIPE_PUBLISHABLE_KEY_URL",
         "https://example.com/key.txt",
@@ -100,7 +104,9 @@ class TestGetStripePublishableKey:
         assert exc_info.value.detail == "Invalid Stripe publishable key format"
 
     @pytest.mark.asyncio
-    @patch("ee.lucario.server.tenants.billing_api.STRIPE_PUBLISHABLE_KEY_OVERRIDE", None)
+    @patch(
+        "ee.lucario.server.tenants.billing_api.STRIPE_PUBLISHABLE_KEY_OVERRIDE", None
+    )
     @patch(
         "ee.lucario.server.tenants.billing_api.STRIPE_PUBLISHABLE_KEY_URL",
         "https://example.com/key.txt",
@@ -121,7 +127,9 @@ class TestGetStripePublishableKey:
         assert exc_info.value.detail == "Failed to fetch Stripe publishable key"
 
     @pytest.mark.asyncio
-    @patch("ee.lucario.server.tenants.billing_api.STRIPE_PUBLISHABLE_KEY_OVERRIDE", None)
+    @patch(
+        "ee.lucario.server.tenants.billing_api.STRIPE_PUBLISHABLE_KEY_OVERRIDE", None
+    )
     @patch("ee.lucario.server.tenants.billing_api.STRIPE_PUBLISHABLE_KEY_URL", None)
     async def test_error_when_no_config(self) -> None:
         """Should return error when neither env var nor S3 URL is configured."""

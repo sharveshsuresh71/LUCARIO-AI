@@ -65,7 +65,8 @@ def _user(
 
 def _build(rows: list[UsageExportRow], users: list[User]) -> UsageReportData:
     with patch(
-        "ee.lucario.server.reporting.usage_report_data.get_all_users", return_value=users
+        "ee.lucario.server.reporting.usage_report_data.get_all_users",
+        return_value=users,
     ):
         return build_usage_report_data(
             db_session=MagicMock(),

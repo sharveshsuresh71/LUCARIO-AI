@@ -20,7 +20,10 @@ from lucario.configs.app_configs import (
 )
 from lucario.configs.constants import FileOrigin
 from lucario.db.code_interpreter import fetch_code_interpreter_server
-from lucario.file_store.utils import build_full_frontend_file_url, get_default_file_store
+from lucario.file_store.utils import (
+    build_full_frontend_file_url,
+    get_default_file_store,
+)
 from lucario.server.query_and_chat.placement import Placement
 from lucario.server.query_and_chat.streaming_models import (
     Packet,

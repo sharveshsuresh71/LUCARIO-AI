@@ -48,7 +48,9 @@ def test_open_url_tool_available(vector_db_disabled: bool) -> None:
         "lucario.tools.tool_implementations.open_url.open_url_tool.DISABLE_VECTOR_DB",
         vector_db_disabled,
     ):
-        from lucario.tools.tool_implementations.open_url.open_url_tool import OpenURLTool
+        from lucario.tools.tool_implementations.open_url.open_url_tool import (
+            OpenURLTool,
+        )
 
         db_session = MagicMock(spec=Session)
         assert OpenURLTool.is_available(db_session) is True

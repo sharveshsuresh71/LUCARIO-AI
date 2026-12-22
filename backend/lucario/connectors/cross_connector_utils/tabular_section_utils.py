@@ -20,7 +20,9 @@ class TabularExtractionResult(BaseModel):
 
 def is_tabular_file(file_name: str) -> bool:
     lowered = file_name.lower()
-    return any(lowered.endswith(ext) for ext in LucarioFileExtensions.TABULAR_EXTENSIONS)
+    return any(
+        lowered.endswith(ext) for ext in LucarioFileExtensions.TABULAR_EXTENSIONS
+    )
 
 
 def _tsv_to_csv(tsv_text: str) -> str:

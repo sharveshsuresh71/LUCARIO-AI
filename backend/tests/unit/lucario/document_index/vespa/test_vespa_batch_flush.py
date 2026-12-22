@@ -13,7 +13,11 @@ from lucario.connectors.models import Document, TextSection
 from lucario.document_index.interfaces_new import IndexingMetadata, TenantState
 from lucario.document_index.vespa.internal_types import EnrichedDocumentIndexingInfo
 from lucario.document_index.vespa.vespa_document_index import VespaDocumentIndex
-from lucario.indexing.models import ChunkEmbedding, DocMetadataAwareIndexChunk, IndexChunk
+from lucario.indexing.models import (
+    ChunkEmbedding,
+    DocMetadataAwareIndexChunk,
+    IndexChunk,
+)
 
 
 def _make_chunk(

@@ -195,7 +195,9 @@ async def upload_license(
         content = await license_file.read()
         license_data = normalize_license_file(content.decode("utf-8"))
     except UnicodeDecodeError:
-        raise LucarioError(LucarioErrorCode.INVALID_INPUT, "Invalid license file format")
+        raise LucarioError(
+            LucarioErrorCode.INVALID_INPUT, "Invalid license file format"
+        )
 
     # The signature is the only validation needed. The license's tenant_id identifies
     # the customer in the control plane, not locally.

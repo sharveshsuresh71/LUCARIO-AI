@@ -281,7 +281,9 @@ def check_for_pruning(self: Task, *, tenant_id: str) -> bool | None:
             # any given cycle.
             if prune_dispatched:
                 maybe_mark_tenant_active(tenant_id, caller="check_for_pruning")
-            r.set(LucarioRedisSignals.BLOCK_PRUNING, 1, ex=_get_pruning_block_expiration())
+            r.set(
+                LucarioRedisSignals.BLOCK_PRUNING, 1, ex=_get_pruning_block_expiration()
+            )
 
         # we want to run this less frequently than the overall task
         lock_beat.reacquire()
@@ -858,7 +860,9 @@ def validate_pruning_fences(
     # validating until the queue is small
     PERMISSION_SYNC_VALIDATION_MAX_QUEUE_LEN = 1024
 
-    queue_len = celery_get_queue_length(LucarioCeleryQueues.CONNECTOR_DELETION, r_celery)
+    queue_len = celery_get_queue_length(
+        LucarioCeleryQueues.CONNECTOR_DELETION, r_celery
+    )
     if queue_len > PERMISSION_SYNC_VALIDATION_MAX_QUEUE_LEN:
         return
 

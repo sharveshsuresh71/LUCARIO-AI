@@ -391,7 +391,9 @@ def _format_messages_as_context(
             continue
 
         sender = (
-            "LucarioBot" if msg.author.id == bot_user.id else f"@{msg.author.display_name}"
+            "LucarioBot"
+            if msg.author.id == bot_user.id
+            else f"@{msg.author.display_name}"
         )
         formatted.append(f"{sender}: {format_message_content(msg)}")
 

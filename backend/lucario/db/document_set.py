@@ -12,7 +12,9 @@ from lucario.db.connector_credential_pair import (
     get_connector_credential_pairs,
 )
 from lucario.db.enums import AccessType, ConnectorCredentialPairStatus, Permission
-from lucario.db.federated import create_federated_connector_document_set_mapping__no_commit
+from lucario.db.federated import (
+    create_federated_connector_document_set_mapping__no_commit,
+)
 from lucario.db.models import (
     ConnectorCredentialPair,
     Document,

@@ -885,7 +885,9 @@ def get_session_scheduled_run_context(
         user_id=user.id,
     )
     if context is None:
-        raise LucarioError(LucarioErrorCode.NOT_FOUND, "Session has no scheduled-run context")
+        raise LucarioError(
+            LucarioErrorCode.NOT_FOUND, "Session has no scheduled-run context"
+        )
     return ScheduledRunContextResponse(
         run_id=str(context["run_id"]),
         task_id=str(context["task_id"]),
@@ -932,7 +934,9 @@ def get_session_scheduled_run_events(
         user_id=user.id,
     )
     if context is None:
-        raise LucarioError(LucarioErrorCode.NOT_FOUND, "Session has no scheduled-run context")
+        raise LucarioError(
+            LucarioErrorCode.NOT_FOUND, "Session has no scheduled-run context"
+        )
     if context["status"] != ScheduledTaskRunStatus.RUNNING:
         raise LucarioError(LucarioErrorCode.CONFLICT, "Scheduled run is not running")
 

@@ -47,7 +47,11 @@ from lucario.server.documents.models import (
     ConnectorCredentialPairIdentifier,
     PaginatedReturn,
 )
-from lucario.server.manage.models import BoostDoc, BoostUpdateRequest, HiddenUpdateRequest
+from lucario.server.manage.models import (
+    BoostDoc,
+    BoostUpdateRequest,
+    HiddenUpdateRequest,
+)
 from lucario.server.models import StatusResponse
 from lucario.utils.logger import setup_logger
 from shared_configs.contextvars import get_current_tenant_id

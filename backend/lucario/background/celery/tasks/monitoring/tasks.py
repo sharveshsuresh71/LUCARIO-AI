@@ -53,7 +53,10 @@ from lucario.redis.redis_pool import (
     redis_lock_dump,
 )
 from lucario.redis.tenant_redis_client import TenantRedisClient
-from lucario.utils.platform_utils import is_running_in_container, is_running_in_kubernetes
+from lucario.utils.platform_utils import (
+    is_running_in_container,
+    is_running_in_kubernetes,
+)
 from lucario.utils.telemetry import RecordType, optional_telemetry
 from shared_configs.configs import MULTI_TENANT
 from shared_configs.contextvars import CURRENT_TENANT_ID_CONTEXTVAR
@@ -920,7 +923,9 @@ def cloud_monitor_celery_queues(
     return monitor_celery_queues_helper(self)
 
 
-@shared_task(name=LucarioCeleryTask.MONITOR_CELERY_QUEUES, ignore_result=True, bind=True)  # ty: ignore[invalid-argument-type]
+@shared_task(
+    name=LucarioCeleryTask.MONITOR_CELERY_QUEUES, ignore_result=True, bind=True
+)  # ty: ignore[invalid-argument-type]
 def monitor_celery_queues(self: Task, *, tenant_id: str) -> None:  # noqa: ARG001
     return monitor_celery_queues_helper(self)
 
@@ -935,7 +940,9 @@ def monitor_celery_queues_helper(
     n_docfetching = celery_get_queue_length(
         LucarioCeleryQueues.CONNECTOR_DOC_FETCHING, r_celery
     )
-    n_docprocessing = celery_get_queue_length(LucarioCeleryQueues.DOCPROCESSING, r_celery)
+    n_docprocessing = celery_get_queue_length(
+        LucarioCeleryQueues.DOCPROCESSING, r_celery
+    )
     n_port = celery_get_queue_length(LucarioCeleryQueues.PORT, r_celery)
 
     n_user_file_processing = celery_get_queue_length(
@@ -951,7 +958,9 @@ def monitor_celery_queues_helper(
         LucarioCeleryQueues.USER_FILE_PORT, r_celery
     )
     n_sync = celery_get_queue_length(LucarioCeleryQueues.VESPA_METADATA_SYNC, r_celery)
-    n_deletion = celery_get_queue_length(LucarioCeleryQueues.CONNECTOR_DELETION, r_celery)
+    n_deletion = celery_get_queue_length(
+        LucarioCeleryQueues.CONNECTOR_DELETION, r_celery
+    )
     n_pruning = celery_get_queue_length(LucarioCeleryQueues.CONNECTOR_PRUNING, r_celery)
     n_permissions_sync = celery_get_queue_length(
         LucarioCeleryQueues.CONNECTOR_DOC_PERMISSIONS_SYNC, r_celery

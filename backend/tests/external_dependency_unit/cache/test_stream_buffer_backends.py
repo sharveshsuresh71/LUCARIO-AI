@@ -5,7 +5,11 @@ the Postgres (lite) backend."""
 from uuid import uuid4
 
 from lucario.cache.interface import CacheBackend
-from lucario.chat.stream_buffer import StreamBufferWriter, _chunk_key, read_stream_chunks
+from lucario.chat.stream_buffer import (
+    StreamBufferWriter,
+    _chunk_key,
+    read_stream_chunks,
+)
 
 
 def test_roundtrip_and_done(cache: CacheBackend) -> None:

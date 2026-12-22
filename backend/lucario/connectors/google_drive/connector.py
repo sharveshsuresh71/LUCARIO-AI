@@ -163,7 +163,9 @@ def _candidate_document_ids_from_file_id(file_id: str) -> list[str]:
 
     candidates: list[str] = []
     for link in [*native_doc_links, uploaded_binary_link]:
-        doc_id = lucario_document_id_from_drive_file({WEB_VIEW_LINK_KEY: link}).rstrip("/")
+        doc_id = lucario_document_id_from_drive_file({WEB_VIEW_LINK_KEY: link}).rstrip(
+            "/"
+        )
         if doc_id not in candidates:
             candidates.append(doc_id)
     return candidates

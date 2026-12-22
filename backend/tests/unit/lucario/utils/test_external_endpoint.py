@@ -5,7 +5,10 @@ from unittest.mock import MagicMock, patch
 import httpx
 from pydantic import BaseModel
 
-from lucario.utils.external_endpoint import ExternalEndpointConfig, post_json_to_endpoint
+from lucario.utils.external_endpoint import (
+    ExternalEndpointConfig,
+    post_json_to_endpoint,
+)
 
 _CONFIG = ExternalEndpointConfig(
     endpoint_url="https://endpoint.example.com/x", timeout_seconds=5.0

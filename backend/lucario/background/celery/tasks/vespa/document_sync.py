@@ -134,7 +134,9 @@ def generate_document_sync_tasks(
         # which is also why needs_sync yields to LOW during it.
         if is_secondary_pending:
             priority = (
-                LucarioCeleryPriority.LOW if port_running else LucarioCeleryPriority.HIGH
+                LucarioCeleryPriority.LOW
+                if port_running
+                else LucarioCeleryPriority.HIGH
             )
         elif draining_for_flip:
             priority = LucarioCeleryPriority.LOW

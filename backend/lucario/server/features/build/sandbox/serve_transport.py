@@ -22,7 +22,11 @@ from uuid import UUID
 import httpx
 
 from lucario.cache.factory import get_cache_backend
-from lucario.cache.interface import CACHE_TRANSIENT_ERRORS, CacheLock, CacheLockLostError
+from lucario.cache.interface import (
+    CACHE_TRANSIENT_ERRORS,
+    CacheLock,
+    CacheLockLostError,
+)
 from lucario.db.engine.sql_engine import get_session_with_current_tenant
 from lucario.server.features.build.configs import (
     OPENCODE_PROMPT_INACTIVITY_TIMEOUT_SECONDS,

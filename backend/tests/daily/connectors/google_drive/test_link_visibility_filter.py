@@ -4,7 +4,10 @@ from unittest.mock import patch
 
 from lucario.connectors.google_drive.connector import GoogleDriveConnector
 from lucario.connectors.google_drive.file_retrieval import has_link_only_permission
-from lucario.connectors.google_drive.models import DriveRetrievalStage, RetrievedDriveFile
+from lucario.connectors.google_drive.models import (
+    DriveRetrievalStage,
+    RetrievedDriveFile,
+)
 
 
 def _stub_run_functions(

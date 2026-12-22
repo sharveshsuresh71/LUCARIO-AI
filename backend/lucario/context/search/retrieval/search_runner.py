@@ -11,7 +11,10 @@ from lucario.context.search.models import (
     InferenceChunk,
     InferenceSection,
 )
-from lucario.context.search.utils import get_query_embedding, inference_section_from_chunks
+from lucario.context.search.utils import (
+    get_query_embedding,
+    inference_section_from_chunks,
+)
 from lucario.document_index.interfaces_new import DocumentIndex, DocumentSectionRequest
 from lucario.federated_connectors.federated_retrieval import (
     FederatedRetrievalInfo,

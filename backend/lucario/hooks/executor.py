@@ -52,7 +52,9 @@ def execute_hook(
     Dispatches to the versioned implementation so EE gets the real executor
     and CE gets the no-op stub, without any changes at the call site.
     """
-    impl = fetch_versioned_implementation("lucario.hooks.executor", "_execute_hook_impl")
+    impl = fetch_versioned_implementation(
+        "lucario.hooks.executor", "_execute_hook_impl"
+    )
     return impl(
         db_session=db_session,
         hook_point=hook_point,

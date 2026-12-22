@@ -30,10 +30,10 @@ from lucario.configs.constants import (
     PUBLIC_API_TAGS,
     FileOrigin,
     FileType,
-    MessageType,
     LucarioCeleryPriority,
     LucarioCeleryQueues,
     LucarioCeleryTask,
+    MessageType,
     QAFeedbackType,
     QueryHistoryType,
     SessionType,
@@ -48,7 +48,10 @@ from lucario.error_handling.error_codes import LucarioErrorCode
 from lucario.error_handling.exceptions import LucarioError
 from lucario.file_store.file_store import get_default_file_store
 from lucario.server.documents.models import PaginatedReturn
-from lucario.server.query_and_chat.models import ChatSessionDetails, ChatSessionsResponse
+from lucario.server.query_and_chat.models import (
+    ChatSessionDetails,
+    ChatSessionsResponse,
+)
 from lucario.server.settings.store import load_settings
 from lucario.utils.threadpool_concurrency import parallel_yield
 from shared_configs.contextvars import get_current_tenant_id

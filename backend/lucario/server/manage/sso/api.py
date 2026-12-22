@@ -39,7 +39,10 @@ from lucario.server.security.store import (
     load_effective_uncached,
     security_settings_write_lock,
 )
-from lucario.utils.encryption import reject_masked_credentials, restore_masked_credentials
+from lucario.utils.encryption import (
+    reject_masked_credentials,
+    restore_masked_credentials,
+)
 from lucario.utils.logger import setup_logger
 from lucario.utils.variable_functionality import fetch_ee_implementation_or_noop
 from shared_configs.configs import MULTI_TENANT

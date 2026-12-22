@@ -29,7 +29,9 @@ from lucario.server.features.build.db.sandbox import (
 from lucario.server.features.build.interactive_turns.executor import (
     start_interactive_turn_runner,
 )
-from lucario.server.features.build.interactive_turns.models import InteractiveTurnResponse
+from lucario.server.features.build.interactive_turns.models import (
+    InteractiveTurnResponse,
+)
 from lucario.server.features.build.interactive_turns.state import (
     TURN_STATUS_FAILED,
     InteractiveTurnLockError,

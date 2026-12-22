@@ -522,7 +522,9 @@ class TestGongConnectorCheckpoint:
             pending_retry_after=retry_after,
         )
 
-        with patch("lucario.connectors.gong.connector.time.time", return_value=fixed_now):
+        with patch(
+            "lucario.connectors.gong.connector.time.time", return_value=fixed_now
+        ):
             generator = connector.load_from_checkpoint(0, fixed_now, checkpoint)
             try:
                 while True:
@@ -578,7 +580,8 @@ class TestGongConnectorCheckpoint:
         with (
             patch("lucario.connectors.gong.connector.time.sleep") as mock_sleep,
             patch(
-                "lucario.connectors.gong.connector.time.time", side_effect=_advance_clock
+                "lucario.connectors.gong.connector.time.time",
+                side_effect=_advance_clock,
             ),
         ):
             invocation_cap = GongConnector.MAX_CALL_DETAILS_ATTEMPTS + 5

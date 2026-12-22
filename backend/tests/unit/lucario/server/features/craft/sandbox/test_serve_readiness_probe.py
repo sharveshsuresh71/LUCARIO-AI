@@ -13,7 +13,9 @@ from uuid import UUID
 
 import pytest
 
-from lucario.server.features.build.sandbox.opencode.serve_client import OpencodeServeClient
+from lucario.server.features.build.sandbox.opencode.serve_client import (
+    OpencodeServeClient,
+)
 from lucario.server.features.build.sandbox.serve_transport import (
     ServeConnectionInfo,
     _ServeMixin,

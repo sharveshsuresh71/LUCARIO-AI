@@ -57,14 +57,14 @@ from lucario.configs.constants import (
     CELERY_GENERIC_BEAT_LOCK_TIMEOUT,
     CELERY_INDEXING_LOCK_TIMEOUT,
     DocumentSource,
-    MilestoneRecordType,
-    NotificationType,
     LucarioCeleryPriority,
     LucarioCeleryQueues,
     LucarioCeleryTask,
     LucarioRedisConstants,
     LucarioRedisLocks,
     LucarioRedisSignals,
+    MilestoneRecordType,
+    NotificationType,
 )
 from lucario.connectors.models import ConnectorFailure, Document, IndexAttemptMetadata
 from lucario.db.connector import mark_ccpair_with_indexing_trigger

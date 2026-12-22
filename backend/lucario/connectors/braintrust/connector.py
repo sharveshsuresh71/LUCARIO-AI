@@ -15,7 +15,10 @@ from lucario.connectors.cross_connector_utils.rate_limit_wrapper import (
     rate_limit_builder,
     wrap_request_to_handle_ratelimiting,
 )
-from lucario.connectors.exceptions import ConnectorValidationError, CredentialInvalidError
+from lucario.connectors.exceptions import (
+    ConnectorValidationError,
+    CredentialInvalidError,
+)
 from lucario.connectors.interfaces import (
     CheckpointedConnector,
     CheckpointOutput,

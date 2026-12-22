@@ -11,7 +11,9 @@ from celery.signals import (
 )
 
 import lucario.background.celery.apps.app_base as app_base
-from lucario.configs.constants import POSTGRES_CELERY_WORKER_USER_FILE_PROCESSING_APP_NAME
+from lucario.configs.constants import (
+    POSTGRES_CELERY_WORKER_USER_FILE_PROCESSING_APP_NAME,
+)
 from lucario.db.engine.sql_engine import SqlEngine
 from lucario.utils.logger import setup_logger
 from shared_configs.configs import MULTI_TENANT

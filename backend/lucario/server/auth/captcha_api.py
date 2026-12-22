@@ -33,7 +33,10 @@ from lucario.configs.app_configs import (
 )
 from lucario.configs.constants import PUBLIC_API_TAGS
 from lucario.error_handling.error_codes import LucarioErrorCode
-from lucario.error_handling.exceptions import LucarioError, lucario_error_to_json_response
+from lucario.error_handling.exceptions import (
+    LucarioError,
+    lucario_error_to_json_response,
+)
 from lucario.utils.client_ip import get_client_ip
 from lucario.utils.logger import setup_logger
 

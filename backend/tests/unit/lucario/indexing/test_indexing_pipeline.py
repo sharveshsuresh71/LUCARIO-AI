@@ -258,7 +258,9 @@ def test_contextual_rag(
 # ---------------------------------------------------------------------------
 
 _PATCH_EXECUTE_HOOK = "lucario.indexing.indexing_pipeline.execute_hook"
-_PATCH_GET_SESSION = "lucario.indexing.indexing_pipeline.get_session_with_current_tenant"
+_PATCH_GET_SESSION = (
+    "lucario.indexing.indexing_pipeline.get_session_with_current_tenant"
+)
 
 
 def _make_doc(

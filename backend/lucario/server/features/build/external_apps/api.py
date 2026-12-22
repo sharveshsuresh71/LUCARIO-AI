@@ -454,7 +454,9 @@ def resolve_connect_app_request(
         raise LucarioError(LucarioErrorCode.NOT_FOUND, "Connect request not found.")
     sandbox = get_sandbox_by_user_id(db_session, user.id)
     if sandbox is None or sandbox.status != SandboxStatus.RUNNING:
-        raise LucarioError(LucarioErrorCode.SERVICE_UNAVAILABLE, "Sandbox is not running.")
+        raise LucarioError(
+            LucarioErrorCode.SERVICE_UNAVAILABLE, "Sandbox is not running."
+        )
 
     answered = get_sandbox_manager().answer_connect_app_permission(
         sandbox.id,

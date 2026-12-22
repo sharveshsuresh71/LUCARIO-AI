@@ -4,7 +4,10 @@ from sqlalchemy.orm import Session
 from lucario.db.engine.sql_engine import get_session_with_current_tenant
 from lucario.db.image_generation import get_default_image_generation_config
 from lucario.image_gen.exceptions import ImageGenerationNotConfiguredError
-from lucario.image_gen.factory import get_image_generation_provider, validate_credentials
+from lucario.image_gen.factory import (
+    get_image_generation_provider,
+    validate_credentials,
+)
 from lucario.image_gen.interfaces import (
     ImageGenerationProvider,
     ImageGenerationProviderCredentials,

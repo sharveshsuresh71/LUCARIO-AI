@@ -18,7 +18,11 @@ import pytest
 from sqlalchemy import LargeBinary, select, text
 from sqlalchemy.orm import Session
 
-from ee.lucario.utils.encryption import _decrypt_bytes, _encrypt_string, _get_trimmed_key
+from ee.lucario.utils.encryption import (
+    _decrypt_bytes,
+    _encrypt_string,
+    _get_trimmed_key,
+)
 from lucario.configs.constants import DocumentSource
 from lucario.db.models import (
     Credential,

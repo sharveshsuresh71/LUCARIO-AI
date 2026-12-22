@@ -302,7 +302,7 @@ extend-immutable-calls = [
     "fastapi.File",
     "fastapi.Form",
     "fastapi.Query",
-    "onyx.auth.permissions.require_permission",
+    "lucario.auth.permissions.require_permission",
 ]
 
 [tool.ruff.lint.isort]

@@ -27,7 +27,9 @@ from lucario.server.features.build.db.sandbox import get_sandbox_by_user_id
 from lucario.server.features.build.interactive_turns.executor import (
     start_interactive_turn_runner,
 )
-from lucario.server.features.build.interactive_turns.models import InteractiveTurnResponse
+from lucario.server.features.build.interactive_turns.models import (
+    InteractiveTurnResponse,
+)
 from lucario.server.features.build.interactive_turns.state import (
     TURN_STATUS_FAILED,
     get_active_turn,
@@ -152,7 +154,9 @@ def get_interactive_turn_events(
             or requested_turn.user_id != user.id
             or requested_turn.status != TURN_STATUS_FAILED
         ):
-            raise LucarioError(LucarioErrorCode.CONFLICT, "Interactive turn is not running")
+            raise LucarioError(
+                LucarioErrorCode.CONFLICT, "Interactive turn is not running"
+            )
         initial_error_detail = requested_turn.error_detail or "Interactive turn failed."
 
     user_id = user.id

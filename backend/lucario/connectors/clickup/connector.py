@@ -5,7 +5,9 @@ import requests
 
 from lucario.configs.app_configs import INDEX_BATCH_SIZE, REQUEST_TIMEOUT_SECONDS
 from lucario.configs.constants import DocumentSource
-from lucario.connectors.cross_connector_utils.rate_limit_wrapper import rate_limit_builder
+from lucario.connectors.cross_connector_utils.rate_limit_wrapper import (
+    rate_limit_builder,
+)
 from lucario.connectors.interfaces import (
     GenerateDocumentsOutput,
     LoadConnector,

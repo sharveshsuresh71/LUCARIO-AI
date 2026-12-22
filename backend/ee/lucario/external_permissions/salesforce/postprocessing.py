@@ -1,6 +1,8 @@
 import time
 
-from ee.lucario.db.external_perm import fetch_external_groups_for_user_email_and_group_ids
+from ee.lucario.db.external_perm import (
+    fetch_external_groups_for_user_email_and_group_ids,
+)
 from ee.lucario.external_permissions.salesforce.utils import (
     get_any_salesforce_client_for_doc_id,
     get_objects_access_for_user_id,

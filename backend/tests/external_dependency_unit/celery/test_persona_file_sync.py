@@ -247,12 +247,8 @@ class TestCheckSweepIncludesPersonaSync:
 # Test: process_single_user_file_project_sync passes persona_ids to index
 # ---------------------------------------------------------------------------
 
-_PATCH_GET_SETTINGS = (
-    "lucario.background.celery.tasks.user_file_processing.tasks.get_active_search_settings"
-)
-_PATCH_GET_INDICES = (
-    "lucario.background.celery.tasks.user_file_processing.tasks.get_all_document_indices"
-)
+_PATCH_GET_SETTINGS = "lucario.background.celery.tasks.user_file_processing.tasks.get_active_search_settings"
+_PATCH_GET_INDICES = "lucario.background.celery.tasks.user_file_processing.tasks.get_all_document_indices"
 _PATCH_HTTPX_INIT = (
     "lucario.background.celery.tasks.user_file_processing.tasks.httpx_init_vespa_pool"
 )
@@ -262,9 +258,7 @@ _PATCH_DISABLE_VDB = (
 _PATCH_ACTIVE_SECONDARY = "lucario.background.celery.tasks.user_file_processing.tasks.active_secondary_port_target"
 _PATCH_SUPPLY = "lucario.background.celery.tasks.user_file_processing.tasks._supply_user_file_to_secondary"
 _PATCH_INDEX_SECONDARY = "lucario.background.celery.tasks.user_file_processing.tasks._index_user_file_to_secondary"
-_PATCH_LOAD_DOCS = (
-    "lucario.background.celery.tasks.user_file_processing.tasks._load_user_file_documents"
-)
+_PATCH_LOAD_DOCS = "lucario.background.celery.tasks.user_file_processing.tasks._load_user_file_documents"
 _PATCH_GET_SETTINGS_LIST = "lucario.background.celery.tasks.user_file_processing.tasks.get_active_search_settings_list"
 _PATCH_EMBEDDER = (
     "lucario.background.celery.tasks.user_file_processing.tasks.DefaultIndexingEmbedder"

@@ -21,9 +21,9 @@ _CACHE_TTL_SECONDS = 3600
 _SALESFORCE_CLIENT_CACHE_MAX_SIZE = 256
 _SALESFORCE_USER_ID_CACHE_MAX_SIZE = 10_000
 _SALESFORCE_CACHE_LOCK = RLock()
-_SALESFORCE_CLIENT_CACHE: TTLCache[tuple[str, int], tuple[datetime, LucarioSalesforce]] = (
-    TTLCache(maxsize=_SALESFORCE_CLIENT_CACHE_MAX_SIZE, ttl=_CACHE_TTL_SECONDS)
-)
+_SALESFORCE_CLIENT_CACHE: TTLCache[
+    tuple[str, int], tuple[datetime, LucarioSalesforce]
+] = TTLCache(maxsize=_SALESFORCE_CLIENT_CACHE_MAX_SIZE, ttl=_CACHE_TTL_SECONDS)
 _CACHED_SF_EMAIL_TO_ID_MAP: TTLCache[
     tuple[str, ReferenceType[LucarioSalesforce], str], str
 ] = TTLCache(maxsize=_SALESFORCE_USER_ID_CACHE_MAX_SIZE, ttl=_CACHE_TTL_SECONDS)
@@ -94,7 +94,9 @@ def get_any_salesforce_client_for_doc_id(
     return _cache_salesforce_client(cache_key, credential.time_updated, client)
 
 
-def _query_salesforce_user_id(sf_client: LucarioSalesforce, user_email: str) -> str | None:
+def _query_salesforce_user_id(
+    sf_client: LucarioSalesforce, user_email: str
+) -> str | None:
     query = format_soql(
         "SELECT Id FROM User WHERE Username = {email} AND IsActive = true",
         email=user_email,

@@ -35,7 +35,9 @@ from lucario.server.manage.web_search.models import (
 from lucario.tools.tool_implementations.open_url.utils import (
     filter_web_contents_with_no_title_or_content,
 )
-from lucario.tools.tool_implementations.web_search.models import WebContentProviderConfig
+from lucario.tools.tool_implementations.web_search.models import (
+    WebContentProviderConfig,
+)
 from lucario.tools.tool_implementations.web_search.providers import (
     build_content_provider_from_config,
     build_search_provider_from_config,

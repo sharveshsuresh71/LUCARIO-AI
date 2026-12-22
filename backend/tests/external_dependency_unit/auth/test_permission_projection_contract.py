@@ -20,7 +20,10 @@ from ee.lucario.server.token_rate_limits.api import (
     _authorize_group_token_rate_limit_write,
     get_group_token_limit_settings,
 )
-from ee.lucario.server.user_group.api import delete_user_group, set_user_group_permissions
+from ee.lucario.server.user_group.api import (
+    delete_user_group,
+    set_user_group_permissions,
+)
 from lucario.auth.permission_projection import (
     CC_PAIR_ACTIONS,
     CUSTOM_SKILL_ACTIONS,
@@ -123,7 +126,9 @@ from lucario.server.features.tool.api import (
     get_custom_tool,
     list_tools,
 )
-from lucario.server.manage.administrative import create_deletion_attempt_for_connector_id
+from lucario.server.manage.administrative import (
+    create_deletion_attempt_for_connector_id,
+)
 from lucario.server.token_rate_limits.models import TokenRateLimitArgs
 from tests.external_dependency_unit.conftest import create_test_user
 

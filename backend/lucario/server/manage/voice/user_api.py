@@ -208,7 +208,9 @@ async def synthesize_speech(
     try:
         first_chunk = await stream_iter.__anext__()
     except StopAsyncIteration:
-        raise LucarioError(LucarioErrorCode.INTERNAL_ERROR, "TTS provider returned no audio")
+        raise LucarioError(
+            LucarioErrorCode.INTERNAL_ERROR, "TTS provider returned no audio"
+        )
     except Exception as exc:
         raise LucarioError(
             LucarioErrorCode.BAD_GATEWAY, _extract_provider_error(exc)

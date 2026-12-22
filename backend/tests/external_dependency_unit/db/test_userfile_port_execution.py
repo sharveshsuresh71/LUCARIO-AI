@@ -16,7 +16,10 @@ from sqlalchemy.orm import Session
 
 from lucario.background.celery.tasks.beat_schedule import BEAT_EXPIRES_DEFAULT
 from lucario.background.celery.tasks.port import tasks as port_task
-from lucario.background.celery.tasks.port.tasks import run_check_for_port, run_port_attempt
+from lucario.background.celery.tasks.port.tasks import (
+    run_check_for_port,
+    run_port_attempt,
+)
 from lucario.configs.constants import LucarioCeleryQueues, LucarioCeleryTask
 from lucario.db.enums import PortAttemptStatus, UserFileStatus
 from lucario.db.models import (

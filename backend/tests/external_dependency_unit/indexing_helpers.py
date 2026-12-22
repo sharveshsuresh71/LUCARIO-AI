@@ -29,7 +29,10 @@ from lucario.db.models import (
     SearchSettings,
 )
 from lucario.db.models import Document as DBDocument
-from lucario.db.search_settings import create_search_settings, get_current_search_settings
+from lucario.db.search_settings import (
+    create_search_settings,
+    get_current_search_settings,
+)
 from lucario.file_store.file_store import get_default_file_store
 from lucario.kg.models import KGStage
 

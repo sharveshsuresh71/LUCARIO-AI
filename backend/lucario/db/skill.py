@@ -566,7 +566,9 @@ def _flush_shares(db_session: Session, fk_violation_detail: str) -> None:
         db_session.flush()
     except IntegrityError as e:
         if is_fk_violation(e):
-            raise LucarioError(LucarioErrorCode.INVALID_INPUT, fk_violation_detail) from e
+            raise LucarioError(
+                LucarioErrorCode.INVALID_INPUT, fk_violation_detail
+            ) from e
         raise
 
 

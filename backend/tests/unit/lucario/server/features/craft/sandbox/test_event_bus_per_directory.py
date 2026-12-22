@@ -56,7 +56,9 @@ def mgr(
     """Manager with just serve-transport state initialized; stubs the
     connection-info loader and database status lookup so the test doesn't
     touch external services."""
-    from lucario.server.features.build.sandbox.serve_transport import ServeConnectionInfo
+    from lucario.server.features.build.sandbox.serve_transport import (
+        ServeConnectionInfo,
+    )
 
     monkeypatch.setattr(
         serve_transport,

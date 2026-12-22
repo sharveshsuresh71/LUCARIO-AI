@@ -50,7 +50,9 @@ def setup_tracing() -> list[str]:
 def _setup_user_usage_tracking() -> None:
     """Register the per-user usage recording processor."""
     global _user_usage_processor
-    from lucario.tracing.processors.user_usage_processor import UserUsageTracingProcessor
+    from lucario.tracing.processors.user_usage_processor import (
+        UserUsageTracingProcessor,
+    )
 
     processor = UserUsageTracingProcessor()
     _user_usage_processor = processor
@@ -62,7 +64,9 @@ def shutdown_tracing() -> None:
     engines (the drain thread writes through them) so queued records aren't lost."""
     global _initialized, _dynamic_processor, _user_usage_processor
 
-    from lucario.tracing.processors.user_usage_processor import UserUsageTracingProcessor
+    from lucario.tracing.processors.user_usage_processor import (
+        UserUsageTracingProcessor,
+    )
 
     if isinstance(_user_usage_processor, UserUsageTracingProcessor):
         try:

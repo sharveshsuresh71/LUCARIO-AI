@@ -32,7 +32,8 @@ def test_build_ip_lookup_kubernetes_dispatches_informer() -> None:
     expected = MagicMock()
     with (
         patch(
-            "lucario.sandbox_proxy.identity_k8s.K8sInformerLookup", return_value=expected
+            "lucario.sandbox_proxy.identity_k8s.K8sInformerLookup",
+            return_value=expected,
         ),
         patch.object(backend_mod, "SANDBOX_BACKEND", SandboxBackend.KUBERNETES),
     ):

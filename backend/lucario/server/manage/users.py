@@ -50,7 +50,10 @@ from lucario.db.engine.sql_engine import get_session, get_session_with_shared_sc
 from lucario.db.enums import AccountType, Permission, UserFileStatus
 from lucario.db.models import User, UserFile
 from lucario.db.pinned_personas import set_pinned_personas
-from lucario.db.tenant_invite_counter import release_trial_invites, reserve_trial_invites
+from lucario.db.tenant_invite_counter import (
+    release_trial_invites,
+    reserve_trial_invites,
+)
 from lucario.db.user_preferences import (
     activate_user,
     deactivate_user,

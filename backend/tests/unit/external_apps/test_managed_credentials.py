@@ -8,7 +8,10 @@ import pytest
 
 from lucario.db.enums import ExternalAppType
 from lucario.external_apps.providers.base import LucarioManagedExtApp
-from lucario.external_apps.providers.registry import PROVIDERS, get_onyx_managed_provider
+from lucario.external_apps.providers.registry import (
+    PROVIDERS,
+    get_onyx_managed_provider,
+)
 
 
 def _gmail() -> LucarioManagedExtApp:

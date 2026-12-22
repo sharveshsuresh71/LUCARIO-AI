@@ -21,7 +21,9 @@ from lucario.server.query_and_chat.streaming_models import (
     CustomToolErrorInfo,
     GeneratedImage,
 )
-from lucario.tools.tool_implementations.images.models import FinalImageGenerationResponse
+from lucario.tools.tool_implementations.images.models import (
+    FinalImageGenerationResponse,
+)
 from lucario.tools.tool_implementations.memory.models import MemoryToolResponse
 
 TOOL_CALL_MSG_FUNC_NAME = "function_name"

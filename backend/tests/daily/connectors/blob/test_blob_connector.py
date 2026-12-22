@@ -6,8 +6,15 @@ import pytest
 
 from lucario.configs.constants import BlobType
 from lucario.connectors.blob.connector import BlobStorageConnector
-from lucario.connectors.cross_connector_utils.tabular_section_utils import is_tabular_file
-from lucario.connectors.models import Document, HierarchyNode, TabularSection, TextSection
+from lucario.connectors.cross_connector_utils.tabular_section_utils import (
+    is_tabular_file,
+)
+from lucario.connectors.models import (
+    Document,
+    HierarchyNode,
+    TabularSection,
+    TextSection,
+)
 from lucario.file_processing.extract_file_text import get_file_ext
 from lucario.file_processing.file_types import LucarioFileExtensions
 from tests.daily.connectors.utils import set_test_staging_callback

@@ -46,7 +46,10 @@ from lucario.db.models import (
     UserTenantMappingOAuthAccount,
 )
 from lucario.error_handling.error_codes import LucarioErrorCode
-from lucario.error_handling.exceptions import LucarioError, register_onyx_exception_handlers
+from lucario.error_handling.exceptions import (
+    LucarioError,
+    register_onyx_exception_handlers,
+)
 from lucario.server.sso_discovery import router as sso_discovery_router
 
 _TEST_SECRET = "test-user-auth-secret-at-least-32-bytes-long"

@@ -2,7 +2,9 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
-from lucario.tools.tool_implementations.web_search.models import WebContentProviderConfig
+from lucario.tools.tool_implementations.web_search.models import (
+    WebContentProviderConfig,
+)
 from shared_configs.enums import WebContentProviderType, WebSearchProviderType
 
 

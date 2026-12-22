@@ -12,7 +12,11 @@ from lucario.connectors.models import InputType
 from lucario.db.connector_credential_pair import (
     delete_connector_credential_pair__no_commit,
 )
-from lucario.db.enums import AccessType, ConnectorCredentialPairStatus, HierarchyNodeType
+from lucario.db.enums import (
+    AccessType,
+    ConnectorCredentialPairStatus,
+    HierarchyNodeType,
+)
 from lucario.db.hierarchy import (
     cleanup_unowned_hierarchy_nodes,
     ensure_source_node_exists,

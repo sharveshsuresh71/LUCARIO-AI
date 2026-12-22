@@ -38,7 +38,9 @@ from lucario.tools.tool_implementations.coding_agent.coding_agent_tool import (
 from lucario.tools.tool_implementations.custom.custom_tool import (
     build_custom_tools_from_openapi_schema_and_headers,
 )
-from lucario.tools.tool_implementations.file_reader.file_reader_tool import FileReaderTool
+from lucario.tools.tool_implementations.file_reader.file_reader_tool import (
+    FileReaderTool,
+)
 from lucario.tools.tool_implementations.images.image_generation_tool import (
     ImageGenerationTool,
 )

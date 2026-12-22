@@ -5,7 +5,10 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from lucario.error_handling.error_codes import LucarioErrorCode
-from lucario.error_handling.exceptions import LucarioError, register_onyx_exception_handlers
+from lucario.error_handling.exceptions import (
+    LucarioError,
+    register_onyx_exception_handlers,
+)
 
 
 class TestOnyxError:

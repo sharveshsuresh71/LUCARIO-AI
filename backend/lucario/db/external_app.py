@@ -502,7 +502,9 @@ def replace_custom_skill_associations__no_commit(
         else []
     )
     if len(target_skills) != len(target_ids):
-        raise LucarioError(LucarioErrorCode.NOT_FOUND, "One or more skills were not found.")
+        raise LucarioError(
+            LucarioErrorCode.NOT_FOUND, "One or more skills were not found."
+        )
     if any(not skill.is_custom for skill in target_skills):
         raise LucarioError(
             LucarioErrorCode.INVALID_INPUT,

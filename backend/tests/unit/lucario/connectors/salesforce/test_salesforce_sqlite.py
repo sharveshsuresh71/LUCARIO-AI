@@ -13,7 +13,12 @@ import pytest
 
 from lucario.configs.constants import DocumentSource
 from lucario.connectors.cross_connector_utils.miscellaneous_utils import time_str_to_utc
-from lucario.connectors.models import BasicExpertInfo, Document, ImageSection, TextSection
+from lucario.connectors.models import (
+    BasicExpertInfo,
+    Document,
+    ImageSection,
+    TextSection,
+)
 from lucario.connectors.salesforce.doc_conversion import ID_PREFIX, _extract_section
 from lucario.connectors.salesforce.onyx_salesforce import LucarioSalesforce
 from lucario.connectors.salesforce.salesforce_calls import (
@@ -932,7 +937,9 @@ def test_normalize_record() -> None:
         for row in reader:
             assert len(row) == 64
 
-            normalized_record, parent_ids = LucarioSalesforceSQLite.normalize_record(row)
+            normalized_record, parent_ids = LucarioSalesforceSQLite.normalize_record(
+                row
+            )
             normalized_record_json_str = json.dumps(normalized_record)
             assert normalized_record_json_str == expected_str
             assert "005bm000002bBHtAAM" in parent_ids

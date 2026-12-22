@@ -28,7 +28,11 @@ import httpx
 import pytest
 
 from lucario.db.engine.sql_engine import get_session_with_current_tenant
-from lucario.db.enums import MCPAuthenticationPerformer, MCPAuthenticationType, Permission
+from lucario.db.enums import (
+    MCPAuthenticationPerformer,
+    MCPAuthenticationType,
+    Permission,
+)
 from lucario.db.models import User__UserGroup
 from lucario.db.permissions import recompute_user_permissions__no_commit
 from tests.integration.common_utils.managers.persona import PersonaManager

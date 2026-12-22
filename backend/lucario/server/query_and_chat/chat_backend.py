@@ -80,7 +80,10 @@ from lucario.db.chat import (
 from lucario.db.chat_search import search_chat_sessions
 from lucario.db.engine.sql_engine import get_session, get_session_with_current_tenant
 from lucario.db.enums import Permission, record_mode_persists_content
-from lucario.db.feedback import create_chat_message_feedback, remove_chat_message_feedback
+from lucario.db.feedback import (
+    create_chat_message_feedback,
+    remove_chat_message_feedback,
+)
 from lucario.db.incognito import (
     is_incognito_teardown_target,
     mark_incognito_user_files_deleting,

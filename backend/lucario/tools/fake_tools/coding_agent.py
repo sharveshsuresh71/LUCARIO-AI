@@ -15,7 +15,10 @@ from lucario.coding_agent.mock_tools import (
     GENERATE_ANSWER_TOOL_NAME,
     get_coding_agent_tool_definitions,
 )
-from lucario.coding_agent.models import CodingAgentCallResult, CodingAgentSpecialToolCalls
+from lucario.coding_agent.models import (
+    CodingAgentCallResult,
+    CodingAgentSpecialToolCalls,
+)
 from lucario.configs.constants import MessageType
 from lucario.deep_research.dr_mock_tools import (
     THINK_TOOL_NAME,

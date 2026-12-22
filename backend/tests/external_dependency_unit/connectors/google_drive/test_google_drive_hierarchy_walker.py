@@ -55,13 +55,22 @@ from lucario.connectors.interfaces import (
 )
 from lucario.connectors.models import HierarchyNode as PydanticHierarchyNode
 from lucario.connectors.models import InputType
-from lucario.db.enums import AccessType, ConnectorCredentialPairStatus, HierarchyNodeType
+from lucario.db.enums import (
+    AccessType,
+    ConnectorCredentialPairStatus,
+    HierarchyNodeType,
+)
 from lucario.db.hierarchy import (
     ensure_source_node_exists,
     get_hierarchy_node_by_raw_id,
     get_source_hierarchy_node,
 )
-from lucario.db.models import Connector, ConnectorCredentialPair, Credential, HierarchyNode
+from lucario.db.models import (
+    Connector,
+    ConnectorCredentialPair,
+    Credential,
+    HierarchyNode,
+)
 from lucario.utils.threadpool_concurrency import ThreadSafeDict, ThreadSafeSet
 
 SOURCE = DocumentSource.GOOGLE_DRIVE

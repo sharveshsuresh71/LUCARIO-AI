@@ -374,7 +374,10 @@ class TestCacheTtlBoundaryCap:
     def test_far_expiry_keeps_the_default_ttl(
         self, mock_get_cache: MagicMock, _mock_seats: MagicMock
     ) -> None:
-        from ee.lucario.db.license import LICENSE_CACHE_TTL_SECONDS, update_license_cache
+        from ee.lucario.db.license import (
+            LICENSE_CACHE_TTL_SECONDS,
+            update_license_cache,
+        )
 
         payload = MagicMock(
             tenant_id="t1",

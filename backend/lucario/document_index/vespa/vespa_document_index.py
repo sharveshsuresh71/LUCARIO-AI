@@ -88,7 +88,9 @@ from lucario.document_index.vespa_constants import (
 from lucario.indexing.models import DocMetadataAwareIndexChunk
 from lucario.key_value_store.factory import get_shared_kv_store
 from lucario.kg.utils.formatting_utils import split_relationship_id
-from lucario.tools.tool_implementations.search.constants import KEYWORD_QUERY_HYBRID_ALPHA
+from lucario.tools.tool_implementations.search.constants import (
+    KEYWORD_QUERY_HYBRID_ALPHA,
+)
 from lucario.utils.batching import batch_generator
 from lucario.utils.logger import setup_logger
 from lucario.utils.retry_wrapper import retry_builder

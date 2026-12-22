@@ -6,7 +6,9 @@ import pytest
 from pydantic import ValidationError
 
 from lucario.federated_connectors.models import OAuthResult
-from lucario.federated_connectors.slack.federated_connector import SlackFederatedConnector
+from lucario.federated_connectors.slack.federated_connector import (
+    SlackFederatedConnector,
+)
 from lucario.federated_connectors.slack.models import SlackEntities
 
 # Constants for mock Slack OAuth response

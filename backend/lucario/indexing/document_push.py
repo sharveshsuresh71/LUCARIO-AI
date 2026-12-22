@@ -32,7 +32,10 @@ from lucario.configs.app_configs import (
     DOCUMENT_PUSH_ENDPOINT_URL,
     DOCUMENT_PUSH_TIMEOUT_SECONDS,
 )
-from lucario.utils.external_endpoint import ExternalEndpointConfig, post_json_to_endpoint
+from lucario.utils.external_endpoint import (
+    ExternalEndpointConfig,
+    post_json_to_endpoint,
+)
 from lucario.utils.logger import setup_logger
 from lucario.utils.url import SSRFException, validate_outbound_http_url
 

@@ -780,7 +780,9 @@ def validate_external_group_sync_fence(
 
     # OK, there's actually something for us to validate
     found = celery_find_task(
-        payload.celery_task_id, LucarioCeleryQueues.CONNECTOR_EXTERNAL_GROUP_SYNC, r_celery
+        payload.celery_task_id,
+        LucarioCeleryQueues.CONNECTOR_EXTERNAL_GROUP_SYNC,
+        r_celery,
     )
     if found:
         # the celery task exists in the redis queue

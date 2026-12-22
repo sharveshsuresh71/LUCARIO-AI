@@ -7,7 +7,12 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy.orm import Session
 
-from lucario.db.enums import POLICY_SEVERITY, EndpointPolicy, ExternalAppType, GatedAppKind
+from lucario.db.enums import (
+    POLICY_SEVERITY,
+    EndpointPolicy,
+    ExternalAppType,
+    GatedAppKind,
+)
 from lucario.db.gated_app import get_action_policies
 from lucario.db.models import ExternalApp
 from lucario.external_apps.matching.request import MatchContext, ProxiedRequest

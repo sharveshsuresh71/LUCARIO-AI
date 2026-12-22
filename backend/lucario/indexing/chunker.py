@@ -9,7 +9,11 @@ from lucario.configs.app_configs import (
     USE_CHUNK_SUMMARY,
     USE_DOCUMENT_SUMMARY,
 )
-from lucario.configs.constants import RETURN_SEPARATOR, SECTION_SEPARATOR, DocumentSource
+from lucario.configs.constants import (
+    RETURN_SEPARATOR,
+    SECTION_SEPARATOR,
+    DocumentSource,
+)
 from lucario.connectors.cross_connector_utils.miscellaneous_utils import (
     get_metadata_keys_to_ignore,
 )

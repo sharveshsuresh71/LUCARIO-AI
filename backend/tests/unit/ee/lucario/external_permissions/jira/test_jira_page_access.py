@@ -5,7 +5,10 @@ from unittest.mock import MagicMock
 from pytest import LogCaptureFixture
 
 from ee.lucario.external_permissions.jira.page_access import get_project_permissions
-from lucario.connectors.jira.utils import JIRA_CLOUD_API_VERSION, JIRA_SERVER_API_VERSION
+from lucario.connectors.jira.utils import (
+    JIRA_CLOUD_API_VERSION,
+    JIRA_SERVER_API_VERSION,
+)
 
 PROJECT_KEY = "PROJ"
 

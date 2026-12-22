@@ -9,7 +9,10 @@ from urllib.parse import urlparse
 from uuid import UUID
 
 from lucario.configs.app_configs import WEB_DOMAIN
-from lucario.server.features.build.sandbox.base import BUN_CACHE_DIR, BUN_IMAGE_CACHE_DIR
+from lucario.server.features.build.sandbox.base import (
+    BUN_CACHE_DIR,
+    BUN_IMAGE_CACHE_DIR,
+)
 
 _TEMPLATE_NEXT_CONFIG = (
     Path(__file__).parent / "image" / "templates" / "outputs" / "web" / "next.config.ts"

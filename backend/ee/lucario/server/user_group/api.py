@@ -52,7 +52,11 @@ from lucario.auth.scoped_permissions import (
 from lucario.background.celery.tasks.beat_schedule import BEAT_EXPIRES_DEFAULT
 from lucario.background.celery.versioned_apps.client import app as client_app
 from lucario.configs.app_configs import DISABLE_VECTOR_DB
-from lucario.configs.constants import PUBLIC_API_TAGS, LucarioCeleryPriority, LucarioCeleryTask
+from lucario.configs.constants import (
+    PUBLIC_API_TAGS,
+    LucarioCeleryPriority,
+    LucarioCeleryTask,
+)
 from lucario.db.document_set import (
     get_document_sets_by_ids,
     get_group_ids_for_document_sets,

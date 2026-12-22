@@ -8,7 +8,10 @@ from redis import Redis
 
 from lucario.background.celery.configs.base import CELERY_SEPARATOR
 from lucario.configs.app_configs import REDIS_HEALTH_CHECK_INTERVAL
-from lucario.configs.constants import REDIS_SOCKET_KEEPALIVE_OPTIONS, LucarioCeleryPriority
+from lucario.configs.constants import (
+    REDIS_SOCKET_KEEPALIVE_OPTIONS,
+    LucarioCeleryPriority,
+)
 
 _broker_client: Redis | None = None
 _broker_url: str | None = None

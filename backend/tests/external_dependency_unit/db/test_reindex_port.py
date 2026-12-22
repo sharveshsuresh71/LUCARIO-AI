@@ -30,7 +30,10 @@ from sqlalchemy.orm import Session
 from lucario.background.celery.tasks.beat_schedule import BEAT_EXPIRES_DEFAULT
 from lucario.background.celery.tasks.docprocessing.utils import should_index
 from lucario.background.celery.tasks.port import tasks as port_task
-from lucario.background.celery.tasks.port.tasks import run_check_for_port, run_port_attempt
+from lucario.background.celery.tasks.port.tasks import (
+    run_check_for_port,
+    run_port_attempt,
+)
 from lucario.background.celery.tasks.shared.tasks import (
     _clear_port_orphan_candidate_for_live_doc,
 )
@@ -42,7 +45,9 @@ from lucario.configs.app_configs import (
 from lucario.configs.constants import LucarioCeleryQueues, LucarioCeleryTask
 from lucario.context.search.models import SavedSearchSettings
 from lucario.db import port_attempt as port_attempt_db
-from lucario.db.connector_credential_pair import get_last_successful_attempt_poll_range_end
+from lucario.db.connector_credential_pair import (
+    get_last_successful_attempt_poll_range_end,
+)
 from lucario.db.document import (
     document_has_indexable_cc_pair,
     filter_existing_cc_pair_document_ids,
@@ -99,7 +104,10 @@ from lucario.db.port_orphan_candidate import (
     port_target_settings_id,
     record_port_orphan_candidates,
 )
-from lucario.db.search_settings import create_search_settings, get_current_search_settings
+from lucario.db.search_settings import (
+    create_search_settings,
+    get_current_search_settings,
+)
 from lucario.db.swap_index import _port_swap_ready
 from lucario.document_index.opensearch import port_copy
 from lucario.document_index.opensearch.port_copy import copy_present_chunks_to_future

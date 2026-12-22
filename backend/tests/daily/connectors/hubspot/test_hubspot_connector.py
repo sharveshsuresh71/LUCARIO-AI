@@ -4,7 +4,10 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from lucario.connectors.hubspot.connector import AVAILABLE_OBJECT_TYPES, HubSpotConnector
+from lucario.connectors.hubspot.connector import (
+    AVAILABLE_OBJECT_TYPES,
+    HubSpotConnector,
+)
 from lucario.connectors.models import (
     ConnectorMissingCredentialError,
     Document,

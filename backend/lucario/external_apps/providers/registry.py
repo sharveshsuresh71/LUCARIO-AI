@@ -9,7 +9,10 @@ from lucario.external_apps.models import (
     OrgCredentialFieldDescriptor,
 )
 from lucario.external_apps.providers.actions import EndpointSpec
-from lucario.external_apps.providers.base import ExternalAppProvider, LucarioManagedExtApp
+from lucario.external_apps.providers.base import (
+    ExternalAppProvider,
+    LucarioManagedExtApp,
+)
 from lucario.external_apps.providers.github import GitHubProvider
 from lucario.external_apps.providers.gmail import GmailProvider
 from lucario.external_apps.providers.google_calendar import GoogleCalendarProvider

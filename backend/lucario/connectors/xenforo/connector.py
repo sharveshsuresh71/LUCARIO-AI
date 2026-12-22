@@ -21,7 +21,12 @@ from bs4 import BeautifulSoup, Tag
 
 from lucario.configs.constants import DocumentSource
 from lucario.connectors.interfaces import GenerateDocumentsOutput, LoadConnector
-from lucario.connectors.models import BasicExpertInfo, Document, HierarchyNode, TextSection
+from lucario.connectors.models import (
+    BasicExpertInfo,
+    Document,
+    HierarchyNode,
+    TextSection,
+)
 from lucario.utils.datetime import datetime_to_utc
 from lucario.utils.logger import setup_logger
 

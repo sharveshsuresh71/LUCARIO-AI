@@ -10,10 +10,17 @@ from sqlalchemy.orm import Session, aliased, joinedload, selectinload
 from sqlalchemy.sql.elements import ColumnElement
 
 from lucario.auth.permissions import get_effective_permissions
-from lucario.configs.constants import DEFAULT_CC_PAIR_ID, DocumentSource, NotificationType
+from lucario.configs.constants import (
+    DEFAULT_CC_PAIR_ID,
+    DocumentSource,
+    NotificationType,
+)
 from lucario.db.connector import fetch_connector_by_id
 from lucario.db.connector_alerts import clear_connector_alerts__no_commit
-from lucario.db.credentials import fetch_credential_by_id, fetch_credential_by_id_for_user
+from lucario.db.credentials import (
+    fetch_credential_by_id,
+    fetch_credential_by_id_for_user,
+)
 from lucario.db.engine.sql_engine import get_session_with_current_tenant
 from lucario.db.enums import (
     AccessType,

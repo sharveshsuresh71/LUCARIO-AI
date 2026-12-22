@@ -42,7 +42,9 @@ def _sent_kwargs(llm: LitellmLLM, effort: ReasoningEffort) -> dict[str, Any]:
         calls.append(kwargs)
         return _SENTINEL
 
-    with patch("lucario.llm.litellm_singleton.litellm.completion", side_effect=completion):
+    with patch(
+        "lucario.llm.litellm_singleton.litellm.completion", side_effect=completion
+    ):
         llm._completion(
             prompt=[UserMessage(content="hello")],
             tools=None,

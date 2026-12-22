@@ -1,7 +1,9 @@
 from collections.abc import Generator
 
 from ee.lucario.db.external_perm import ExternalUserGroup
-from ee.lucario.external_permissions.canvas.access import build_course_permission_context
+from ee.lucario.external_permissions.canvas.access import (
+    build_course_permission_context,
+)
 from ee.lucario.external_permissions.utils import credential_json
 from lucario.connectors.canvas.connector import (
     CanvasConnector,

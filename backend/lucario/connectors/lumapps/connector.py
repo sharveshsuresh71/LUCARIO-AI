@@ -15,7 +15,7 @@ from lucario.connectors.interfaces import (
     SecondsSinceUnixEpoch,
     SlimConnector,
 )
-from lucario.connectors.lumapps.client import LumAppsClientError, LucarioLumApps
+from lucario.connectors.lumapps.client import LucarioLumApps, LumAppsClientError
 from lucario.connectors.lumapps.models import LumAppsCheckpoint
 from lucario.connectors.lumapps.utils import (
     extract_body_text,

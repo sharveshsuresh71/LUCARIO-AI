@@ -20,7 +20,10 @@ from lucario.configs.app_configs import (
     REDIS_SSL_KEYFILE,
     USE_REDIS_IAM_AUTH,
 )
-from lucario.configs.constants import REDIS_SOCKET_KEEPALIVE_OPTIONS, LucarioCeleryPriority
+from lucario.configs.constants import (
+    REDIS_SOCKET_KEEPALIVE_OPTIONS,
+    LucarioCeleryPriority,
+)
 
 CELERY_SEPARATOR = ":"
 

@@ -857,7 +857,9 @@ class DockerSandboxManager(SandboxManager):
             if SANDBOX_PROXY_HOST:
                 plugins.append(_OPENCODE_SESSION_TAG_PLUGIN_PATH)
             container_onyx_pat = (
-                SANDBOX_PROXY_INJECTED_PLACEHOLDER if SANDBOX_PROXY_HOST else lucario_pat
+                SANDBOX_PROXY_INJECTED_PLACEHOLDER
+                if SANDBOX_PROXY_HOST
+                else lucario_pat
             )
             opencode_config = build_opencode_base_config(
                 disabled_tools=get_opencode_disabled_tools(),

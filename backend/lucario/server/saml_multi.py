@@ -11,7 +11,12 @@ from sqlalchemy.orm import Session
 
 from lucario.auth.login_claims_capture import capture_saml_login_claims
 from lucario.auth.sso_web_error import redirect_sso_errors_to_web
-from lucario.auth.users import UserManager, auth_backend, fastapi_users, get_user_manager
+from lucario.auth.users import (
+    UserManager,
+    auth_backend,
+    fastapi_users,
+    get_user_manager,
+)
 from lucario.configs.app_configs import REQUIRE_EMAIL_VERIFICATION, WEB_DOMAIN
 from lucario.db.engine.sql_engine import get_session
 from lucario.db.enums import SSOProviderType

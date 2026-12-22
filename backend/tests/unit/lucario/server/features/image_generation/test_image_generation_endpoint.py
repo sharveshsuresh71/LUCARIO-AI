@@ -23,7 +23,9 @@ from lucario.server.features.image_generation.api import (
 _HELPER = (
     "lucario.server.features.image_generation.api.generate_images_with_default_config"
 )
-_ENSURE = "lucario.server.features.image_generation.api.ensure_image_generation_configured"
+_ENSURE = (
+    "lucario.server.features.image_generation.api.ensure_image_generation_configured"
+)
 _KEEPALIVE = "lucario.server.features.image_generation.api._KEEPALIVE_INTERVAL_S"
 _MAX_DURATION = "lucario.server.features.image_generation.api._MAX_STREAM_DURATION_S"
 

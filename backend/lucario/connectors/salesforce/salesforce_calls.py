@@ -16,7 +16,9 @@ from simple_salesforce.exceptions import (
 )
 from simple_salesforce.format import format_soql
 
-from lucario.connectors.cross_connector_utils.rate_limit_wrapper import rate_limit_builder
+from lucario.connectors.cross_connector_utils.rate_limit_wrapper import (
+    rate_limit_builder,
+)
 from lucario.connectors.interfaces import SecondsSinceUnixEpoch
 from lucario.connectors.salesforce.utils import MODIFIED_FIELD, validate_sf_identifier
 from lucario.utils.logger import setup_logger

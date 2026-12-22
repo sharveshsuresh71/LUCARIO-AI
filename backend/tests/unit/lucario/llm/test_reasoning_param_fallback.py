@@ -30,7 +30,9 @@ def _bad_request(message: str = "effort not supported") -> BadRequestError:
 def _run(
     llm: LitellmLLM, completion: Any, effort: ReasoningEffort, stream: bool = False
 ) -> Any:
-    with patch("lucario.llm.litellm_singleton.litellm.completion", side_effect=completion):
+    with patch(
+        "lucario.llm.litellm_singleton.litellm.completion", side_effect=completion
+    ):
         return llm._completion(
             prompt=[UserMessage(content="hello")],
             tools=None,

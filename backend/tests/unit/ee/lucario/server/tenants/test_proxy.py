@@ -53,7 +53,9 @@ class TestLicenseEnforcementCheck:
 
     def test_raises_when_disabled(self) -> None:
         """Test that 501 is raised when LICENSE_ENFORCEMENT_ENABLED=False."""
-        with patch("ee.lucario.server.tenants.proxy.LICENSE_ENFORCEMENT_ENABLED", False):
+        with patch(
+            "ee.lucario.server.tenants.proxy.LICENSE_ENFORCEMENT_ENABLED", False
+        ):
             with pytest.raises(HTTPException) as exc_info:
                 _check_license_enforcement_enabled()
 
@@ -184,7 +186,9 @@ class TestVerifyLicenseAuth:
 
     def test_raises_501_when_enforcement_disabled(self) -> None:
         """Test that 501 is raised when LICENSE_ENFORCEMENT_ENABLED=False."""
-        with patch("ee.lucario.server.tenants.proxy.LICENSE_ENFORCEMENT_ENABLED", False):
+        with patch(
+            "ee.lucario.server.tenants.proxy.LICENSE_ENFORCEMENT_ENABLED", False
+        ):
             with pytest.raises(HTTPException) as exc_info:
                 verify_license_auth("any_license", allow_expired=False)
 
@@ -302,7 +306,9 @@ class TestGetOptionalLicensePayload:
     @pytest.mark.asyncio
     async def test_raises_501_when_enforcement_disabled(self) -> None:
         """Test that 501 is raised when LICENSE_ENFORCEMENT_ENABLED=False."""
-        with patch("ee.lucario.server.tenants.proxy.LICENSE_ENFORCEMENT_ENABLED", False):
+        with patch(
+            "ee.lucario.server.tenants.proxy.LICENSE_ENFORCEMENT_ENABLED", False
+        ):
             with pytest.raises(HTTPException) as exc_info:
                 await get_optional_license_payload(None)
 

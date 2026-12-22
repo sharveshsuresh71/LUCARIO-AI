@@ -12,7 +12,9 @@ from lucario.configs.app_configs import (
     VESPA_REQUEST_TIMEOUT,
 )
 from lucario.connectors.connector_runner import CheckpointOutputWrapper
-from lucario.connectors.cross_connector_utils.rate_limit_wrapper import rate_limit_builder
+from lucario.connectors.cross_connector_utils.rate_limit_wrapper import (
+    rate_limit_builder,
+)
 from lucario.connectors.interfaces import (
     BaseConnector,
     CheckpointedConnector,

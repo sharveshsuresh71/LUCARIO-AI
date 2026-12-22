@@ -11,7 +11,9 @@ from lucario.connectors.cross_connector_utils.miscellaneous_utils import (
     process_in_batches,
     time_str_to_utc,
 )
-from lucario.connectors.cross_connector_utils.rate_limit_wrapper import rate_limit_builder
+from lucario.connectors.cross_connector_utils.rate_limit_wrapper import (
+    rate_limit_builder,
+)
 from lucario.connectors.interfaces import (
     GenerateDocumentsOutput,
     PollConnector,

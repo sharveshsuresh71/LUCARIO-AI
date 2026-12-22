@@ -7,7 +7,7 @@ from unittest.mock import MagicMock
 import pytest
 import requests
 
-from lucario.connectors.lumapps.client import LumAppsClientError, LucarioLumApps
+from lucario.connectors.lumapps.client import LucarioLumApps, LumAppsClientError
 
 
 def _client_with_token() -> tuple[LucarioLumApps, MagicMock]:

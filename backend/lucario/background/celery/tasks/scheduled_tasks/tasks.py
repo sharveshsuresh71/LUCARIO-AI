@@ -34,7 +34,11 @@ from uuid import UUID
 from celery import Task, shared_task
 
 from lucario.background.celery.apps.app_base import task_logger
-from lucario.configs.constants import LucarioCeleryPriority, LucarioCeleryQueues, LucarioCeleryTask
+from lucario.configs.constants import (
+    LucarioCeleryPriority,
+    LucarioCeleryQueues,
+    LucarioCeleryTask,
+)
 from lucario.db.engine.sql_engine import get_session_with_current_tenant
 from lucario.db.enums import (
     ScheduledTaskErrorClass,

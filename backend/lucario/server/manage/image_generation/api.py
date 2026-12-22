@@ -18,7 +18,10 @@ from lucario.db.models import ModelConfiguration, User
 from lucario.error_handling.error_codes import LucarioErrorCode
 from lucario.error_handling.exceptions import LucarioError
 from lucario.image_gen.exceptions import ImageProviderCredentialsError
-from lucario.image_gen.factory import get_image_generation_provider, validate_credentials
+from lucario.image_gen.factory import (
+    get_image_generation_provider,
+    validate_credentials,
+)
 from lucario.image_gen.interfaces import ImageGenerationProviderCredentials
 from lucario.llm.model_capabilities import get_max_input_tokens
 from lucario.llm.utils import collect_credential_values, litellm_exception_to_safe_error

@@ -7,7 +7,10 @@ from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
 from lucario.chat.citation_utils import extract_citation_order_from_text
-from lucario.coding_agent.mock_tools import CODING_AGENT_QUERY_KEY, CODING_AGENT_REPO_KEY
+from lucario.coding_agent.mock_tools import (
+    CODING_AGENT_QUERY_KEY,
+    CODING_AGENT_REPO_KEY,
+)
 from lucario.configs.constants import MessageType
 from lucario.context.search.models import SavedSearchDoc, SearchDoc
 from lucario.db.chat import (
@@ -59,7 +62,9 @@ from lucario.server.query_and_chat.streaming_models import (
 from lucario.tools.tool_implementations.coding_agent.coding_agent_tool import (
     CodingAgentTool,
 )
-from lucario.tools.tool_implementations.file_reader.file_reader_tool import FileReaderTool
+from lucario.tools.tool_implementations.file_reader.file_reader_tool import (
+    FileReaderTool,
+)
 from lucario.tools.tool_implementations.images.image_generation_tool import (
     ImageGenerationTool,
 )

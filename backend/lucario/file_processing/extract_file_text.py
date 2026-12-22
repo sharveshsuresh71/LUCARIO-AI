@@ -37,7 +37,10 @@ from lucario.file_processing.unstructured import (
     unstructured_to_text,
 )
 from lucario.utils.logger import setup_logger
-from lucario.utils.process_isolation import IsolatedProcessError, run_in_isolated_process
+from lucario.utils.process_isolation import (
+    IsolatedProcessError,
+    run_in_isolated_process,
+)
 
 if TYPE_CHECKING:
     from markitdown import MarkItDown

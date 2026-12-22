@@ -13,7 +13,11 @@ from sqlalchemy.orm import Session
 
 from lucario.configs.constants import DocumentSource
 from lucario.connectors.models import InputType
-from lucario.db.enums import AccessType, ConnectorCredentialPairStatus, HierarchyNodeType
+from lucario.db.enums import (
+    AccessType,
+    ConnectorCredentialPairStatus,
+    HierarchyNodeType,
+)
 from lucario.db.models import (
     Connector,
     ConnectorCredentialPair,

@@ -9,7 +9,11 @@ from uuid import uuid4
 
 from lucario.access.models import DocumentAccess
 from lucario.connectors.models import Document, DocumentSource, TextSection
-from lucario.indexing.models import ChunkEmbedding, DocMetadataAwareIndexChunk, IndexChunk
+from lucario.indexing.models import (
+    ChunkEmbedding,
+    DocMetadataAwareIndexChunk,
+    IndexChunk,
+)
 
 
 def _make_index_chunk(

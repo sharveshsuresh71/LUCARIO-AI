@@ -24,7 +24,10 @@ from pydantic import ValidationError
 from redis.exceptions import RedisError
 
 from ee.lucario.server.tenants.billing import fetch_billing_information
-from ee.lucario.server.tenants.models import BillingInformation, SubscriptionStatusResponse
+from ee.lucario.server.tenants.models import (
+    BillingInformation,
+    SubscriptionStatusResponse,
+)
 from lucario.configs.app_configs import BILLING_CACHE_TTL_SECONDS
 from lucario.redis.redis_pool import get_shared_redis_client
 from lucario.utils.logger import setup_logger

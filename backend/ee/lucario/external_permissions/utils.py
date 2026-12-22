@@ -9,7 +9,10 @@ from lucario.access.models import (
     NodeExternalAccess,
 )
 from lucario.configs.constants import DocumentSource
-from lucario.connectors.interfaces import SecondsSinceUnixEpoch, SlimConnectorWithPermSync
+from lucario.connectors.interfaces import (
+    SecondsSinceUnixEpoch,
+    SlimConnectorWithPermSync,
+)
 from lucario.connectors.models import HierarchyNode
 from lucario.db.models import ConnectorCredentialPair
 from lucario.indexing.indexing_heartbeat import IndexingHeartbeatInterface

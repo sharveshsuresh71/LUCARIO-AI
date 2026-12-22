@@ -1850,4 +1850,3 @@ class SessionManager:
             self._db_session.commit()
 
         return deleted
-

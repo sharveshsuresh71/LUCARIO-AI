@@ -1,7 +1,9 @@
 from fastapi import APIRouter, Depends
 
 from ee.lucario.server.tenants.models import TenantByDomainResponse
-from ee.lucario.server.tenants.provisioning import get_tenant_by_domain_from_control_plane
+from ee.lucario.server.tenants.provisioning import (
+    get_tenant_by_domain_from_control_plane,
+)
 from lucario.auth.permissions import require_permission
 from lucario.auth.users import User
 from lucario.db.enums import Permission

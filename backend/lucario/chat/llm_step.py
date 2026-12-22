@@ -44,13 +44,19 @@ from lucario.llm.models import (
 )
 from lucario.llm.prompt_cache.processor import process_with_prompt_cache
 from lucario.llm.request_context import get_llm_request_params
-from lucario.llm.utils import model_needs_formatting_reenabled, model_supports_image_input
+from lucario.llm.utils import (
+    model_needs_formatting_reenabled,
+    model_supports_image_input,
+)
 from lucario.prompts.chat_prompts import (
     CODE_BLOCK_MARKDOWN,
     IMAGE_DROP_REMINDER,
     NON_VISION_IMAGE_MARKER,
 )
-from lucario.prompts.constants import SYSTEM_REMINDER_TAG_CLOSE, SYSTEM_REMINDER_TAG_OPEN
+from lucario.prompts.constants import (
+    SYSTEM_REMINDER_TAG_CLOSE,
+    SYSTEM_REMINDER_TAG_OPEN,
+)
 from lucario.server.query_and_chat.placement import Placement
 from lucario.server.query_and_chat.streaming_models import (
     AgentResponseDelta,

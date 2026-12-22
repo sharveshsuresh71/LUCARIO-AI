@@ -2,7 +2,11 @@ from abc import ABC, abstractmethod
 from typing import Any, Dict
 
 from lucario.context.search.models import ChunkIndexRequest, InferenceChunk
-from lucario.federated_connectors.models import CredentialField, EntityField, OAuthResult
+from lucario.federated_connectors.models import (
+    CredentialField,
+    EntityField,
+    OAuthResult,
+)
 from lucario.onyxbot.slack.models import SlackContext
 
 

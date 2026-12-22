@@ -20,7 +20,9 @@ from lucario.background.celery.tasks.docprocessing.heartbeat import (
     start_heartbeat,
     stop_heartbeat,
 )
-from lucario.background.celery.tasks.docprocessing.tasks import ConnectorIndexingLogBuilder
+from lucario.background.celery.tasks.docprocessing.tasks import (
+    ConnectorIndexingLogBuilder,
+)
 from lucario.background.celery.tasks.docprocessing.utils import IndexingCallback
 from lucario.background.celery.tasks.models import (
     DocProcessingContext,
@@ -51,7 +53,9 @@ from lucario.db.index_attempt import (
 )
 from lucario.db.indexing_coordination import IndexingCoordination
 from lucario.redis.redis_connector import RedisConnector
-from lucario.server.metrics.connector_health_metrics import on_index_attempt_status_change
+from lucario.server.metrics.connector_health_metrics import (
+    on_index_attempt_status_change,
+)
 from lucario.utils.logger import setup_logger
 from lucario.utils.os_reaper import reap_children_before_exit
 from lucario.utils.variable_functionality import global_version

@@ -7,7 +7,9 @@ import requests
 from fastapi import HTTPException
 
 import lucario.tools.tool_implementations.web_search.clients.brave_client as brave_module
-from lucario.tools.tool_implementations.web_search.clients.brave_client import BraveClient
+from lucario.tools.tool_implementations.web_search.clients.brave_client import (
+    BraveClient,
+)
 
 
 class DummyResponse:

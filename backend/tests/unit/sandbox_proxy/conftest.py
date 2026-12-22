@@ -23,7 +23,10 @@ from lucario.external_apps.matching.engine import (
     MatchedAction,
 )
 from lucario.sandbox_proxy.addons.gate import _IdentityResolver
-from lucario.sandbox_proxy.credential_injection import CredentialResolver, InjectionContext
+from lucario.sandbox_proxy.credential_injection import (
+    CredentialResolver,
+    InjectionContext,
+)
 from lucario.sandbox_proxy.identity import (
     ResolvedSandbox,
     SandboxIdentity,

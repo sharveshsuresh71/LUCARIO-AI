@@ -27,7 +27,7 @@ from sqlalchemy.exc import ProgrammingError
 from sqlalchemy.orm import Session
 
 from lucario.configs.app_configs import DEV_MODE, POD_NAME, POD_NAMESPACE
-from lucario.configs.constants import MessageType, LucarioRedisLocks
+from lucario.configs.constants import LucarioRedisLocks, MessageType
 from lucario.configs.onyxbot_configs import NOTIFY_SLACKBOT_NO_ANSWER
 from lucario.connectors.slack.utils import expert_info_from_slack_id
 from lucario.db.engine.sql_engine import (

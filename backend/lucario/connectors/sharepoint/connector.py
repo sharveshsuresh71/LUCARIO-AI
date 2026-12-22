@@ -74,7 +74,10 @@ from lucario.connectors.sharepoint.connector_utils import (
     get_sharepoint_hierarchy_node_external_access,
 )
 from lucario.db.enums import HierarchyNodeType
-from lucario.file_processing.extract_file_text import extract_text_and_images, get_file_ext
+from lucario.file_processing.extract_file_text import (
+    extract_text_and_images,
+    get_file_ext,
+)
 from lucario.file_processing.file_types import LucarioFileExtensions, LucarioMimeTypes
 from lucario.file_processing.image_utils import (
     make_image_callback,

@@ -147,7 +147,9 @@ class TestExternalStorageFileStore:
     def test_s3_key_generation_custom_prefix(self) -> None:
         """Test S3 key generation with custom prefix"""
         with (
-            patch("lucario.file_store.file_store.S3_FILE_STORE_PREFIX", "custom-prefix"),
+            patch(
+                "lucario.file_store.file_store.S3_FILE_STORE_PREFIX", "custom-prefix"
+            ),
             patch(
                 "lucario.file_store.file_store.get_current_tenant_id",
                 return_value="test-tenant",
@@ -211,7 +213,9 @@ class TestExternalStorageFileStore:
             ),
             patch("lucario.file_store.file_store.S3_FILE_STORE_PREFIX", "onyx-files"),
             patch("lucario.file_store.file_store.S3_AWS_ACCESS_KEY_ID", "test-key"),
-            patch("lucario.file_store.file_store.S3_AWS_SECRET_ACCESS_KEY", "test-secret"),
+            patch(
+                "lucario.file_store.file_store.S3_AWS_SECRET_ACCESS_KEY", "test-secret"
+            ),
         ):
             # Mock the database operation to avoid SQLAlchemy issues
             with patch("lucario.db.file_record.upsert_filerecord") as mock_upsert:

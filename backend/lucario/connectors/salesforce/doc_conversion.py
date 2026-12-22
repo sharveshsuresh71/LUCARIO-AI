@@ -3,7 +3,12 @@ from typing import Any, cast
 
 from lucario.configs.constants import DocumentSource
 from lucario.connectors.cross_connector_utils.miscellaneous_utils import time_str_to_utc
-from lucario.connectors.models import BasicExpertInfo, Document, ImageSection, TextSection
+from lucario.connectors.models import (
+    BasicExpertInfo,
+    Document,
+    ImageSection,
+    TextSection,
+)
 from lucario.connectors.salesforce.onyx_salesforce import LucarioSalesforce
 from lucario.connectors.salesforce.sqlite_functions import LucarioSalesforceSQLite
 from lucario.connectors.salesforce.utils import (

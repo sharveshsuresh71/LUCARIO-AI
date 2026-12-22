@@ -313,7 +313,9 @@ class LucarioTokenStorage(TokenStorage):
             self.connection_config_id, db_session, for_update=for_update
         )
         if config is None:
-            raise LucarioError(LucarioErrorCode.NOT_FOUND, "Connection config not found")
+            raise LucarioError(
+                LucarioErrorCode.NOT_FOUND, "Connection config not found"
+            )
         return config
 
     async def get_tokens(self) -> OAuthToken | None:
@@ -934,7 +936,9 @@ class LucarioOAuthClientProvider(OAuthClientProvider):
             # revoked (RFC 6749) — discard the dead grant so the connection
             # reads as unauthenticated instead of retrying forever.
             storage = self.context.storage
-            if oauth_error == "invalid_grant" and isinstance(storage, LucarioTokenStorage):
+            if oauth_error == "invalid_grant" and isinstance(
+                storage, LucarioTokenStorage
+            ):
                 if await storage.discard_persisted_tokens(self.redeemed_refresh_token):
                     logger.warning("mcp_oauth.tokens_discarded", extra=response_fields)
                 else:

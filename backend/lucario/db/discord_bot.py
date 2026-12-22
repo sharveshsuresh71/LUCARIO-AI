@@ -6,7 +6,11 @@ from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, joinedload
 
-from lucario.auth.api_key import build_displayable_api_key, generate_api_key, hash_api_key
+from lucario.auth.api_key import (
+    build_displayable_api_key,
+    generate_api_key,
+    hash_api_key,
+)
 from lucario.configs.constants import DISCORD_SERVICE_API_KEY_NAME
 from lucario.db.api_key import insert_api_key
 from lucario.db.models import (

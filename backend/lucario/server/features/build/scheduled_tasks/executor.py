@@ -43,7 +43,11 @@ from uuid import UUID
 
 from lucario.configs.constants import MessageType, NotificationType
 from lucario.db.engine.sql_engine import get_session_with_current_tenant
-from lucario.db.enums import ScheduledTaskErrorClass, ScheduledTaskRunStatus, SessionOrigin
+from lucario.db.enums import (
+    ScheduledTaskErrorClass,
+    ScheduledTaskRunStatus,
+    SessionOrigin,
+)
 from lucario.db.notification import create_notification
 from lucario.db.scheduled_task import get_run, mark_run_status
 from lucario.server.features.build.db.build_session import (

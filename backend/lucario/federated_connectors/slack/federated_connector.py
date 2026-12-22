@@ -11,7 +11,11 @@ from lucario.context.search.federated.slack_search import slack_retrieval
 from lucario.context.search.models import ChunkIndexRequest, InferenceChunk
 from lucario.db.engine.sql_engine import get_session_with_current_tenant
 from lucario.federated_connectors.interfaces import FederatedConnector
-from lucario.federated_connectors.models import CredentialField, EntityField, OAuthResult
+from lucario.federated_connectors.models import (
+    CredentialField,
+    EntityField,
+    OAuthResult,
+)
 from lucario.federated_connectors.slack.models import SlackCredentials, SlackEntities
 from lucario.onyxbot.slack.models import SlackContext
 from lucario.utils.logger import setup_logger

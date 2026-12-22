@@ -6,14 +6,21 @@ from typing import List, Optional
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from ee.lucario.db.standard_answer import create_initial_default_standard_answer_category
+from ee.lucario.db.standard_answer import (
+    create_initial_default_standard_answer_category,
+)
 from ee.lucario.server.enterprise_settings.models import (
     AnalyticsScriptUpload,
     EnterpriseSettings,
     NavigationItem,
 )
-from ee.lucario.server.enterprise_settings.store import store_analytics_script, upload_logo
-from ee.lucario.server.enterprise_settings.store import store_settings as store_ee_settings
+from ee.lucario.server.enterprise_settings.store import (
+    store_analytics_script,
+    upload_logo,
+)
+from ee.lucario.server.enterprise_settings.store import (
+    store_settings as store_ee_settings,
+)
 from lucario.db.engine.sql_engine import get_session_with_current_tenant
 from lucario.db.llm import (
     fetch_existing_llm_provider_by_name_and_type,

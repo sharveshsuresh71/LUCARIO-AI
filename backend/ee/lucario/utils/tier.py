@@ -22,8 +22,14 @@ from ee.lucario.configs.app_configs import LICENSE_ENFORCEMENT_ENABLED
 from ee.lucario.db.license import get_cached_license_metadata, refresh_license_cache
 from ee.lucario.server.license.models import CustomerTier
 from ee.lucario.server.tenants.billing import fetch_billing_information
-from ee.lucario.server.tenants.models import BillingInformation, SubscriptionStatusResponse
-from ee.lucario.server.tenants.tier_management import get_cached_tier, update_tenant_tier
+from ee.lucario.server.tenants.models import (
+    BillingInformation,
+    SubscriptionStatusResponse,
+)
+from ee.lucario.server.tenants.tier_management import (
+    get_cached_tier,
+    update_tenant_tier,
+)
 from lucario.db.engine.sql_engine import get_session_with_current_tenant
 from lucario.db.enums import AccessType
 from lucario.error_handling.error_codes import LucarioErrorCode

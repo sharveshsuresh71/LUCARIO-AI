@@ -11,7 +11,10 @@ from sqlalchemy import update
 from sqlalchemy.orm import Session
 
 import ee.lucario.background.celery.tasks.ttl_management.tasks as ttl_tasks
-from lucario.configs.constants import CELERY_CHAT_TTL_DELETE_TASK_EXPIRES, LucarioRedisLocks
+from lucario.configs.constants import (
+    CELERY_CHAT_TTL_DELETE_TASK_EXPIRES,
+    LucarioRedisLocks,
+)
 from lucario.db.chat import delete_chat_session, get_chat_sessions_older_than
 from lucario.db.engine.sql_engine import get_session_with_current_tenant
 from lucario.db.models import ChatMessage, ChatSession

@@ -23,7 +23,11 @@ from sqlalchemy.orm import Session
 
 from lucario.auth.permissions import require_permission
 from lucario.background.celery.versioned_apps.client import app as celery_app
-from lucario.configs.constants import LucarioCeleryPriority, LucarioCeleryQueues, LucarioCeleryTask
+from lucario.configs.constants import (
+    LucarioCeleryPriority,
+    LucarioCeleryQueues,
+    LucarioCeleryTask,
+)
 from lucario.db.engine.sql_engine import get_session
 from lucario.db.enums import (
     Permission,

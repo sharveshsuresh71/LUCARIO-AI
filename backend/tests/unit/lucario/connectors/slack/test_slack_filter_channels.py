@@ -7,7 +7,10 @@ from typing import Any, cast
 import pytest
 
 from lucario.connectors.exceptions import ConnectorValidationError
-from lucario.connectors.slack.connector import _validate_channel_regexes, filter_channels
+from lucario.connectors.slack.connector import (
+    _validate_channel_regexes,
+    filter_channels,
+)
 from lucario.connectors.slack.models import ChannelType
 
 

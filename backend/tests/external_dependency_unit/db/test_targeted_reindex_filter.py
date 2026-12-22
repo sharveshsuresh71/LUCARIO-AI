@@ -11,7 +11,9 @@ from collections.abc import Generator
 import pytest
 from sqlalchemy.orm import Session
 
-from lucario.db.connector_credential_pair import get_last_successful_attempt_poll_range_end
+from lucario.db.connector_credential_pair import (
+    get_last_successful_attempt_poll_range_end,
+)
 from lucario.db.enums import IndexingStatus
 from lucario.db.index_attempt import (
     cancel_indexing_attempts_for_ccpair,

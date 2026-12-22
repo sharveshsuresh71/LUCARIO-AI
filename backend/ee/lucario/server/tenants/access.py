@@ -3,7 +3,11 @@ from datetime import datetime, timedelta, timezone
 import jwt
 from fastapi import HTTPException, Request
 
-from lucario.configs.app_configs import DATA_PLANE_SECRET, EXPECTED_API_KEY, JWT_ALGORITHM
+from lucario.configs.app_configs import (
+    DATA_PLANE_SECRET,
+    EXPECTED_API_KEY,
+    JWT_ALGORITHM,
+)
 from lucario.utils.logger import setup_logger
 
 logger = setup_logger()

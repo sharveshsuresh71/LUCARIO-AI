@@ -59,7 +59,9 @@ from lucario.document_index.interfaces_new import (
     DocumentInsertionRecord,
     IndexingMetadata,
 )
-from lucario.file_processing.image_summarization import summarize_image_with_error_handling
+from lucario.file_processing.image_summarization import (
+    summarize_image_with_error_handling,
+)
 from lucario.file_store.file_store import get_default_file_store
 from lucario.file_store.staging import promote_staged_file
 from lucario.hooks.executor import HookSkipped, HookSoftFailed, execute_hook
@@ -77,7 +79,10 @@ from lucario.indexing.document_push import (
     get_document_push_config,
     push_document_via_config,
 )
-from lucario.indexing.embedder import IndexingEmbedder, embed_chunks_with_failure_handling
+from lucario.indexing.embedder import (
+    IndexingEmbedder,
+    embed_chunks_with_failure_handling,
+)
 from lucario.indexing.models import (
     DocAwareChunk,
     DocMetadataAwareIndexChunk,

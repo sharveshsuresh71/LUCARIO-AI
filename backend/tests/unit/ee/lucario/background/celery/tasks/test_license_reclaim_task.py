@@ -10,7 +10,9 @@ import pytest
 import requests
 
 from ee.lucario.background.celery.tasks.beat_schedule import ee_tasks_to_schedule
-from ee.lucario.background.celery.tasks.license_reclaim.tasks import reclaim_license_task
+from ee.lucario.background.celery.tasks.license_reclaim.tasks import (
+    reclaim_license_task,
+)
 from ee.lucario.server.license.models import LicenseSource
 from ee.lucario.utils.license import LicenseRejectedError, StoredLicense
 from lucario.configs.constants import LucarioCeleryTask

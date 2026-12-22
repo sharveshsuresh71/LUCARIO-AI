@@ -12,7 +12,10 @@ from typing import Any
 import pytest
 
 from lucario.server.security import store
-from lucario.server.security.models import SecuritySettingsOverrides, SSRFProtectionLevel
+from lucario.server.security.models import (
+    SecuritySettingsOverrides,
+    SSRFProtectionLevel,
+)
 
 
 def _set_env(

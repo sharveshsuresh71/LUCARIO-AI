@@ -13,9 +13,15 @@ from lucario.configs.constants import MessageType, SearchFeedbackType
 from lucario.configs.onyxbot_configs import ONYX_BOT_FOLLOWUP_EMOJI
 from lucario.connectors.slack.utils import expert_info_from_slack_id
 from lucario.context.search.models import SavedSearchDoc, SearchDoc
-from lucario.db.chat import get_chat_message, translate_db_message_to_chat_message_detail
+from lucario.db.chat import (
+    get_chat_message,
+    translate_db_message_to_chat_message_detail,
+)
 from lucario.db.engine.sql_engine import get_session_with_current_tenant
-from lucario.db.feedback import create_chat_message_feedback, create_doc_retrieval_feedback
+from lucario.db.feedback import (
+    create_chat_message_feedback,
+    create_doc_retrieval_feedback,
+)
 from lucario.db.users import get_user_by_email
 from lucario.onyxbot.slack.blocks import (
     build_follow_up_resolved_blocks,
@@ -238,7 +244,9 @@ def handle_publish_ephemeral_message_button(
         if not lucario_user:
             raise ValueError("Cannot determine onyx_user_id from email in payload")
         try:
-            chat_message = get_chat_message(chat_message_id, lucario_user.id, db_session)
+            chat_message = get_chat_message(
+                chat_message_id, lucario_user.id, db_session
+            )
         except ValueError:
             chat_message = get_chat_message(
                 chat_message_id, None, db_session

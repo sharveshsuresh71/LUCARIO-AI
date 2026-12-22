@@ -25,7 +25,14 @@ from lucario.db.enums import (
     SandboxStatus,
     SessionOrigin,
 )
-from lucario.db.models import Artifact, BuildMessage, BuildSession, Sandbox, Snapshot, User
+from lucario.db.models import (
+    Artifact,
+    BuildMessage,
+    BuildSession,
+    Sandbox,
+    Snapshot,
+    User,
+)
 from lucario.error_handling.error_codes import LucarioErrorCode
 from lucario.error_handling.exceptions import LucarioError
 from lucario.file_store.file_store import get_default_file_store

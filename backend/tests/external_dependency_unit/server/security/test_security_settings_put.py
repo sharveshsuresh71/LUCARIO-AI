@@ -316,7 +316,8 @@ def test_concurrent_puts_under_invariant_pressure_never_corrupt(
     rejections = [
         e
         for e in errors
-        if isinstance(e, LucarioError) and e.error_code is LucarioErrorCode.INVALID_INPUT
+        if isinstance(e, LucarioError)
+        and e.error_code is LucarioErrorCode.INVALID_INPUT
     ]
     assert len(rejections) == 1
     assert len(errors) == 1

@@ -28,7 +28,13 @@ from lucario.configs.constants import (
 from lucario.db.engine.sql_engine import get_session
 from lucario.db.enums import Permission, UserFileStatus
 from lucario.db.incognito import mark_incognito_user_files_deleting
-from lucario.db.models import ChatSession, Project__UserFile, User, UserFile, UserProject
+from lucario.db.models import (
+    ChatSession,
+    Project__UserFile,
+    User,
+    UserFile,
+    UserProject,
+)
 from lucario.db.persona import get_personas_by_ids
 from lucario.db.projects import (
     check_project_ownership,

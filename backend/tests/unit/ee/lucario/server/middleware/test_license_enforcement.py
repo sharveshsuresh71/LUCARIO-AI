@@ -107,7 +107,9 @@ class TestLicenseEnforcementMiddleware:
         True,
     )
     @patch("ee.lucario.server.middleware.license_enforcement.get_current_tenant_id")
-    @patch("ee.lucario.server.middleware.license_enforcement.get_cached_license_metadata")
+    @patch(
+        "ee.lucario.server.middleware.license_enforcement.get_cached_license_metadata"
+    )
     async def test_gated_access_status_gets_402(
         self,
         mock_get_metadata: MagicMock,
@@ -137,7 +139,9 @@ class TestLicenseEnforcementMiddleware:
         "ee.lucario.server.middleware.license_enforcement.maybe_schedule_license_reclaim"
     )
     @patch("ee.lucario.server.middleware.license_enforcement.get_current_tenant_id")
-    @patch("ee.lucario.server.middleware.license_enforcement.get_cached_license_metadata")
+    @patch(
+        "ee.lucario.server.middleware.license_enforcement.get_cached_license_metadata"
+    )
     async def test_reclaim_is_scheduled_before_gating(
         self,
         mock_get_metadata: MagicMock,
@@ -168,7 +172,9 @@ class TestLicenseEnforcementMiddleware:
         True,
     )
     @patch("ee.lucario.server.middleware.license_enforcement.get_current_tenant_id")
-    @patch("ee.lucario.server.middleware.license_enforcement.get_cached_license_metadata")
+    @patch(
+        "ee.lucario.server.middleware.license_enforcement.get_cached_license_metadata"
+    )
     async def test_grace_period_allows_access(
         self,
         mock_get_metadata: MagicMock,
@@ -201,7 +207,9 @@ class TestLicenseEnforcementMiddleware:
     )
     @patch("ee.lucario.server.middleware.license_enforcement.refresh_license_cache")
     @patch("ee.lucario.server.middleware.license_enforcement.get_current_tenant_id")
-    @patch("ee.lucario.server.middleware.license_enforcement.get_cached_license_metadata")
+    @patch(
+        "ee.lucario.server.middleware.license_enforcement.get_cached_license_metadata"
+    )
     async def test_no_license_allows_community_paths(
         self,
         mock_get_metadata: MagicMock,
@@ -228,7 +236,9 @@ class TestLicenseEnforcementMiddleware:
         True,
     )
     @patch("ee.lucario.server.middleware.license_enforcement.get_current_tenant_id")
-    @patch("ee.lucario.server.middleware.license_enforcement.get_cached_license_metadata")
+    @patch(
+        "ee.lucario.server.middleware.license_enforcement.get_cached_license_metadata"
+    )
     async def test_redis_error_fails_open(
         self,
         mock_get_metadata: MagicMock,
@@ -271,7 +281,9 @@ class TestLicenseEnforcementMiddleware:
         True,
     )
     @patch("ee.lucario.server.middleware.license_enforcement.get_current_tenant_id")
-    @patch("ee.lucario.server.middleware.license_enforcement.get_cached_license_metadata")
+    @patch(
+        "ee.lucario.server.middleware.license_enforcement.get_cached_license_metadata"
+    )
     async def test_seat_limit_exceeded_gets_402(
         self,
         mock_get_metadata: MagicMock,

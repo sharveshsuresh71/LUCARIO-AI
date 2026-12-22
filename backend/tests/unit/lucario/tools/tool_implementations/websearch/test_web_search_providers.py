@@ -1,6 +1,8 @@
 import pytest
 
-from lucario.tools.tool_implementations.web_search.clients.brave_client import BraveClient
+from lucario.tools.tool_implementations.web_search.clients.brave_client import (
+    BraveClient,
+)
 from lucario.tools.tool_implementations.web_search.providers import (
     build_search_provider_from_config,
     provider_requires_api_key,

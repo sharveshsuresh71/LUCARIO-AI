@@ -9,7 +9,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from sqlalchemy.orm import Session
 
-from lucario.configs.constants import ANONYMOUS_USER_EMAIL, NO_AUTH_PLACEHOLDER_USER_EMAIL
+from lucario.configs.constants import (
+    ANONYMOUS_USER_EMAIL,
+    NO_AUTH_PLACEHOLDER_USER_EMAIL,
+)
 from lucario.db.api_key import get_api_key_email_pattern
 from lucario.db.engine.async_sql_engine import (
     get_async_session,

@@ -9,7 +9,10 @@ from sqlalchemy.orm import Session
 from lucario.access.models import DocumentAccess
 from lucario.access.utils import prefix_user_email
 from lucario.configs.constants import PUBLIC_DOC_PAT, DocumentSource, FileOrigin
-from lucario.db.document import get_access_info_for_document, get_access_info_for_documents
+from lucario.db.document import (
+    get_access_info_for_document,
+    get_access_info_for_documents,
+)
 from lucario.db.models import (
     ChatMessage,
     ChatSession,

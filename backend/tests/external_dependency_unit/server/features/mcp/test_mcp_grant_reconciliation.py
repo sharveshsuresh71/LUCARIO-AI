@@ -5,7 +5,12 @@ from uuid import uuid4
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from lucario.db.models import MCPServer, MCPServer__User, MCPServer__UserGroup, UserGroup
+from lucario.db.models import (
+    MCPServer,
+    MCPServer__User,
+    MCPServer__UserGroup,
+    UserGroup,
+)
 from lucario.server.features.mcp.api import update_mcp_server_simple
 from lucario.server.features.mcp.models import MCPServerSimpleUpdateRequest
 from tests.external_dependency_unit.conftest import create_test_user

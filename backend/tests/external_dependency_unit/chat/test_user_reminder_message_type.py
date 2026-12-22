@@ -16,7 +16,10 @@ from lucario.configs.constants import MessageType
 from lucario.llm.interfaces import LLMConfig
 from lucario.llm.models import ChatCompletionMessage, SystemMessage, UserMessage
 from lucario.prompts.chat_prompts import CODE_BLOCK_MARKDOWN
-from lucario.prompts.constants import SYSTEM_REMINDER_TAG_CLOSE, SYSTEM_REMINDER_TAG_OPEN
+from lucario.prompts.constants import (
+    SYSTEM_REMINDER_TAG_CLOSE,
+    SYSTEM_REMINDER_TAG_OPEN,
+)
 
 
 def _ensure_list(

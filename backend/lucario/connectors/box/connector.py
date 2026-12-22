@@ -53,7 +53,10 @@ from lucario.connectors.models import (
     TextSection,
 )
 from lucario.db.enums import HierarchyNodeType
-from lucario.file_processing.extract_file_text import extract_text_and_images, get_file_ext
+from lucario.file_processing.extract_file_text import (
+    extract_text_and_images,
+    get_file_ext,
+)
 from lucario.file_processing.file_types import LucarioFileExtensions
 from lucario.file_processing.image_utils import store_image_and_create_section
 from lucario.indexing.indexing_heartbeat import IndexingHeartbeatInterface

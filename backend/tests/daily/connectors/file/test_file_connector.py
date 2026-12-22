@@ -31,7 +31,8 @@ def mock_filestore_record() -> MagicMock:
 
 @patch("lucario.connectors.file.connector.get_default_file_store")
 @patch(
-    "lucario.file_processing.extract_file_text.get_unstructured_api_key", return_value=None
+    "lucario.file_processing.extract_file_text.get_unstructured_api_key",
+    return_value=None,
 )
 def test_single_text_file_with_metadata(
     mock_get_unstructured_api_key: MagicMock,  # noqa: ARG001
@@ -82,7 +83,8 @@ def test_single_text_file_with_metadata(
 
 
 @patch(
-    "lucario.file_processing.extract_file_text.get_unstructured_api_key", return_value=None
+    "lucario.file_processing.extract_file_text.get_unstructured_api_key",
+    return_value=None,
 )
 def test_two_text_files_with_zip_metadata(
     mock_get_unstructured_api_key: MagicMock,  # noqa: ARG001
@@ -163,7 +165,8 @@ def test_two_text_files_with_zip_metadata(
 
 @patch("lucario.connectors.file.connector.get_default_file_store")
 @patch(
-    "lucario.file_processing.extract_file_text.get_unstructured_api_key", return_value=None
+    "lucario.file_processing.extract_file_text.get_unstructured_api_key",
+    return_value=None,
 )
 def test_tabular_file_sets_file_id_on_document(
     mock_get_unstructured_api_key: MagicMock,  # noqa: ARG001
@@ -203,7 +206,8 @@ def test_tabular_file_sets_file_id_on_document(
 
 @patch("lucario.connectors.file.connector.get_default_file_store")
 @patch(
-    "lucario.file_processing.extract_file_text.get_unstructured_api_key", return_value=None
+    "lucario.file_processing.extract_file_text.get_unstructured_api_key",
+    return_value=None,
 )
 def test_non_tabular_file_leaves_file_id_none(
     mock_get_unstructured_api_key: MagicMock,  # noqa: ARG001
@@ -242,7 +246,8 @@ def test_non_tabular_file_leaves_file_id_none(
 
 @patch("lucario.connectors.file.connector.get_default_file_store")
 @patch(
-    "lucario.file_processing.extract_file_text.get_unstructured_api_key", return_value=None
+    "lucario.file_processing.extract_file_text.get_unstructured_api_key",
+    return_value=None,
 )
 def test_mixed_batch_only_tabular_gets_file_id(
     mock_get_unstructured_api_key: MagicMock,  # noqa: ARG001

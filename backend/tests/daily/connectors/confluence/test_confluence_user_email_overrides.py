@@ -1,7 +1,10 @@
 import types
 from unittest.mock import patch
 
-from lucario.connectors.confluence.onyx_confluence import ConfluenceUser, LucarioConfluence
+from lucario.connectors.confluence.onyx_confluence import (
+    ConfluenceUser,
+    LucarioConfluence,
+)
 from lucario.connectors.interfaces import CredentialsProviderInterface
 
 

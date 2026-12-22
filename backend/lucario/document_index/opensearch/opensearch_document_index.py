@@ -43,7 +43,9 @@ from lucario.document_index.opensearch.client import (
     SearchHit,
     is_cluster_block_error,
 )
-from lucario.document_index.opensearch.cluster_settings import OPENSEARCH_CLUSTER_SETTINGS
+from lucario.document_index.opensearch.cluster_settings import (
+    OPENSEARCH_CLUSTER_SETTINGS,
+)
 from lucario.document_index.opensearch.constants import OpenSearchSearchType
 from lucario.document_index.opensearch.schema import (
     ACCESS_CONTROL_LIST_FIELD_NAME,

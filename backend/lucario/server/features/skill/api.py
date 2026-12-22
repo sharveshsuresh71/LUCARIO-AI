@@ -524,7 +524,9 @@ def inspect_custom_skill_bundle_upload(
     user: User = Depends(require_permission(Permission.BASIC_ACCESS)),  # noqa: ARG001
 ) -> SkillBundleInspectResponse:
     if not upload.filename:
-        raise LucarioError(LucarioErrorCode.INVALID_INPUT, "upload is missing a filename")
+        raise LucarioError(
+            LucarioErrorCode.INVALID_INPUT, "upload is missing a filename"
+        )
 
     upload_bytes = read_bundle_file(upload.file)
     if upload.filename.lower() == SKILL_MD_NAME.lower():
@@ -640,7 +642,9 @@ def remove_current_user_skill_file(
     if skill is None:
         raise LucarioError(LucarioErrorCode.NOT_FOUND, "Skill not found")
     if not path:
-        raise LucarioError(LucarioErrorCode.INVALID_INPUT, "Skill file path cannot be empty")
+        raise LucarioError(
+            LucarioErrorCode.INVALID_INPUT, "Skill file path cannot be empty"
+        )
 
     updated_bundle_bytes = update_custom_bundle_files(
         read_custom_skill_bundle_bytes(skill),

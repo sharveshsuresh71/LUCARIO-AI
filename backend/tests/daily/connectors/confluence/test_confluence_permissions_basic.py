@@ -88,7 +88,9 @@ def test_confluence_connector_permissions(
     )
 
 
-@patch("ee.lucario.external_permissions.confluence.doc_sync.LucarioDBCredentialsProvider")
+@patch(
+    "ee.lucario.external_permissions.confluence.doc_sync.LucarioDBCredentialsProvider"
+)
 @patch(
     "lucario.file_processing.extract_file_text.get_unstructured_api_key",
     return_value=None,

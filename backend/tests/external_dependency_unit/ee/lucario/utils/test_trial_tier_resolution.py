@@ -16,7 +16,10 @@ from unittest.mock import patch
 import pytest
 
 from ee.lucario.server.license.models import CustomerTier
-from ee.lucario.server.tenants.models import BillingInformation, SubscriptionStatusResponse
+from ee.lucario.server.tenants.models import (
+    BillingInformation,
+    SubscriptionStatusResponse,
+)
 from ee.lucario.server.tenants.tier_management import (
     TENANT_TIER_KEY,
     get_cached_tier,

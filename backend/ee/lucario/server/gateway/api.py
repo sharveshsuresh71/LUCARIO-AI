@@ -244,7 +244,8 @@ def _prepare_messages(
             [(tuple(err["loc"][:4]), err["type"]) for err in e.errors()[:10]],
         )
         raise LucarioError(
-            LucarioErrorCode.INVALID_INPUT, f"Invalid messages: {e.error_count()} errors"
+            LucarioErrorCode.INVALID_INPUT,
+            f"Invalid messages: {e.error_count()} errors",
         ) from e
     messages = [
         message for message in map(_drop_empty_text, messages) if message is not None
@@ -283,7 +284,9 @@ def _parse_tool_choice(raw: Any) -> ToolChoice | None:
         name = function.get("name") if isinstance(function, dict) else raw.get("name")
         if isinstance(name, str) and name:
             return NamedToolChoice(name=name)
-        raise LucarioError(LucarioErrorCode.INVALID_INPUT, "tool_choice names no function.")
+        raise LucarioError(
+            LucarioErrorCode.INVALID_INPUT, "tool_choice names no function."
+        )
     raise LucarioError(
         LucarioErrorCode.INVALID_INPUT,
         f"Unsupported tool_choice {raw!r}.",
@@ -954,7 +957,9 @@ def _anthropic_tool_choice(raw: dict[str, Any] | None) -> ToolChoice | None:
         name = raw.get("name")
         if isinstance(name, str) and name:
             return NamedToolChoice(name=name)
-        raise LucarioError(LucarioErrorCode.INVALID_INPUT, "tool_choice names no function.")
+        raise LucarioError(
+            LucarioErrorCode.INVALID_INPUT, "tool_choice names no function."
+        )
     raise LucarioError(
         LucarioErrorCode.INVALID_INPUT,
         f"Unsupported tool_choice type {choice_type!r}; expected one of "

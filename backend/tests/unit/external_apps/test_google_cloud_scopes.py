@@ -8,7 +8,12 @@ from __future__ import annotations
 import pytest
 
 from lucario.db.enums import EndpointPolicy, ExternalAppType
-from lucario.external_apps.providers import gmail, google_calendar, google_drive, registry
+from lucario.external_apps.providers import (
+    gmail,
+    google_calendar,
+    google_drive,
+    registry,
+)
 from lucario.external_apps.providers.gmail import GmailAction
 from lucario.external_apps.providers.google_drive import GoogleDriveAction
 from lucario.external_apps.providers.registry import PROVIDERS, get_endpoint_catalog

@@ -13,7 +13,10 @@ from lucario.db.document import (
     update_document_kg_stage,
 )
 from lucario.db.engine.sql_engine import get_session_with_current_tenant
-from lucario.db.entities import delete_from_kg_entities__no_commit, upsert_staging_entity
+from lucario.db.entities import (
+    delete_from_kg_entities__no_commit,
+    upsert_staging_entity,
+)
 from lucario.db.entity_type import get_entity_types
 from lucario.db.kg_config import get_kg_config_settings, validate_kg_settings
 from lucario.db.models import Document, KGStage

@@ -48,7 +48,10 @@ from lucario.connectors.models import (
     TabularSection,
     TextSection,
 )
-from lucario.file_processing.extract_file_text import extract_text_and_images, get_file_ext
+from lucario.file_processing.extract_file_text import (
+    extract_text_and_images,
+    get_file_ext,
+)
 from lucario.file_processing.file_types import LucarioFileExtensions
 from lucario.file_processing.html_utils import parse_html_page_basic
 from lucario.file_processing.image_utils import store_image_and_create_section

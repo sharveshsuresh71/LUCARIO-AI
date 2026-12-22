@@ -15,7 +15,11 @@ from lucario.background.celery.tasks.beat_schedule import (
 from lucario.background.celery.tasks.beat_schedule import (
     get_tasks_to_schedule as base_get_tasks_to_schedule,
 )
-from lucario.configs.constants import LucarioCeleryPriority, LucarioCeleryQueues, LucarioCeleryTask
+from lucario.configs.constants import (
+    LucarioCeleryPriority,
+    LucarioCeleryQueues,
+    LucarioCeleryTask,
+)
 from shared_configs.configs import MULTI_TENANT
 
 ee_beat_system_tasks: list[dict] = []

@@ -41,7 +41,10 @@ from lucario.skills.built_in import (
     EXTERNAL_APP_SKILL_ID_TO_APP_TYPE,
     BuiltInSkillDefinition,
 )
-from lucario.skills.rendering import render_company_search_skill, render_external_app_skill
+from lucario.skills.rendering import (
+    render_company_search_skill,
+    render_external_app_skill,
+)
 from lucario.skills.validation import (
     load_stored_custom_skill_bundle,
     validate_stored_custom_skill,

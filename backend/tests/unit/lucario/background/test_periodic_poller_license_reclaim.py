@@ -4,7 +4,10 @@ and this thread is the only thing that can renew an expiring license."""
 
 from unittest.mock import MagicMock, patch
 
-from lucario.background.periodic_poller import _build_periodic_tasks, _run_license_reclaim
+from lucario.background.periodic_poller import (
+    _build_periodic_tasks,
+    _run_license_reclaim,
+)
 
 
 def _task_names() -> list[str]:
@@ -23,7 +26,9 @@ def test_license_reclaim_lock_id_is_unique() -> None:
     with patch("lucario.utils.variable_functionality.global_version") as mock_version:
         mock_version.is_ee_version.return_value = True
         with patch("lucario.configs.app_configs.AUTO_LLM_CONFIG_URL", "http://llm"):
-            with patch("lucario.configs.app_configs.SCHEDULED_EVAL_DATASET_NAMES", ["ds"]):
+            with patch(
+                "lucario.configs.app_configs.SCHEDULED_EVAL_DATASET_NAMES", ["ds"]
+            ):
                 lock_ids = [t.lock_id for t in _build_periodic_tasks()]
 
     assert len(lock_ids) == len(set(lock_ids))

@@ -9,7 +9,9 @@ Verifies that:
 
 from unittest.mock import MagicMock, patch
 
-from lucario.tools.tool_implementations.file_reader.file_reader_tool import FileReaderTool
+from lucario.tools.tool_implementations.file_reader.file_reader_tool import (
+    FileReaderTool,
+)
 
 APP_CONFIGS_MODULE = "lucario.configs.app_configs"
 FILE_READER_MODULE = "lucario.tools.tool_implementations.file_reader.file_reader_tool"
@@ -57,13 +59,17 @@ class TestSearchToolAvailability:
 class TestOpenURLToolAvailability:
     @patch(f"{OPEN_URL_MODULE}.DISABLE_VECTOR_DB", True)
     def test_available_when_vector_db_disabled(self) -> None:
-        from lucario.tools.tool_implementations.open_url.open_url_tool import OpenURLTool
+        from lucario.tools.tool_implementations.open_url.open_url_tool import (
+            OpenURLTool,
+        )
 
         assert OpenURLTool.is_available(MagicMock()) is True
 
     @patch(f"{OPEN_URL_MODULE}.DISABLE_VECTOR_DB", False)
     def test_available_when_vector_db_enabled(self) -> None:
-        from lucario.tools.tool_implementations.open_url.open_url_tool import OpenURLTool
+        from lucario.tools.tool_implementations.open_url.open_url_tool import (
+            OpenURLTool,
+        )
 
         assert OpenURLTool.is_available(MagicMock()) is True
 

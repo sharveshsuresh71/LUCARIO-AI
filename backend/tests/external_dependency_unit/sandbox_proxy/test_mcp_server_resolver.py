@@ -717,7 +717,9 @@ def test_refresh_lock_contention_yields_retry_detail(
     def _contended(*_args: Any, **_kwargs: Any) -> Any:
         raise CacheLockAcquisitionError("held by another refresher")
 
-    monkeypatch.setattr("lucario.server.features.mcp.oauth.cache_shared_lock", _contended)
+    monkeypatch.setattr(
+        "lucario.server.features.mcp.oauth.cache_shared_lock", _contended
+    )
 
     with pytest.raises(CredentialUnavailableError) as exc_info:
         MCPServerResolver().resolve(_request(_server_host(server)), _ctx(user))

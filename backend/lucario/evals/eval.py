@@ -9,7 +9,10 @@ from sqlalchemy.orm.session import SessionTransaction
 
 from lucario.chat.chat_state import ChatStateContainer
 from lucario.chat.models import ChatFullResponse
-from lucario.chat.process_message import gather_stream_full, handle_stream_message_objects
+from lucario.chat.process_message import (
+    gather_stream_full,
+    handle_stream_message_objects,
+)
 from lucario.configs.constants import DEFAULT_PERSONA_ID
 from lucario.db.chat import create_chat_session
 from lucario.db.engine.sql_engine import get_sqlalchemy_engine

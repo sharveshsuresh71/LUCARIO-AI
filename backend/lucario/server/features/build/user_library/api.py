@@ -40,7 +40,9 @@ from lucario.server.features.build.db.user_library import (
 from lucario.server.features.build.sandbox.user_library import (
     sync_user_library_to_active_sandboxes,
 )
-from lucario.server.features.build.utils import sanitize_filename as api_sanitize_filename
+from lucario.server.features.build.utils import (
+    sanitize_filename as api_sanitize_filename,
+)
 from lucario.utils.logger import setup_logger
 
 logger = setup_logger()

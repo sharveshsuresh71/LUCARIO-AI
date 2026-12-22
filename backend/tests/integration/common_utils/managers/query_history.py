@@ -5,7 +5,10 @@ from uuid import UUID
 
 import httpx
 
-from ee.lucario.server.query_history.models import ChatSessionMinimal, ChatSessionSnapshot
+from ee.lucario.server.query_history.models import (
+    ChatSessionMinimal,
+    ChatSessionSnapshot,
+)
 from lucario.configs.constants import QAFeedbackType
 from lucario.db.enums import TaskStatus
 from lucario.server.documents.models import PaginatedReturn

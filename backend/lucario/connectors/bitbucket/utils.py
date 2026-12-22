@@ -9,8 +9,15 @@ import httpx
 
 from lucario.configs.app_configs import REQUEST_TIMEOUT_SECONDS
 from lucario.configs.constants import DocumentSource
-from lucario.connectors.cross_connector_utils.rate_limit_wrapper import rate_limit_builder
-from lucario.connectors.models import BasicExpertInfo, Document, ImageSection, TextSection
+from lucario.connectors.cross_connector_utils.rate_limit_wrapper import (
+    rate_limit_builder,
+)
+from lucario.connectors.models import (
+    BasicExpertInfo,
+    Document,
+    ImageSection,
+    TextSection,
+)
 from lucario.utils.datetime import datetime_to_utc
 from lucario.utils.logger import setup_logger
 from lucario.utils.retry_after import parse_retry_after_seconds

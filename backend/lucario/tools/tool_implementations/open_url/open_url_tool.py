@@ -20,7 +20,10 @@ from lucario.context.search.utils import (
     convert_inference_sections_to_search_docs,
     inference_section_from_chunks,
 )
-from lucario.db.document import fetch_document_ids_by_links, filter_existing_document_ids
+from lucario.db.document import (
+    fetch_document_ids_by_links,
+    filter_existing_document_ids,
+)
 from lucario.db.engine.sql_engine import get_session_with_current_tenant
 from lucario.db.models import User
 from lucario.document_index.interfaces_new import DocumentIndex, DocumentSectionRequest
@@ -32,7 +35,11 @@ from lucario.server.query_and_chat.streaming_models import (
     Packet,
 )
 from lucario.tools.interface import Tool
-from lucario.tools.models import OpenURLToolOverrideKwargs, ToolCallException, ToolResponse
+from lucario.tools.models import (
+    OpenURLToolOverrideKwargs,
+    ToolCallException,
+    ToolResponse,
+)
 from lucario.tools.tool_implementations.open_url.models import (
     FailedFetch,
     WebContentProvider,

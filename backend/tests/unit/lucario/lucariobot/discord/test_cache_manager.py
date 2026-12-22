@@ -44,7 +44,9 @@ class TestCacheInitialization:
                 "lucario.lucariobot.discord.cache.fetch_ee_implementation_or_noop",
                 return_value=lambda: set(),
             ),
-            patch("lucario.lucariobot.discord.cache.get_session_with_tenant") as mock_session,
+            patch(
+                "lucario.lucariobot.discord.cache.get_session_with_tenant"
+            ) as mock_session,
             patch(
                 "lucario.lucariobot.discord.cache.get_guild_configs",
                 return_value=[mock_config1, mock_config2],
@@ -84,7 +86,9 @@ class TestCacheInitialization:
                 "lucario.lucariobot.discord.cache.fetch_ee_implementation_or_noop",
                 return_value=lambda: set(),
             ),
-            patch("lucario.lucariobot.discord.cache.get_session_with_tenant") as mock_session,
+            patch(
+                "lucario.lucariobot.discord.cache.get_session_with_tenant"
+            ) as mock_session,
             patch(
                 "lucario.lucariobot.discord.cache.get_guild_configs",
                 return_value=[mock_config],
@@ -159,7 +163,9 @@ class TestCacheUpdates:
         mock_config.enabled = True
 
         with (
-            patch("lucario.lucariobot.discord.cache.get_session_with_tenant") as mock_session,
+            patch(
+                "lucario.lucariobot.discord.cache.get_session_with_tenant"
+            ) as mock_session,
             patch(
                 "lucario.lucariobot.discord.cache.get_guild_configs",
                 return_value=[mock_config],
@@ -187,7 +193,9 @@ class TestCacheUpdates:
         mock_config.enabled = False  # Disabled!
 
         with (
-            patch("lucario.lucariobot.discord.cache.get_session_with_tenant") as mock_session,
+            patch(
+                "lucario.lucariobot.discord.cache.get_session_with_tenant"
+            ) as mock_session,
             patch(
                 "lucario.lucariobot.discord.cache.get_guild_configs",
                 return_value=[mock_config],
@@ -308,7 +316,9 @@ class TestAPIKeyProvisioning:
                 "lucario.lucariobot.discord.cache.fetch_ee_implementation_or_noop",
                 return_value=lambda: set(),
             ),
-            patch("lucario.lucariobot.discord.cache.get_session_with_tenant") as mock_session,
+            patch(
+                "lucario.lucariobot.discord.cache.get_session_with_tenant"
+            ) as mock_session,
             patch(
                 "lucario.lucariobot.discord.cache.get_guild_configs",
                 return_value=[mock_config],
@@ -346,7 +356,9 @@ class TestAPIKeyProvisioning:
                 "lucario.lucariobot.discord.cache.fetch_ee_implementation_or_noop",
                 return_value=lambda: set(),
             ),
-            patch("lucario.lucariobot.discord.cache.get_session_with_tenant") as mock_session,
+            patch(
+                "lucario.lucariobot.discord.cache.get_session_with_tenant"
+            ) as mock_session,
             patch(
                 "lucario.lucariobot.discord.cache.get_guild_configs",
                 return_value=[mock_config],
@@ -399,7 +411,9 @@ class TestGatedTenantHandling:
                 "lucario.lucariobot.discord.cache.fetch_ee_implementation_or_noop",
                 return_value=lambda: gated_tenants,
             ),
-            patch("lucario.lucariobot.discord.cache.get_session_with_tenant") as mock_session,
+            patch(
+                "lucario.lucariobot.discord.cache.get_session_with_tenant"
+            ) as mock_session,
             patch(
                 "lucario.lucariobot.discord.cache.get_guild_configs",
                 side_effect=mock_get_configs,
@@ -434,7 +448,9 @@ class TestGatedTenantHandling:
                 "lucario.lucariobot.discord.cache.fetch_ee_implementation_or_noop",
                 return_value=lambda: set(),
             ) as mock_ee,
-            patch("lucario.lucariobot.discord.cache.get_session_with_tenant") as mock_session,
+            patch(
+                "lucario.lucariobot.discord.cache.get_session_with_tenant"
+            ) as mock_session,
             patch(
                 "lucario.lucariobot.discord.cache.get_guild_configs",
                 return_value=[],
@@ -466,7 +482,9 @@ class TestGatedTenantHandling:
                 "lucario.lucariobot.discord.cache.fetch_ee_implementation_or_noop",
                 return_value=lambda: set(),  # No gated tenants
             ),
-            patch("lucario.lucariobot.discord.cache.get_session_with_tenant") as mock_session,
+            patch(
+                "lucario.lucariobot.discord.cache.get_session_with_tenant"
+            ) as mock_session,
             patch(
                 "lucario.lucariobot.discord.cache.get_guild_configs",
                 return_value=[mock_config],

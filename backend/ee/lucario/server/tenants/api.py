@@ -2,10 +2,14 @@ from fastapi import APIRouter
 
 from ee.lucario.configs.app_configs import IMPERSONATION_ENABLED
 from ee.lucario.server.tenants.admin_api import router as admin_router
-from ee.lucario.server.tenants.anonymous_users_api import router as anonymous_users_router
+from ee.lucario.server.tenants.anonymous_users_api import (
+    router as anonymous_users_router,
+)
 from ee.lucario.server.tenants.billing_api import router as billing_router
 from ee.lucario.server.tenants.proxy import router as proxy_router
-from ee.lucario.server.tenants.team_membership_api import router as team_membership_router
+from ee.lucario.server.tenants.team_membership_api import (
+    router as team_membership_router,
+)
 from ee.lucario.server.tenants.tenant_management_api import (
     router as tenant_management_router,
 )

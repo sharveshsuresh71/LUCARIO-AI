@@ -45,7 +45,9 @@ from lucario.server.features.build.sandbox.event_schema import (
     Error,
     PromptResponse,
 )
-from lucario.server.features.build.scheduled_tasks.executor import run_scheduled_task_logic
+from lucario.server.features.build.scheduled_tasks.executor import (
+    run_scheduled_task_logic,
+)
 from lucario.server.features.build.session.manager import SessionManager
 from shared_configs.configs import POSTGRES_DEFAULT_SCHEMA_STANDARD_VALUE
 from shared_configs.contextvars import CURRENT_TENANT_ID_CONTEXTVAR

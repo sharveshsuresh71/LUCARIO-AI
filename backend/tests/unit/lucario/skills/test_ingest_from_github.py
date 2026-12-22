@@ -350,7 +350,9 @@ def test_truncated_archive_returns_retryable_error(
 
     monkeypatch.setattr("lucario.utils.github.ssrf_safe_get", get)
 
-    with pytest.raises(LucarioError, match="unreadable repository download") as exc_info:
+    with pytest.raises(
+        LucarioError, match="unreadable repository download"
+    ) as exc_info:
         fetch_github_skill_bundles("owner/repository")
 
     assert exc_info.value.error_code == LucarioErrorCode.BAD_GATEWAY

@@ -6,7 +6,9 @@ import pytest
 import requests
 from requests import HTTPError
 
-from lucario.connectors.confluence import lucario_confluence as lucario_confluence_module
+from lucario.connectors.confluence import (
+    lucario_confluence as lucario_confluence_module,
+)
 from lucario.connectors.confluence.onyx_confluence import (
     _DEFAULT_PAGINATION_LIMIT,
     _MINIMUM_PAGINATION_LIMIT,

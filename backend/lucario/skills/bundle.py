@@ -121,7 +121,9 @@ def build_skill_md(
     description = description.strip()
     instructions_markdown = instructions_markdown.strip()
     if not name:
-        raise LucarioError(LucarioErrorCode.INVALID_INPUT, "Skill name cannot be empty.")
+        raise LucarioError(
+            LucarioErrorCode.INVALID_INPUT, "Skill name cannot be empty."
+        )
     if not description:
         raise LucarioError(
             LucarioErrorCode.INVALID_INPUT,
@@ -542,7 +544,9 @@ def update_custom_bundle_files(
             "provide exactly one file upload or path to remove",
         )
     if is_upload and not filename:
-        raise LucarioError(LucarioErrorCode.INVALID_INPUT, "upload is missing a filename")
+        raise LucarioError(
+            LucarioErrorCode.INVALID_INPUT, "upload is missing a filename"
+        )
 
     output = io.BytesIO()
     with ExitStack() as archives:
@@ -588,7 +592,9 @@ def update_custom_bundle_files(
                     total_max_bytes=total_max_bytes,
                 ).content
             if not upload_file_paths:
-                raise LucarioError(LucarioErrorCode.INVALID_INPUT, "upload contains no files")
+                raise LucarioError(
+                    LucarioErrorCode.INVALID_INPUT, "upload contains no files"
+                )
             if len(upload_file_paths) != len(set(upload_file_paths)):
                 raise LucarioError(
                     LucarioErrorCode.INVALID_INPUT, "upload contains duplicate paths"

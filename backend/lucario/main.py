@@ -65,7 +65,10 @@ from lucario.file_store.file_store import get_default_file_store
 from lucario.hooks.registry import validate_registry
 from lucario.redis.redis_pool import log_redis_server_diagnostics
 from lucario.server.api_key.api import router as api_key_router
-from lucario.server.auth.captcha_api import CaptchaCookieMiddleware, LoginCaptchaMiddleware
+from lucario.server.auth.captcha_api import (
+    CaptchaCookieMiddleware,
+    LoginCaptchaMiddleware,
+)
 from lucario.server.auth.captcha_api import router as captcha_router
 from lucario.server.auth.mobile import router as mobile_auth_router
 from lucario.server.auth_check import check_router_auth
@@ -84,7 +87,9 @@ from lucario.server.features.default_assistant.api import (
 )
 from lucario.server.features.document_set.api import router as document_set_router
 from lucario.server.features.hierarchy.api import router as hierarchy_router
-from lucario.server.features.image_generation.api import router as image_generation_router
+from lucario.server.features.image_generation.api import (
+    router as image_generation_router,
+)
 from lucario.server.features.input_prompt.api import (
     admin_router as admin_input_prompt_router,
 )
@@ -107,7 +112,9 @@ from lucario.server.features.tool.api import admin_router as admin_tool_router
 from lucario.server.features.tool.api import router as tool_router
 from lucario.server.features.usage.api import admin_usage_router, user_usage_router
 from lucario.server.features.usage.api import router as cost_override_router
-from lucario.server.features.user_oauth_token.api import router as user_oauth_token_router
+from lucario.server.features.user_oauth_token.api import (
+    router as user_oauth_token_router,
+)
 from lucario.server.features.web_search.api import router as web_search_router
 from lucario.server.federated.api import router as federated_router
 from lucario.server.kg.api import admin_router as kg_admin_router
@@ -137,7 +144,9 @@ from lucario.server.manage.voice.api import admin_router as voice_admin_router
 from lucario.server.manage.voice.user_api import router as voice_router
 from lucario.server.manage.voice.websocket_api import router as voice_websocket_router
 from lucario.server.manage.web_search.api import admin_router as web_search_admin_router
-from lucario.server.metrics.connector_state_metrics import register_connector_state_metrics
+from lucario.server.metrics.connector_state_metrics import (
+    register_connector_state_metrics,
+)
 from lucario.server.metrics.postgres_connection_pool import (
     setup_postgres_connection_pool_metrics,
 )
@@ -153,7 +162,9 @@ from lucario.server.oidc_multi import router as oidc_multi_router
 from lucario.server.onyx_api.ingestion import router as lucario_api_router
 from lucario.server.pat.api import router as pat_router
 from lucario.server.query_and_chat.chat_backend import router as chat_router
-from lucario.server.query_and_chat.query_backend import admin_router as admin_query_router
+from lucario.server.query_and_chat.query_backend import (
+    admin_router as admin_query_router,
+)
 from lucario.server.query_and_chat.query_backend import basic_router as query_router
 from lucario.server.saml_multi import router as saml_multi_router
 from lucario.server.security.api import admin_router as security_admin_router

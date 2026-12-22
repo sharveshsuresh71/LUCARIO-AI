@@ -15,7 +15,11 @@ from ee.lucario.server.query_and_chat.streaming_models import (
     SearchErrorPacket,
     SearchQueriesPacket,
 )
-from lucario.context.search.models import BaseFilters, ChunkSearchRequest, InferenceChunk
+from lucario.context.search.models import (
+    BaseFilters,
+    ChunkSearchRequest,
+    InferenceChunk,
+)
 from lucario.context.search.pipeline import merge_individual_chunks, search_pipeline
 from lucario.db.models import User
 from lucario.db.search_settings import get_current_search_settings

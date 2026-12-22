@@ -302,7 +302,9 @@ class TestPolicyFnForwarding:
                 return_value=(MagicMock(), "some-model"),
             ),
             patch("lucario.llm.factory.fetch_user_group_ids", return_value=[]),
-            patch("lucario.llm.factory.can_user_access_llm_provider", return_value=False),
+            patch(
+                "lucario.llm.factory.can_user_access_llm_provider", return_value=False
+            ),
             patch("lucario.llm.factory.get_default_llm") as mock_default,
         ):
             get_llm_for_persona(
@@ -322,7 +324,9 @@ class TestPolicyFnForwarding:
                 return_value=(MagicMock(), "some-model"),
             ),
             patch("lucario.llm.factory.fetch_user_group_ids", return_value=[]),
-            patch("lucario.llm.factory.can_user_access_llm_provider", return_value=True),
+            patch(
+                "lucario.llm.factory.can_user_access_llm_provider", return_value=True
+            ),
             patch("lucario.llm.factory.LLMProviderView"),
             patch("lucario.llm.factory.llm_from_provider") as mock_from_provider,
         ):
@@ -338,7 +342,9 @@ class TestPolicyFnForwarding:
     def test_get_default_llm_forwards(self) -> None:
         with (
             patch("lucario.llm.factory.get_session_with_current_tenant"),
-            patch("lucario.llm.factory.fetch_default_llm_model", return_value=MagicMock()),
+            patch(
+                "lucario.llm.factory.fetch_default_llm_model", return_value=MagicMock()
+            ),
             patch("lucario.llm.factory.LLMProviderView"),
             patch("lucario.llm.factory.llm_from_provider") as mock_from_provider,
         ):

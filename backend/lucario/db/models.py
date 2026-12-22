@@ -1,6 +1,6 @@
 import datetime
 import json
-from typing import Any, Literal, NotRequired
+from typing import TYPE_CHECKING, Any, Literal, NotRequired
 from uuid import UUID, uuid4
 
 from fastapi_users_db_sqlalchemy import (
@@ -128,9 +128,10 @@ from lucario.kg.models import KGEntityTypeAttributes, KGStage
 from lucario.llm.models import ReasoningEffort
 from lucario.llm.override_models import LLMOverride, PromptOverride
 from lucario.server.security.models import IncognitoAvailability, SSRFProtectionLevel
-from lucario.tools.tool_implementations.web_search.models import WebContentProviderConfig
+from lucario.tools.tool_implementations.web_search.models import (
+    WebContentProviderConfig,
+)
 from lucario.utils.encryption import decrypt_bytes_to_string, encrypt_string_to_bytes
-from typing import TYPE_CHECKING
 from lucario.utils.headers import HeaderItemDict
 
 if TYPE_CHECKING:

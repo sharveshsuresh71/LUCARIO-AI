@@ -29,7 +29,11 @@ from lucario.connectors.interfaces import (
 )
 from lucario.connectors.models import HierarchyNode as PydanticHierarchyNode
 from lucario.connectors.models import InputType, SlimDocument
-from lucario.db.enums import AccessType, ConnectorCredentialPairStatus, HierarchyNodeType
+from lucario.db.enums import (
+    AccessType,
+    ConnectorCredentialPairStatus,
+    HierarchyNodeType,
+)
 from lucario.db.hierarchy import (
     delete_orphaned_hierarchy_nodes,
     ensure_source_node_exists,

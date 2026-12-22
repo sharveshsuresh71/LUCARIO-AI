@@ -81,7 +81,9 @@ def test_ingest_rejects_noncanonical_frontmatter_name() -> None:
 def test_ingest_rejects_missing_frontmatter() -> None:
     file_store = MagicMock(spec=FileStore)
 
-    with pytest.raises(LucarioError, match="must start with YAML frontmatter") as exc_info:
+    with pytest.raises(
+        LucarioError, match="must start with YAML frontmatter"
+    ) as exc_info:
         ingest_skill_bundle(b"No frontmatter.\n", "SKILL.md", file_store)
 
     assert exc_info.value.status_code == 400

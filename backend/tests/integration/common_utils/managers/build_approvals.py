@@ -10,7 +10,10 @@ from __future__ import annotations
 import time
 from uuid import UUID
 
-from lucario.server.features.build.approvals.api import ApprovalListResponse, ApprovalView
+from lucario.server.features.build.approvals.api import (
+    ApprovalListResponse,
+    ApprovalView,
+)
 from tests.integration.common_utils.constants import API_SERVER_URL
 from tests.integration.common_utils.http_client import client
 from tests.integration.common_utils.test_models import DATestUser

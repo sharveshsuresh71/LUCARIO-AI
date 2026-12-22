@@ -16,7 +16,9 @@ from uuid import uuid4
 import pytest
 from sqlalchemy.orm import Session
 
-from lucario.background.celery.tasks.shared.tasks import document_by_cc_pair_cleanup_task
+from lucario.background.celery.tasks.shared.tasks import (
+    document_by_cc_pair_cleanup_task,
+)
 from lucario.connectors.models import Document, IndexAttemptMetadata
 from lucario.db.document import (
     delete_all_documents_for_connector_credential_pair,

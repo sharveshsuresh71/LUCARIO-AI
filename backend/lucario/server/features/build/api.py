@@ -10,7 +10,9 @@ from lucario.server.features.build.debug import router as debug_router
 from lucario.server.features.build.external_apps.api import (
     admin_router as external_apps_admin_router,
 )
-from lucario.server.features.build.external_apps.api import router as external_apps_router
+from lucario.server.features.build.external_apps.api import (
+    router as external_apps_router,
+)
 from lucario.server.features.build.external_apps.oauth import (
     router as external_apps_oauth_router,
 )

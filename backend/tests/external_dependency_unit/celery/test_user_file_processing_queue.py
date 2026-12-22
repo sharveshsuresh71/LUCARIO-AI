@@ -243,7 +243,9 @@ class TestTaskExpiry:
             # Every submitted task must carry expires
             for call in mock_app.send_task.call_args_list:
                 assert call.args[0] == LucarioCeleryTask.PROCESS_SINGLE_USER_FILE
-                assert call.kwargs.get("queue") == LucarioCeleryQueues.USER_FILE_PROCESSING
+                assert (
+                    call.kwargs.get("queue") == LucarioCeleryQueues.USER_FILE_PROCESSING
+                )
                 assert (
                     call.kwargs.get("expires")
                     == CELERY_USER_FILE_PROCESSING_TASK_EXPIRES

@@ -5,7 +5,10 @@ import pytest
 
 from lucario.image_gen.exceptions import ImageProviderCredentialsError
 from lucario.image_gen.factory import get_image_generation_provider
-from lucario.image_gen.interfaces import ImageGenerationProviderCredentials, ReferenceImage
+from lucario.image_gen.interfaces import (
+    ImageGenerationProviderCredentials,
+    ReferenceImage,
+)
 from lucario.image_gen.providers.azure_img_gen import AzureImageGenerationProvider
 from lucario.image_gen.providers.openai_img_gen import OpenAIImageGenerationProvider
 from lucario.image_gen.providers.vertex_img_gen import VertexImageGenerationProvider

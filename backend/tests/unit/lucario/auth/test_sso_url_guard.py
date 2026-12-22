@@ -23,7 +23,9 @@ _CONFIG_PATH = "/.well-known/openid-configuration"
 def _at_level(level: SSRFProtectionLevel) -> AbstractContextManager[MagicMock]:
     settings = MagicMock()
     settings.ssrf_protection_level = level
-    return patch("lucario.auth.sso_url_guard.get_security_settings", return_value=settings)
+    return patch(
+        "lucario.auth.sso_url_guard.get_security_settings", return_value=settings
+    )
 
 
 @pytest.mark.parametrize("host", ["169.254.169.254", "127.0.0.1", "10.0.0.1"])

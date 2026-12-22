@@ -3,7 +3,9 @@ from typing import Type, Union
 from lucario.tools.tool_implementations.coding_agent.coding_agent_tool import (
     CodingAgentTool,
 )
-from lucario.tools.tool_implementations.file_reader.file_reader_tool import FileReaderTool
+from lucario.tools.tool_implementations.file_reader.file_reader_tool import (
+    FileReaderTool,
+)
 from lucario.tools.tool_implementations.images.image_generation_tool import (
     ImageGenerationTool,
 )

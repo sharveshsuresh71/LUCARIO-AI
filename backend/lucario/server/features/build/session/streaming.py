@@ -65,7 +65,9 @@ from lucario.server.features.build.sandbox.event_schema import (
 )
 from lucario.server.features.build.sandbox.event_schema import Error as SandboxError
 from lucario.server.features.build.sandbox.models import PromptAttachment
-from lucario.server.features.build.sandbox.opencode.serve_client import _merge_field_meta
+from lucario.server.features.build.sandbox.opencode.serve_client import (
+    _merge_field_meta,
+)
 from lucario.server.features.build.sandbox.serve_transport import PromptSlot
 from lucario.server.features.build.sandbox.sse import SSEKeepalive
 from lucario.server.features.build.timeouts import (

@@ -49,7 +49,9 @@ from lucario.document_index.opensearch.schema import (
     DocumentChunkWithoutVectors,
     get_opensearch_doc_chunk_id,
 )
-from lucario.document_index.opensearch.search import DEFAULT_OPENSEARCH_MAX_RESULT_WINDOW
+from lucario.document_index.opensearch.search import (
+    DEFAULT_OPENSEARCH_MAX_RESULT_WINDOW,
+)
 from lucario.server.metrics.opensearch_search import (
     observe_opensearch_search,
     record_opensearch_search_error,

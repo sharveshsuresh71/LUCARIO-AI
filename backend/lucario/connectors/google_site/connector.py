@@ -8,7 +8,10 @@ from lucario.configs.app_configs import INDEX_BATCH_SIZE
 from lucario.configs.constants import DocumentSource
 from lucario.connectors.interfaces import GenerateDocumentsOutput, LoadConnector
 from lucario.connectors.models import Document, HierarchyNode, TextSection
-from lucario.file_processing.extract_file_text import load_files_from_zip, read_text_file
+from lucario.file_processing.extract_file_text import (
+    load_files_from_zip,
+    read_text_file,
+)
 from lucario.file_processing.html_utils import web_html_cleanup
 from lucario.file_store.file_store import get_default_file_store
 from lucario.utils.logger import setup_logger

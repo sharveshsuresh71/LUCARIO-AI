@@ -4,7 +4,9 @@ from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from lucario.db.models import InternetContentProvider, InternetSearchProvider
-from lucario.tools.tool_implementations.web_search.models import WebContentProviderConfig
+from lucario.tools.tool_implementations.web_search.models import (
+    WebContentProviderConfig,
+)
 from shared_configs.enums import WebContentProviderType, WebSearchProviderType
 
 

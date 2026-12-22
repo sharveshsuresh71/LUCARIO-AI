@@ -168,7 +168,8 @@ def mark_domain_verified(tenant_id: str, domain: str) -> None:
         row = db_session.get(TenantSSODomain, (tenant_id, _catalog_key(domain)))
         if row is None:
             raise LucarioError(
-                LucarioErrorCode.NOT_FOUND, "This workspace has not claimed that domain."
+                LucarioErrorCode.NOT_FOUND,
+                "This workspace has not claimed that domain.",
             )
         if row.verified_at is not None:
             return

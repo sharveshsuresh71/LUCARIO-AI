@@ -86,7 +86,9 @@ class TestMemoryToolEmitStart:
 
 
 class TestMemoryToolRun:
-    @patch("lucario.tools.tool_implementations.memory.memory_tool.process_memory_update")
+    @patch(
+        "lucario.tools.tool_implementations.memory.memory_tool.process_memory_update"
+    )
     def test_run_emits_delta_for_add_operation(
         self,
         mock_process: MagicMock,
@@ -110,7 +112,9 @@ class TestMemoryToolRun:
         assert packet.obj.memory_id is None
         assert packet.obj.index is None
 
-    @patch("lucario.tools.tool_implementations.memory.memory_tool.process_memory_update")
+    @patch(
+        "lucario.tools.tool_implementations.memory.memory_tool.process_memory_update"
+    )
     def test_run_emits_delta_for_update_operation(
         self,
         mock_process: MagicMock,
@@ -134,7 +138,9 @@ class TestMemoryToolRun:
         assert packet.obj.memory_id is None
         assert packet.obj.index == 0
 
-    @patch("lucario.tools.tool_implementations.memory.memory_tool.process_memory_update")
+    @patch(
+        "lucario.tools.tool_implementations.memory.memory_tool.process_memory_update"
+    )
     def test_run_returns_tool_response_with_rich_response(
         self,
         mock_process: MagicMock,

@@ -18,7 +18,10 @@ from lucario.configs.embedding_configs import (
 )
 from lucario.configs.model_configs import GEN_AI_API_KEY, GEN_AI_MODEL_VERSION
 from lucario.context.search.models import SavedSearchSettings
-from lucario.db.connector import check_connectors_exist, create_initial_default_connector
+from lucario.db.connector import (
+    check_connectors_exist,
+    create_initial_default_connector,
+)
 from lucario.db.connector_credential_pair import (
     associate_default_cc_pair,
     get_connector_credential_pairs,
@@ -50,7 +53,9 @@ from lucario.document_index.opensearch.client import (
     OpenSearchIndexWriteBlockedError,
     wait_for_opensearch_with_timeout,
 )
-from lucario.document_index.opensearch.opensearch_document_index import set_cluster_state
+from lucario.document_index.opensearch.opensearch_document_index import (
+    set_cluster_state,
+)
 from lucario.document_index.vespa.vespa_document_index import (
     register_multitenant_vespa_indices,
 )
@@ -241,8 +246,7 @@ def setup_document_indices(
 
         if not document_index_setup_success:
             logger.error(
-                "Document index %s setup did not succeed. "
-                "Attempt limit reached. (%s)",
+                "Document index %s setup did not succeed. Attempt limit reached. (%s)",
                 document_index.__class__.__name__,
                 num_attempts,
             )
@@ -359,24 +363,19 @@ def update_default_multipass_indexing(db_session: Session) -> None:
 
     else:
         logger.debug(
-            "Existing docs or connectors found. "
-            "Skipping multipass indexing update."
+            "Existing docs or connectors found. Skipping multipass indexing update."
         )
 
 
 def setup_multitenant_onyx() -> None:
     if DISABLE_VECTOR_DB:
-        logger.notice(
-            "DISABLE_VECTOR_DB is set — skipping multitenant Vespa setup."
-        )
+        logger.notice("DISABLE_VECTOR_DB is set — skipping multitenant Vespa setup.")
         return
 
     if ENABLE_OPENSEARCH_INDEXING_FOR_ONYX:
         opensearch_client = OpenSearchClient()
 
-        if not wait_for_opensearch_with_timeout(
-            client=opensearch_client
-        ):
+        if not wait_for_opensearch_with_timeout(client=opensearch_client):
             raise RuntimeError("Failed to connect to OpenSearch.")
 
         set_cluster_state(opensearch_client)
@@ -400,22 +399,15 @@ def setup_vespa_multitenant(
             )
 
             register_multitenant_vespa_indices(
-                indices=[
-                    index.index_name for index in supported_indices
-                ]
+                indices=[index.index_name for index in supported_indices]
                 + [
                     f"{index.index_name}{ALT_INDEX_SUFFIX}"
                     for index in supported_indices
                 ],
-                embedding_dims=[
-                    index.dim for index in supported_indices
-                ]
-                + [
-                    index.dim for index in supported_indices
-                ],
+                embedding_dims=[index.dim for index in supported_indices]
+                + [index.dim for index in supported_indices],
                 embedding_precisions=[
-                    EmbeddingPrecision.FLOAT
-                    for _ in range(len(supported_indices) * 2)
+                    EmbeddingPrecision.FLOAT for _ in range(len(supported_indices) * 2)
                 ],
             )
 
@@ -438,4 +430,3 @@ def setup_vespa_multitenant(
     )
 
     return False
-

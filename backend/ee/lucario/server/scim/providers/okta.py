@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from ee.lucario.server.scim.providers.base import COMMON_IGNORED_PATCH_PATHS, ScimProvider
+from ee.lucario.server.scim.providers.base import (
+    COMMON_IGNORED_PATCH_PATHS,
+    ScimProvider,
+)
 
 
 class OktaProvider(ScimProvider):

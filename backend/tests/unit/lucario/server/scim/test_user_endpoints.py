@@ -1054,7 +1054,9 @@ class TestEmailCasePreservation:
 class TestSeatLock:
     """Tests for the advisory lock in _check_seat_availability."""
 
-    @patch("ee.lucario.server.scim.api.get_current_tenant_id", return_value="tenant_abc")
+    @patch(
+        "ee.lucario.server.scim.api.get_current_tenant_id", return_value="tenant_abc"
+    )
     @patch("ee.lucario.server.scim.api.check_seat_availability")
     @patch("ee.lucario.server.scim.api.acquire_seat_lock")
     def test_acquires_advisory_lock_before_checking(

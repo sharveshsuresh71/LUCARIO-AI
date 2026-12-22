@@ -693,7 +693,9 @@ class TestRunModels:
                 raise RuntimeError("fail")
 
         with (
-            patch("lucario.chat.process_message.run_llm_loop", side_effect=fail_model_0),
+            patch(
+                "lucario.chat.process_message.run_llm_loop", side_effect=fail_model_0
+            ),
             patch("lucario.chat.process_message.run_deep_research_llm_loop"),
             patch("lucario.chat.process_message.construct_tools", return_value={}),
             patch(
@@ -983,7 +985,9 @@ class TestRunModels:
         model_1_persisted = threading.Event()
 
         with (
-            patch("lucario.chat.process_message.run_llm_loop", side_effect=fail_model_0),
+            patch(
+                "lucario.chat.process_message.run_llm_loop", side_effect=fail_model_0
+            ),
             patch("lucario.chat.process_message.run_deep_research_llm_loop"),
             patch("lucario.chat.process_message.construct_tools", return_value={}),
             patch(

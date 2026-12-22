@@ -17,7 +17,9 @@ from lucario.configs.constants import (
     LucarioRedisConstants,
 )
 from lucario.db.connector_credential_pair import get_connector_credential_pair_from_id
-from lucario.db.document import construct_document_id_select_for_connector_credential_pair
+from lucario.db.document import (
+    construct_document_id_select_for_connector_credential_pair,
+)
 from lucario.redis.tenant_redis_client import TenantRedisClient
 
 

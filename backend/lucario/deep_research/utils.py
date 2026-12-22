@@ -3,7 +3,10 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from lucario.deep_research.dr_mock_tools import GENERATE_REPORT_TOOL_NAME, THINK_TOOL_NAME
+from lucario.deep_research.dr_mock_tools import (
+    GENERATE_REPORT_TOOL_NAME,
+    THINK_TOOL_NAME,
+)
 from lucario.deep_research.models import SpecialToolCalls
 from lucario.llm.model_response import ChatCompletionDeltaToolCall, Delta, FunctionCall
 from lucario.tools.models import ToolCallKickoff

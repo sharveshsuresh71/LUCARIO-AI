@@ -49,7 +49,10 @@ from lucario.natural_language_processing.exceptions import (
     CohereBillingLimitError,
     ModelServerRateLimitError,
 )
-from lucario.natural_language_processing.utils import get_tokenizer, tokenizer_trim_content
+from lucario.natural_language_processing.utils import (
+    get_tokenizer,
+    tokenizer_trim_content,
+)
 from lucario.server.metrics.embedding import (
     observe_embedding_client,
     track_embedding_in_progress,

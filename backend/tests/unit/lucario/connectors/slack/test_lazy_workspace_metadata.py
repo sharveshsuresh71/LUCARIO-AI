@@ -265,7 +265,9 @@ class TestLazyGridResolution:
         connector, client, _ = _connector()
         client.auth_test.return_value = _slack_response(_AUTH_NON_GRID)
 
-        with patch("lucario.connectors.slack.connector.list_grid_team_ids") as list_teams:
+        with patch(
+            "lucario.connectors.slack.connector.list_grid_team_ids"
+        ) as list_teams:
             connector._ensure_workspace_metadata()
 
         assert connector.grid_team_ids is None

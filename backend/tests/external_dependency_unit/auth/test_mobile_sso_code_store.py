@@ -13,7 +13,10 @@ import pytest
 from lucario.auth.mobile_sso.code_store import consume_sso_code, store_sso_code
 from lucario.auth.pkce import compute_s256_challenge
 from lucario.auth.users import generate_pkce_pair
-from lucario.configs.app_configs import MOBILE_SSO_CODE_PREFIX, MOBILE_SSO_CODE_TTL_SECONDS
+from lucario.configs.app_configs import (
+    MOBILE_SSO_CODE_PREFIX,
+    MOBILE_SSO_CODE_TTL_SECONDS,
+)
 from lucario.redis.redis_pool import get_async_redis_connection
 
 

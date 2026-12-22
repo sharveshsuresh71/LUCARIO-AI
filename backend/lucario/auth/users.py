@@ -115,8 +115,8 @@ from lucario.configs.constants import (
     FASTAPI_USERS_AUTH_COOKIE_NAME,
     PASSWORD_SPECIAL_CHARS,
     UNNAMED_KEY_PLACEHOLDER,
-    MilestoneRecordType,
     LucarioRedisLocks,
+    MilestoneRecordType,
 )
 from lucario.db.api_key import fetch_api_key_auth_result
 from lucario.db.auth import (
@@ -445,7 +445,9 @@ def verify_email_domain(
     # Check domain whitelist if configured
     if valid_email_domains:
         if domain not in valid_email_domains:
-            raise LucarioError(LucarioErrorCode.INVALID_INPUT, "Email domain is not valid")
+            raise LucarioError(
+                LucarioErrorCode.INVALID_INPUT, "Email domain is not valid"
+            )
 
 
 def enforce_seat_limit(
@@ -2496,13 +2498,17 @@ def decode_and_validate_oauth_state(
         or not state_csrf_token
         or not secrets.compare_digest(cookie_csrf_token, state_csrf_token)
     ):
-        raise LucarioError(LucarioErrorCode.VALIDATION_ERROR, ErrorCode.OAUTH_INVALID_STATE)
+        raise LucarioError(
+            LucarioErrorCode.VALIDATION_ERROR, ErrorCode.OAUTH_INVALID_STATE
+        )
 
     if (
         expected_provider_name is not None
         and state_data.get("provider_name") != expected_provider_name
     ):
-        raise LucarioError(LucarioErrorCode.VALIDATION_ERROR, ErrorCode.OAUTH_INVALID_STATE)
+        raise LucarioError(
+            LucarioErrorCode.VALIDATION_ERROR, ErrorCode.OAUTH_INVALID_STATE
+        )
 
     return state_data
 

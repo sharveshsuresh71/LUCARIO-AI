@@ -21,7 +21,9 @@ from sqlalchemy import inspect
 from sqlalchemy.orm import Session
 
 from lucario.configs.constants import FederatedConnectorSource
-from lucario.context.search.federated.slack_search import fetch_and_cache_channel_metadata
+from lucario.context.search.federated.slack_search import (
+    fetch_and_cache_channel_metadata,
+)
 from lucario.db.models import (
     DocumentSet,
     FederatedConnector,

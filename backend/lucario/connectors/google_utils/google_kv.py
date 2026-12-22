@@ -9,7 +9,10 @@ from sqlalchemy.orm import Session
 
 from lucario.configs.app_configs import WEB_DOMAIN
 from lucario.configs.constants import KV_CRED_KEY, DocumentSource
-from lucario.connectors.google_utils.resources import get_drive_service, get_gmail_service
+from lucario.connectors.google_utils.resources import (
+    get_drive_service,
+    get_gmail_service,
+)
 from lucario.connectors.google_utils.shared_constants import (
     DB_CREDENTIALS_AUTHENTICATION_METHOD,
     DB_CREDENTIALS_DICT_APP_CREDENTIAL_KEY,
@@ -21,7 +24,10 @@ from lucario.connectors.google_utils.shared_constants import (
     ONYX_SCOPE_INSTRUCTIONS,
     GoogleOAuthAuthenticationMethod,
 )
-from lucario.db.credentials import fetch_credential_by_id_for_user, update_credential_json
+from lucario.db.credentials import (
+    fetch_credential_by_id_for_user,
+    update_credential_json,
+)
 from lucario.db.encrypted_kv_store import (
     delete_encrypted_kv,
     load_encrypted_kv,

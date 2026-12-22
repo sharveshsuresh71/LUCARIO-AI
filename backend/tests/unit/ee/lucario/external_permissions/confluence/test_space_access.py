@@ -15,7 +15,9 @@ from unittest import mock
 import pytest
 
 from ee.lucario.external_permissions.confluence import space_access
-from ee.lucario.external_permissions.confluence.constants import ALL_CONF_EMAILS_GROUP_NAME
+from ee.lucario.external_permissions.confluence.constants import (
+    ALL_CONF_EMAILS_GROUP_NAME,
+)
 from lucario.connectors.confluence.onyx_confluence import (
     ConfluenceRestSpacePermissionsNotAvailableError,
 )

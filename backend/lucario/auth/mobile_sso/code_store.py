@@ -23,7 +23,10 @@ import json
 import secrets
 
 from lucario.auth.pkce import compute_s256_challenge
-from lucario.configs.app_configs import MOBILE_SSO_CODE_PREFIX, MOBILE_SSO_CODE_TTL_SECONDS
+from lucario.configs.app_configs import (
+    MOBILE_SSO_CODE_PREFIX,
+    MOBILE_SSO_CODE_TTL_SECONDS,
+)
 from lucario.redis.redis_pool import get_async_redis_connection
 from lucario.utils.logger import setup_logger
 

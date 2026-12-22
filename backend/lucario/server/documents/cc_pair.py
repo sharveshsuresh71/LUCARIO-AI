@@ -9,7 +9,9 @@ from sqlalchemy.orm import Session
 
 from lucario.auth.permissions import has_global_permission, require_permission
 from lucario.auth.scoped_permissions import assert_within_scope
-from lucario.background.celery.tasks.pruning.tasks import try_creating_prune_generator_task
+from lucario.background.celery.tasks.pruning.tasks import (
+    try_creating_prune_generator_task,
+)
 from lucario.background.celery.versioned_apps.client import app as client_app
 from lucario.background.indexing.models import IndexAttemptErrorPydantic
 from lucario.configs.constants import (
@@ -19,7 +21,10 @@ from lucario.configs.constants import (
     LucarioCeleryTask,
 )
 from lucario.connectors.exceptions import ValidationError
-from lucario.connectors.factory import identify_connector_class, validate_ccpair_for_user
+from lucario.connectors.factory import (
+    identify_connector_class,
+    validate_ccpair_for_user,
+)
 from lucario.connectors.interfaces import Resolver
 from lucario.connectors.models import InputType
 from lucario.db.connector import delete_connector
@@ -33,7 +38,10 @@ from lucario.db.connector_credential_pair import (
     user_owns_groupless_cc_pair,
     verify_user_can_edit_all_cc_pairs,
 )
-from lucario.db.document import get_document_counts_for_cc_pairs, get_documents_for_cc_pair
+from lucario.db.document import (
+    get_document_counts_for_cc_pairs,
+    get_documents_for_cc_pair,
+)
 from lucario.db.engine.sql_engine import get_session
 from lucario.db.enums import (
     AccessType,

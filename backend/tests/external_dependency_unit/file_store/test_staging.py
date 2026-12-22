@@ -16,7 +16,10 @@ from sqlalchemy.orm import Session
 
 from lucario.configs.constants import FileOrigin
 from lucario.connectors.interfaces import BaseConnector
-from lucario.db.file_record import delete_filerecord_by_file_id, get_filerecord_by_file_id
+from lucario.db.file_record import (
+    delete_filerecord_by_file_id,
+    get_filerecord_by_file_id,
+)
 from lucario.file_store.file_store import get_default_file_store
 from lucario.file_store.staging import build_raw_file_callback, stage_raw_file
 

@@ -8,7 +8,10 @@ from uuid import uuid4
 
 from sqlalchemy.orm import Session
 
-from lucario.db.mcp import get_mcp_servers_accessible_to_user, user_can_access_mcp_server
+from lucario.db.mcp import (
+    get_mcp_servers_accessible_to_user,
+    user_can_access_mcp_server,
+)
 from lucario.db.models import (
     MCPServer,
     MCPServer__User,

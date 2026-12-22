@@ -69,7 +69,9 @@ class TestVerifyLicenseSignature:
 
         license_data = create_signed_license(private_key, payload)
 
-        with patch("ee.lucario.utils.license._get_public_keys", return_value=[public_key]):
+        with patch(
+            "ee.lucario.utils.license._get_public_keys", return_value=[public_key]
+        ):
             result = verify_license_signature(license_data)
 
         assert result.tenant_id == "tenant_123"
@@ -134,7 +136,9 @@ class TestVerifyLicenseSignature:
 
         encoded_license = base64.b64encode(json.dumps(license_data).encode()).decode()
 
-        with patch("ee.lucario.utils.license._get_public_keys", return_value=[public_key]):
+        with patch(
+            "ee.lucario.utils.license._get_public_keys", return_value=[public_key]
+        ):
             with pytest.raises(ValueError, match="Invalid license signature"):
                 verify_license_signature(encoded_license)
 

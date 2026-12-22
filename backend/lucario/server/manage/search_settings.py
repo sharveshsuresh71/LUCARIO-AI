@@ -24,7 +24,10 @@ from lucario.db.connector_credential_pair import (
 )
 from lucario.db.engine.sql_engine import get_session
 from lucario.db.enums import Permission, SwitchoverType
-from lucario.db.index_attempt import create_synthetic_seed_attempt, expire_index_attempts
+from lucario.db.index_attempt import (
+    create_synthetic_seed_attempt,
+    expire_index_attempts,
+)
 from lucario.db.llm import (
     fetch_default_contextual_rag_model,
     update_default_contextual_model,
@@ -375,7 +378,9 @@ def resume_paused_port(
         )
     target = _active_port_settings(db_session)
     if target is None:
-        raise LucarioError(LucarioErrorCode.CONFLICT, "No reindex port is currently active.")
+        raise LucarioError(
+            LucarioErrorCode.CONFLICT, "No reindex port is currently active."
+        )
     result = resume_paused_port_unit(
         client_app,
         get_current_tenant_id(),

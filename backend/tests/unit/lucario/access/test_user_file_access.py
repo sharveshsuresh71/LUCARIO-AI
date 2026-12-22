@@ -3,7 +3,10 @@
 from unittest.mock import MagicMock, patch
 from uuid import uuid4
 
-from lucario.access.access import collect_user_file_access, get_access_for_user_files_impl
+from lucario.access.access import (
+    collect_user_file_access,
+    get_access_for_user_files_impl,
+)
 from lucario.access.utils import prefix_user_email
 from lucario.configs.constants import PUBLIC_DOC_PAT
 

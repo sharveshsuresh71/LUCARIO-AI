@@ -14,10 +14,10 @@ from lucario.external_apps.providers.actions import (
 )
 from lucario.external_apps.providers.base import (
     AdminDescriptorSpec,
+    LucarioManagedExtApp,
     OAuthExternalAppProvider,
     OAuthFlowSpec,
     OAuthProviderSpec,
-    LucarioManagedExtApp,
     OrgCredentialField,
     parse_granted_scopes,
 )

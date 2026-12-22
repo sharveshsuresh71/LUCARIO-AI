@@ -12,7 +12,9 @@ from simple_salesforce.format import format_soql
 from typing_extensions import override
 from urllib3.util.retry import Retry
 
-from lucario.connectors.cross_connector_utils.rate_limit_wrapper import rate_limit_builder
+from lucario.connectors.cross_connector_utils.rate_limit_wrapper import (
+    rate_limit_builder,
+)
 from lucario.connectors.salesforce.blacklist import (
     SALESFORCE_BLACKLISTED_OBJECTS,
     SALESFORCE_BLACKLISTED_PREFIXES,

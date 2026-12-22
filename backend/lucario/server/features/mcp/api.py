@@ -651,7 +651,9 @@ async def _connect_oauth(
     try:
         mcp_server = get_mcp_server_by_id(server_id, db)
     except ValueError as error:
-        raise LucarioError(LucarioErrorCode.NOT_FOUND, "MCP server not found") from error
+        raise LucarioError(
+            LucarioErrorCode.NOT_FOUND, "MCP server not found"
+        ) from error
 
     if is_admin:
         _ensure_mcp_server_owner_or_admin(mcp_server, user)
@@ -924,7 +926,9 @@ async def process_oauth_callback(
     try:
         mcp_server = get_mcp_server_by_id(flow.server_id, db_session)
     except ValueError as error:
-        raise LucarioError(LucarioErrorCode.NOT_FOUND, "MCP server not found") from error
+        raise LucarioError(
+            LucarioErrorCode.NOT_FOUND, "MCP server not found"
+        ) from error
 
     if not user_can_access_mcp_server(
         user, mcp_server.id, db_session

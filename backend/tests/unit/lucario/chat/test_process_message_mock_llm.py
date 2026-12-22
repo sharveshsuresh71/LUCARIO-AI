@@ -5,7 +5,10 @@ import pytest
 from lucario.chat import process_message
 from lucario.chat.models import AnswerStream, StreamingError
 from lucario.configs import app_configs
-from lucario.server.query_and_chat.models import MessageResponseIDInfo, SendMessageRequest
+from lucario.server.query_and_chat.models import (
+    MessageResponseIDInfo,
+    SendMessageRequest,
+)
 
 
 def test_mock_llm_response_requires_integration_mode() -> None:

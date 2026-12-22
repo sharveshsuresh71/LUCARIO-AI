@@ -13,7 +13,12 @@ from lucario.connectors.interfaces import (
     PollConnector,
     SecondsSinceUnixEpoch,
 )
-from lucario.connectors.models import BasicExpertInfo, Document, HierarchyNode, TextSection
+from lucario.connectors.models import (
+    BasicExpertInfo,
+    Document,
+    HierarchyNode,
+    TextSection,
+)
 from lucario.utils.logger import setup_logger
 from lucario.utils.retry_wrapper import retry_builder
 

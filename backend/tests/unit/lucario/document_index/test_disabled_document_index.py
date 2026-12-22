@@ -12,8 +12,14 @@ import pytest
 from lucario.context.search.enums import QueryType
 from lucario.context.search.models import IndexFilters
 from lucario.db.enums import EmbeddingPrecision
-from lucario.document_index.disabled import VECTOR_DB_DISABLED_ERROR, DisabledDocumentIndex
-from lucario.document_index.interfaces_new import IndexingMetadata, MetadataUpdateRequest
+from lucario.document_index.disabled import (
+    VECTOR_DB_DISABLED_ERROR,
+    DisabledDocumentIndex,
+)
+from lucario.document_index.interfaces_new import (
+    IndexingMetadata,
+    MetadataUpdateRequest,
+)
 
 ESCAPED_ERROR = re.escape(VECTOR_DB_DISABLED_ERROR)
 

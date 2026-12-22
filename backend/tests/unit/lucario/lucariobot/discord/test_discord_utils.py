@@ -20,7 +20,9 @@ class TestGetBotToken:
 
     def test_get_token_from_env(self) -> None:
         """When env var is set, returns env var."""
-        with patch("lucario.lucariobot.discord.utils.DISCORD_BOT_TOKEN", "env_token_123"):
+        with patch(
+            "lucario.lucariobot.discord.utils.DISCORD_BOT_TOKEN", "env_token_123"
+        ):
             result = get_bot_token()
             assert result == "env_token_123"
 
@@ -32,7 +34,9 @@ class TestGetBotToken:
         with (
             patch("lucario.lucariobot.discord.utils.DISCORD_BOT_TOKEN", None),
             patch("lucario.lucariobot.discord.utils.MULTI_TENANT", False),  # Not cloud
-            patch("lucario.lucariobot.discord.utils.get_session_with_tenant") as mock_session,
+            patch(
+                "lucario.lucariobot.discord.utils.get_session_with_tenant"
+            ) as mock_session,
             patch(
                 "lucario.lucariobot.discord.utils.get_discord_bot_config",
                 return_value=mock_config,
@@ -48,7 +52,9 @@ class TestGetBotToken:
         with (
             patch("lucario.lucariobot.discord.utils.DISCORD_BOT_TOKEN", None),
             patch("lucario.lucariobot.discord.utils.MULTI_TENANT", False),  # Not cloud
-            patch("lucario.lucariobot.discord.utils.get_session_with_tenant") as mock_session,
+            patch(
+                "lucario.lucariobot.discord.utils.get_session_with_tenant"
+            ) as mock_session,
             patch(
                 "lucario.lucariobot.discord.utils.get_discord_bot_config",
                 return_value=None,
@@ -65,7 +71,9 @@ class TestGetBotToken:
         mock_config.bot_token = "db_token_456"
 
         with (
-            patch("lucario.lucariobot.discord.utils.DISCORD_BOT_TOKEN", "env_token_123"),
+            patch(
+                "lucario.lucariobot.discord.utils.DISCORD_BOT_TOKEN", "env_token_123"
+            ),
             patch(
                 "lucario.lucariobot.discord.utils.get_discord_bot_config",
                 return_value=mock_config,

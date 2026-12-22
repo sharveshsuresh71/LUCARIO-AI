@@ -22,7 +22,10 @@ from sqlalchemy.orm import Session
 
 from lucario.access.models import DocumentAccess
 from lucario.background.celery.tasks.port import tasks as port_task
-from lucario.background.celery.tasks.port.tasks import run_check_for_port, run_port_attempt
+from lucario.background.celery.tasks.port.tasks import (
+    run_check_for_port,
+    run_port_attempt,
+)
 from lucario.configs.constants import DocumentSource
 from lucario.configs.model_configs import ASYM_PASSAGE_PREFIX, ASYM_QUERY_PREFIX
 from lucario.context.search.models import SavedSearchSettings
@@ -41,7 +44,10 @@ from lucario.db.models import (
     SearchSettings,
 )
 from lucario.db.port_attempt import get_port_attempt
-from lucario.db.search_settings import create_search_settings, get_current_search_settings
+from lucario.db.search_settings import (
+    create_search_settings,
+    get_current_search_settings,
+)
 from lucario.document_index.interfaces_new import TenantState
 from lucario.document_index.opensearch.client import OpenSearchIndexClient
 from lucario.document_index.opensearch.constants import DEFAULT_MAX_CHUNK_SIZE

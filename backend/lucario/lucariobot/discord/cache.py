@@ -3,7 +3,10 @@
 import asyncio
 from typing import NamedTuple
 
-from lucario.db.discord_bot import get_guild_configs, get_or_create_discord_service_api_key
+from lucario.db.discord_bot import (
+    get_guild_configs,
+    get_or_create_discord_service_api_key,
+)
 from lucario.db.engine.sql_engine import get_session_with_tenant
 from lucario.db.engine.tenant_utils import get_all_tenant_ids
 from lucario.onyxbot.discord.exceptions import CacheError

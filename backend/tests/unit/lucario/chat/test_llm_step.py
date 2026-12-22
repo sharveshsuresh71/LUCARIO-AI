@@ -31,7 +31,10 @@ from lucario.llm.well_known_providers.constants import (
     OPENAI_PROVIDER_NAME,
 )
 from lucario.prompts.chat_prompts import IMAGE_DROP_REMINDER
-from lucario.prompts.constants import SYSTEM_REMINDER_TAG_CLOSE, SYSTEM_REMINDER_TAG_OPEN
+from lucario.prompts.constants import (
+    SYSTEM_REMINDER_TAG_CLOSE,
+    SYSTEM_REMINDER_TAG_OPEN,
+)
 from lucario.server.query_and_chat.placement import Placement
 from lucario.utils.postgres_sanitization import sanitize_string
 
@@ -819,7 +822,11 @@ class TestEmptyAnswerRecovery:
 
     @staticmethod
     def _content_stream(chunks: list[str]) -> Any:
-        from lucario.llm.model_response import Delta, ModelResponseStream, StreamingChoice
+        from lucario.llm.model_response import (
+            Delta,
+            ModelResponseStream,
+            StreamingChoice,
+        )
 
         def _gen(*_args: Any, **_kwargs: Any) -> Any:
             for i, chunk in enumerate(chunks):
@@ -848,7 +855,10 @@ class TestEmptyAnswerRecovery:
         from unittest.mock import patch
 
         from lucario.chat import llm_step as _llm_step_module
-        from lucario.chat.citation_processor import CitationMode, DynamicCitationProcessor
+        from lucario.chat.citation_processor import (
+            CitationMode,
+            DynamicCitationProcessor,
+        )
         from lucario.chat.llm_step import run_llm_step_pkt_generator
 
         llm = self._make_llm()
@@ -1059,7 +1069,11 @@ class TestFinishReasonPropagation:
         from unittest.mock import MagicMock
 
         from lucario.chat.llm_step import run_llm_step_pkt_generator
-        from lucario.llm.model_response import Delta, ModelResponseStream, StreamingChoice
+        from lucario.llm.model_response import (
+            Delta,
+            ModelResponseStream,
+            StreamingChoice,
+        )
 
         llm = MagicMock()
         llm.config = LLMConfig(

@@ -27,10 +27,10 @@ from lucario.configs.app_configs import (
     POLL_CONNECTOR_OFFSET,
 )
 from lucario.configs.constants import (
-    NotificationType,
     LucarioCeleryPriority,
     LucarioCeleryQueues,
     LucarioCeleryTask,
+    NotificationType,
 )
 from lucario.connectors.capability_checks.recorder import (
     record_blocking_validation_outcome,

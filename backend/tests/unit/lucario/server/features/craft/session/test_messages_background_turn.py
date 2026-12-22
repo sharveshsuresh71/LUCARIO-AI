@@ -452,7 +452,9 @@ def test_send_message_blocked_when_over_token_budget(
     monkeypatch.setattr(messages_api, "start_interactive_turn_runner", start_runner)
 
     def _over_budget(_user: object) -> None:
-        raise LucarioError(LucarioErrorCode.RATE_LIMITED, "You've reached the usage budget.")
+        raise LucarioError(
+            LucarioErrorCode.RATE_LIMITED, "You've reached the usage budget."
+        )
 
     monkeypatch.setattr(messages_api, "check_token_rate_limits", _over_budget)
 

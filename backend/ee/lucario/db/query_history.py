@@ -10,7 +10,12 @@ from sqlalchemy.sql.expression import UnaryExpression, literal
 from ee.lucario.background.task_name_builders import QUERY_HISTORY_TASK_NAME_PREFIX
 from lucario.configs.constants import QAFeedbackType
 from lucario.db.chat import content_persisting_sessions_filter
-from lucario.db.models import ChatMessage, ChatMessageFeedback, ChatSession, TaskQueueState
+from lucario.db.models import (
+    ChatMessage,
+    ChatMessageFeedback,
+    ChatSession,
+    TaskQueueState,
+)
 from lucario.db.tasks import get_all_tasks_with_prefix
 
 

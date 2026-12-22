@@ -24,7 +24,9 @@ from sqlalchemy.orm import Session
 
 from lucario.configs.constants import DocumentSource
 from lucario.db.enums import HierarchyNodeType
-from lucario.db.hierarchy import ensure_source_node_exists as db_ensure_source_node_exists
+from lucario.db.hierarchy import (
+    ensure_source_node_exists as db_ensure_source_node_exists,
+)
 from lucario.db.hierarchy import get_all_hierarchy_nodes_for_source
 from lucario.redis.tenant_redis_client import TenantRedisClient
 from lucario.utils.logger import setup_logger

@@ -14,7 +14,10 @@ from ee.lucario.server.billing.billing_cache import (
     cached_is_tenant_on_trial,
     invalidate_billing_cache,
 )
-from ee.lucario.server.tenants.models import BillingInformation, SubscriptionStatusResponse
+from ee.lucario.server.tenants.models import (
+    BillingInformation,
+    SubscriptionStatusResponse,
+)
 
 
 def _billing(status: str = "active") -> BillingInformation:

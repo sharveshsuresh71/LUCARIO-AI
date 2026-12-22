@@ -14,7 +14,10 @@ from typing import Any
 
 def demonstrate_correct_usage() -> None:
     """Shows correct patterns that pass type checking."""
-    from lucario.utils.encryption import decrypt_bytes_to_string, encrypt_string_to_bytes
+    from lucario.utils.encryption import (
+        decrypt_bytes_to_string,
+        encrypt_string_to_bytes,
+    )
     from lucario.utils.sensitive import SensitiveValue
 
     # Create a SensitiveValue

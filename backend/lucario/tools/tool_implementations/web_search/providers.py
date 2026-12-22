@@ -12,7 +12,9 @@ from lucario.tools.tool_implementations.open_url.onyx_web_crawler import (
     LucarioWebCrawler,
 )
 from lucario.tools.tool_implementations.open_url.tavily import TavilyExtractClient
-from lucario.tools.tool_implementations.web_search.clients.brave_client import BraveClient
+from lucario.tools.tool_implementations.web_search.clients.brave_client import (
+    BraveClient,
+)
 from lucario.tools.tool_implementations.web_search.clients.exa_client import ExaClient
 from lucario.tools.tool_implementations.web_search.clients.google_pse_client import (
     GooglePSEClient,

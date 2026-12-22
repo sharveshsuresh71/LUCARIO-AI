@@ -22,7 +22,10 @@ from lucario.connectors.models import (
     TabularSection,
     TextSection,
 )
-from lucario.file_processing.extract_file_text import extract_text_and_images, get_file_ext
+from lucario.file_processing.extract_file_text import (
+    extract_text_and_images,
+    get_file_ext,
+)
 from lucario.file_processing.file_types import LucarioFileExtensions
 from lucario.file_processing.image_utils import store_image_and_create_section
 from lucario.file_store.file_store import get_default_file_store
@@ -103,7 +106,9 @@ def _process_file(
 
     # If a zip is uploaded with a metadata file, we can process it here
     lucario_metadata, custom_tags = process_onyx_metadata(metadata)
-    file_display_name = lucario_metadata.file_display_name or os.path.basename(file_name)
+    file_display_name = lucario_metadata.file_display_name or os.path.basename(
+        file_name
+    )
     time_updated = lucario_metadata.doc_updated_at or datetime.now(timezone.utc)
     primary_owners = lucario_metadata.primary_owners
     secondary_owners = lucario_metadata.secondary_owners

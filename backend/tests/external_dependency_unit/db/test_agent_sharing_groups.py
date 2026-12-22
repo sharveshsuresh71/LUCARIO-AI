@@ -8,7 +8,9 @@ from sqlalchemy.orm import Session
 
 from ee.lucario.db.persona import transfer_persona_ownership as ee_transfer
 from ee.lucario.db.persona import update_persona_access as ee_update_persona_access
-from ee.lucario.db.user_group import _handle_owned_personas_for_group_deletion__no_commit
+from ee.lucario.db.user_group import (
+    _handle_owned_personas_for_group_deletion__no_commit,
+)
 from lucario.db.enums import (
     PersonaAccessLevel,
     PersonaSharePermission,

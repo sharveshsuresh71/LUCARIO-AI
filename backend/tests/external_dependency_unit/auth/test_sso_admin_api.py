@@ -23,7 +23,10 @@ from lucario.db.engine.sql_engine import get_session
 from lucario.db.enums import SSOProviderType
 from lucario.db.models import SSOProvider
 from lucario.error_handling.error_codes import LucarioErrorCode
-from lucario.error_handling.exceptions import LucarioError, register_onyx_exception_handlers
+from lucario.error_handling.exceptions import (
+    LucarioError,
+    register_onyx_exception_handlers,
+)
 from lucario.server.manage.sso.api import admin_router
 from lucario.utils.encryption import is_masked_credential
 
@@ -375,10 +378,12 @@ def test_create_duplicate_name_returns_duplicate_resource(
         json=_build_oidc_request(name, "another-secret-value"),
     )
     assert (
-        duplicate_response.status_code == LucarioErrorCode.DUPLICATE_RESOURCE.status_code
+        duplicate_response.status_code
+        == LucarioErrorCode.DUPLICATE_RESOURCE.status_code
     )
     assert (
-        duplicate_response.json()["error_code"] == LucarioErrorCode.DUPLICATE_RESOURCE.code
+        duplicate_response.json()["error_code"]
+        == LucarioErrorCode.DUPLICATE_RESOURCE.code
     )
 
     db_session.expire_all()
@@ -527,7 +532,8 @@ def test_second_enabled_provider_requires_business_tier(
             json=_build_oidc_request(second_name, "second-secret"),
         )
         assert (
-            gated_create.status_code == LucarioErrorCode.FEATURE_NOT_AVAILABLE.status_code
+            gated_create.status_code
+            == LucarioErrorCode.FEATURE_NOT_AVAILABLE.status_code
         )
         assert (
             gated_create.json()["error_code"]
@@ -580,7 +586,9 @@ def test_multi_tenant_rejects_saml_and_admits_oauth(
         json=_build_saml_request(_new_provider_name("saml-test")),
     )
     assert saml_response.status_code == LucarioErrorCode.SINGLE_TENANT_ONLY.status_code
-    assert saml_response.json()["error_code"] == LucarioErrorCode.SINGLE_TENANT_ONLY.code
+    assert (
+        saml_response.json()["error_code"] == LucarioErrorCode.SINGLE_TENANT_ONLY.code
+    )
 
     oidc_name = _new_provider_name()
     provider_names.append(oidc_name)

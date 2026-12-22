@@ -14,7 +14,9 @@ from lucario.configs.app_configs import (
 )
 from lucario.configs.constants import DocumentSource
 from lucario.connectors.cross_connector_utils.miscellaneous_utils import time_str_to_utc
-from lucario.connectors.cross_connector_utils.rate_limit_wrapper import rate_limit_builder
+from lucario.connectors.cross_connector_utils.rate_limit_wrapper import (
+    rate_limit_builder,
+)
 from lucario.connectors.exceptions import (
     ConnectorValidationError,
     CredentialExpiredError,

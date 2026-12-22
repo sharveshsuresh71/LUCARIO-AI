@@ -20,7 +20,10 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from ee.lucario.db.license import user_counts_toward_seats as _canonical
-from lucario.auth.users import _upgrade_will_add_seat, _user_currently_counts_toward_seats
+from lucario.auth.users import (
+    _upgrade_will_add_seat,
+    _user_currently_counts_toward_seats,
+)
 from lucario.configs.constants import ANONYMOUS_USER_EMAIL
 from lucario.db.enums import AccountType
 

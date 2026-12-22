@@ -22,7 +22,10 @@ from lucario.db.auth import get_user_count
 from lucario.db.engine.sql_engine import get_session_with_shared_schema
 from lucario.db.sso_provider import fetch_sso_providers, sso_authorize_path
 from lucario.error_handling.error_codes import LucarioErrorCode
-from lucario.error_handling.exceptions import LucarioError, lucario_error_to_json_response
+from lucario.error_handling.exceptions import (
+    LucarioError,
+    lucario_error_to_json_response,
+)
 from lucario.server.manage.models import (
     AllVersions,
     AuthConfigResponse,

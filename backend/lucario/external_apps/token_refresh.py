@@ -29,7 +29,10 @@ from lucario.external_apps.providers.base import (
 )
 from lucario.external_apps.providers.registry import get_provider_for_app
 from lucario.external_apps.token_utils import needs_refresh, stamp_expires_at
-from lucario.redis.lock_context import RedisSharedLockAcquisitionError, redis_shared_lock
+from lucario.redis.lock_context import (
+    RedisSharedLockAcquisitionError,
+    redis_shared_lock,
+)
 from lucario.skills.push import push_skills_for_users
 from lucario.utils.logger import setup_logger
 

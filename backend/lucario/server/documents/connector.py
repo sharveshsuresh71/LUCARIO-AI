@@ -31,7 +31,9 @@ from lucario.auth.permissions import (
 )
 from lucario.auth.scoped_permissions import assert_within_scope
 from lucario.auth.users import current_chat_accessible_user
-from lucario.background.celery.tasks.pruning.tasks import try_creating_prune_generator_task
+from lucario.background.celery.tasks.pruning.tasks import (
+    try_creating_prune_generator_task,
+)
 from lucario.background.celery.versioned_apps.client import app as client_app
 from lucario.configs.app_configs import (
     EMAIL_CONFIGURED,
@@ -43,9 +45,9 @@ from lucario.configs.constants import (
     PUBLIC_API_TAGS,
     DocumentSource,
     FileOrigin,
-    MilestoneRecordType,
     LucarioCeleryPriority,
     LucarioCeleryTask,
+    MilestoneRecordType,
 )
 from lucario.connectors.exceptions import ConnectorValidationError
 from lucario.connectors.factory import validate_ccpair_for_user

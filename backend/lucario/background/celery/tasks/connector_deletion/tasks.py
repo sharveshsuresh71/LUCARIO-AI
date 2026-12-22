@@ -44,7 +44,10 @@ from lucario.db.enums import (
     SyncType,
 )
 from lucario.db.hierarchy import cleanup_unowned_hierarchy_nodes
-from lucario.db.index_attempt import delete_index_attempts, get_recent_attempts_for_cc_pair
+from lucario.db.index_attempt import (
+    delete_index_attempts,
+    get_recent_attempts_for_cc_pair,
+)
 from lucario.db.permission_sync_attempt import (
     delete_doc_permission_sync_attempts__no_commit,
     delete_external_group_permission_sync_attempts__no_commit,
@@ -172,7 +175,9 @@ def check_for_connector_deletion_task(self: Task, *, tenant_id: str) -> bool | N
                     "Exception while validating connector deletion fences"
                 )
 
-            r.set(LucarioRedisSignals.BLOCK_VALIDATE_CONNECTOR_DELETION_FENCES, 1, ex=300)
+            r.set(
+                LucarioRedisSignals.BLOCK_VALIDATE_CONNECTOR_DELETION_FENCES, 1, ex=300
+            )
 
         # collect cc_pair_ids and note whether any are in DELETING status
         cc_pair_ids: list[int] = []
@@ -649,7 +654,9 @@ def validate_connector_deletion_fences(
     # validating until the queue is small
     CONNECTION_DELETION_VALIDATION_MAX_QUEUE_LEN = 1024
 
-    queue_len = celery_get_queue_length(LucarioCeleryQueues.CONNECTOR_DELETION, r_celery)
+    queue_len = celery_get_queue_length(
+        LucarioCeleryQueues.CONNECTOR_DELETION, r_celery
+    )
     if queue_len > CONNECTION_DELETION_VALIDATION_MAX_QUEUE_LEN:
         return
 

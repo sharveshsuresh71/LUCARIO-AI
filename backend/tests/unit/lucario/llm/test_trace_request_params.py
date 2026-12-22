@@ -22,7 +22,9 @@ def _make_llm() -> LitellmLLM:
 
 
 def _run(completion: Any, effort: ReasoningEffort) -> Any:
-    with patch("lucario.llm.litellm_singleton.litellm.completion", side_effect=completion):
+    with patch(
+        "lucario.llm.litellm_singleton.litellm.completion", side_effect=completion
+    ):
         return _make_llm()._completion(
             prompt=[UserMessage(content="hello")],
             tools=None,

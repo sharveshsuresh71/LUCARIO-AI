@@ -18,7 +18,9 @@ from lucario.error_handling.error_codes import LucarioErrorCode
 from lucario.error_handling.exceptions import LucarioError
 from lucario.onyxbot.slack.blocks import get_feedback_reminder_blocks
 from lucario.onyxbot.slack.handlers.handle_regular_answer import handle_regular_answer
-from lucario.onyxbot.slack.handlers.handle_standard_answers import handle_standard_answers
+from lucario.onyxbot.slack.handlers.handle_standard_answers import (
+    handle_standard_answers,
+)
 from lucario.onyxbot.slack.models import SlackMessageInfo
 from lucario.onyxbot.slack.utils import (
     fetch_slack_user_ids_from_emails,
@@ -251,7 +253,9 @@ def handle_message(
 
     # If bot should only respond to tags and is not tagged nor in a DM, skip message
     if respond_tag_only and not bypass_filters and not is_bot_dm:
-        logger.info("Skipping message: LucarioBot only responds to tags in this channel")
+        logger.info(
+            "Skipping message: LucarioBot only responds to tags in this channel"
+        )
         return False
 
     # Reuses the resolved allowlist as the ephemeral response-visibility scope.

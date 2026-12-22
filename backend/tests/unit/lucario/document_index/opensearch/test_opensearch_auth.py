@@ -59,7 +59,9 @@ def test_iam_without_region_raises() -> None:
 
 
 def test_iam_without_credentials_raises() -> None:
-    with patch("lucario.document_index.opensearch.client.boto3.Session") as mock_session:
+    with patch(
+        "lucario.document_index.opensearch.client.boto3.Session"
+    ) as mock_session:
         mock_session.return_value.get_credentials.return_value = None
         with pytest.raises(ValueError, match="no AWS credentials"):
             OpenSearchClient(

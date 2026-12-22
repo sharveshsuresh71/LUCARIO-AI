@@ -80,7 +80,9 @@ def _date_range_to_utc_bounds(
     start_date: date, end_date: date
 ) -> tuple[datetime, datetime]:
     if start_date > end_date:
-        raise LucarioError(LucarioErrorCode.INVALID_INPUT, "start must not be after end")
+        raise LucarioError(
+            LucarioErrorCode.INVALID_INPUT, "start must not be after end"
+        )
 
     start_dt = datetime.combine(start_date, time.min, tzinfo=timezone.utc)
     try:
@@ -402,6 +404,8 @@ def delete_cost_override(
     db_session: Session = Depends(get_session),
 ) -> None:
     if not delete_override(db_session, model, provider):
-        raise LucarioError(LucarioErrorCode.NOT_FOUND, f"No cost override for model {model}")
+        raise LucarioError(
+            LucarioErrorCode.NOT_FOUND, f"No cost override for model {model}"
+        )
     db_session.commit()
     invalidate_override_cache()

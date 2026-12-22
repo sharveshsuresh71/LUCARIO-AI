@@ -433,7 +433,9 @@ def fetch_llm_provider_options(
     for well_known_llm in well_known_llms:
         if well_known_llm.name == provider_name:
             return well_known_llm
-    raise LucarioError(LucarioErrorCode.NOT_FOUND, f"Provider {provider_name} not found")
+    raise LucarioError(
+        LucarioErrorCode.NOT_FOUND, f"Provider {provider_name} not found"
+    )
 
 
 @admin_router.post("/test")

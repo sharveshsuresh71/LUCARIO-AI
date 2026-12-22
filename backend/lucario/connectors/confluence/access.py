@@ -36,7 +36,8 @@ def get_page_restrictions(
             ExternalAccess | None,
         ],
         fetch_versioned_implementation(
-            "lucario.external_permissions.confluence.page_access", "get_page_restrictions"
+            "lucario.external_permissions.confluence.page_access",
+            "get_page_restrictions",
         ),
     )
 

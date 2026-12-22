@@ -304,7 +304,9 @@ class TestChangeFileId:
             patch(
                 "lucario.file_store.postgres_file_store.transfer_file_content_file_id"
             ) as mock_transfer,
-            patch("lucario.file_store.postgres_file_store.delete_filerecord_by_file_id"),
+            patch(
+                "lucario.file_store.postgres_file_store.delete_filerecord_by_file_id"
+            ),
         ):
             store.change_file_id("old-id", "new-id", db_session=mock_session)
 

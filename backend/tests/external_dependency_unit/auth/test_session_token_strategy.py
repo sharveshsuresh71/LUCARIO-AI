@@ -24,7 +24,10 @@ from lucario.auth.session_tokens import (
     record_session_rejection,
 )
 from lucario.auth.users import TenantAwareRedisStrategy, UserManager
-from lucario.configs.app_configs import REDIS_AUTH_KEY_PREFIX, SESSION_EXPIRE_TIME_SECONDS
+from lucario.configs.app_configs import (
+    REDIS_AUTH_KEY_PREFIX,
+    SESSION_EXPIRE_TIME_SECONDS,
+)
 from lucario.configs.constants import FASTAPI_USERS_AUTH_COOKIE_NAME
 from lucario.db.engine.async_sql_engine import get_async_session_context_manager
 from lucario.db.models import OAuthAccount, User

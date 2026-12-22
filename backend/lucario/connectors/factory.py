@@ -22,7 +22,10 @@ from lucario.connectors.interfaces import (
 from lucario.connectors.models import InputType
 from lucario.connectors.registry import CONNECTOR_CLASS_MAP
 from lucario.db.connector import fetch_connector_by_id
-from lucario.db.credentials import backend_update_credential_json, fetch_credential_by_id
+from lucario.db.credentials import (
+    backend_update_credential_json,
+    fetch_credential_by_id,
+)
 from lucario.db.enums import AccessType, CapabilityCheckTrigger
 from lucario.db.models import Credential
 from lucario.file_store.staging import RawFileCallback
