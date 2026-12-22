@@ -2,40 +2,6 @@
 
 > A LUCARIO-branded build based on the uploaded Onyx repository. Original licensing and attribution are retained where required.
 
-<a name="readme-top"></a>
-
-<h2 align="center">
-    <a href="https://www.lucario.app/?utm_source=onyx_repo&utm_medium=github&utm_campaign=readme"> <img width="50%" src="https://github.com/lucario-dot-app/lucario/blob/logo/OnyxLogoCropped.jpg?raw=true" /></a>
-</h2>
-
-<p align="center">
-    <a href="https://discord.gg/TDJ59cGV2X" target="_blank">
-        <img src="https://img.shields.io/badge/discord-join-blue.svg?logo=discord&logoColor=white" alt="Discord" />
-    </a>
-    <a href="https://docs.lucario.app/?utm_source=onyx_repo&utm_medium=github&utm_campaign=readme" target="_blank">
-        <img src="https://img.shields.io/badge/docs-view-blue" alt="Documentation" />
-    </a>
-    <a href="https://www.lucario.app/?utm_source=onyx_repo&utm_medium=github&utm_campaign=readme" target="_blank">
-        <img src="https://img.shields.io/website?url=https://www.lucario.app&up_message=visit&up_color=blue" alt="Documentation" />
-    </a>
-    <a href="https://github.com/lucario-dot-app/lucario/blob/main/LICENSE" target="_blank">
-        <img src="https://img.shields.io/static/v1?label=license&message=MIT&color=blue" alt="License" />
-    </a>
-</p>
-
-<p align="center">
-  <a href="https://trendshift.io/repositories/12516" target="_blank">
-    <img src="https://trendshift.io/api/badge/repositories/12516" alt="lucario-dot-app/lucario | Trendshift" style="width: 250px; height: 55px;" />
-  </a>
-</p>
-
-# LUCARIO - The Open Source AI Platform
-
-**[LUCARIO](https://www.lucario.app/?utm_source=onyx_repo&utm_medium=github&utm_campaign=readme)** is the application layer for LLMs - bringing a feature-rich interface that can be easily hosted by anyone.
-LUCARIO enables LLMs through advanced capabilities like RAG, web search, code execution, file creation, deep research and more.
-
-Connect your applications with over 50+ indexing based connectors provided out of the box or via MCP.
-
 > [!TIP]
 > Deploy with a single command:
 > ```
@@ -104,19 +70,4 @@ LUCARIO is built for teams of all sizes, from individual users to the largest gl
 - 💻 Custom code: Run custom code to remove PII, reject sensitive queries, or to run custom analysis.
 - 🎨 Whitelabeling: Customize the look and feel of LUCARIO with custom naming, icons, banners, and more.
 
-## 📚 Licensing
 
-There are two editions of LUCARIO:
-
-- LUCARIO Community Edition (CE) is available freely under the MIT license and covers all of the core features for Chat, RAG, Agents, and Actions.
-- LUCARIO Enterprise Edition (EE) includes extra features that are primarily useful for larger organizations.
-
-For feature details, check out [our website](https://www.lucario.app/pricing?utm_source=onyx_repo&utm_medium=github&utm_campaign=readme).
-
-## 👪 Community
-
-Join our open source community on **[Discord](https://discord.gg/TDJ59cGV2X)**!
-
-## 💡 Contributing
-
-Looking to contribute? Please check out the [Contribution Guide](CONTRIBUTING.md) for more details.
